@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahasa Indonesia · Rangkuman ASAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff;
+  --b2:#0b8a69; --b2s:#ddf4ec;
+  --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa;
+  --b5:#c2335b; --b5s:#fde6ee;
+  --why:#7449d4; --whys:#efe8ff;
+  --trap:#b97c00; --traps:#fff3d3;
+  --tip:#13865a; --tips:#e3f6ec;
+  --font-d:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-b:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-m:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:17px; line-height:1.62}
+a{color:inherit}
+main{max-width:820px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.2; text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-.01em}
+h2{font-size:clamp(25px,4.6vw,32px); font-weight:800}
+h3{font-size:22px; font-weight:800; margin-top:36px; display:flex; gap:10px; align-items:baseline}
+h3 .no{font-size:15px; padding:2px 9px; border-radius:8px; color:var(--paper); background:var(--muted); flex:none}
+h4{font-size:17px; font-weight:600; margin-top:22px}
+p{margin:12px 0}
+ul,ol{padding-left:22px; margin:10px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.lead{font-size:18px; color:var(--muted); max-width:62ch}
+
+.hero{padding:36px 0 8px}
+.hero .tag{display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 8px}
+.map a{display:block; text-decoration:none; border-radius:14px; padding:14px 16px; border:1.5px solid var(--line); background:var(--paper)}
+.map a b{display:block; font-family:var(--font-d); font-size:18px}
+.map a span{font-size:14.5px; color:var(--muted); display:block; margin-top:4px; line-height:1.45}
+.map .m1{border-top:6px solid var(--b1)} .map .m1 b{color:var(--b1)}
+.map .m2{border-top:6px solid var(--b2)} .map .m2 b{color:var(--b2)}
+.map .m3{border-top:6px solid var(--b3)} .map .m3 b{color:var(--b3)}
+.map .m4{border-top:6px solid var(--b4)} .map .m4 b{color:var(--b4)}
+.map .m5{border-top:6px solid var(--b5)} .map .m5 b{color:var(--b5)}
+.map .m6{border-top:6px solid var(--why)} .map .m6 b{color:var(--why)}
+
+.bab{margin-top:56px; padding:22px 20px; border-radius:18px; color:var(--paper)}
+.bab .k{font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+.bab h2{margin-top:4px}
+.bab p{margin:8px 0 0; opacity:.95; max-width:62ch}
+.bab.x1{background:var(--b1)} .bab.x2{background:var(--b2)} .bab.x3{background:var(--b3)} .bab.x4{background:var(--b4)} .bab.x5{background:var(--b5)}
+.bab.xr{background:var(--why)} .bab.xl{background:var(--trap)}
+.t1 h3 .no{background:var(--b1)} .t2 h3 .no{background:var(--b2)} .t3 h3 .no{background:var(--b3)} .t4 h3 .no{background:var(--b4)} .t5 h3 .no{background:var(--b5)}
+.t1 h3{color:var(--b1)} .t2 h3{color:var(--b2)} .t3 h3{color:var(--b3)} .t4 h3{color:var(--b4)} .t5 h3{color:var(--b5)}
+
+.m{font-family:var(--font-m); font-size:1.08em; white-space:nowrap}
+.m i, .big i{font-style:italic}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr>span:first-child{border-bottom:1.3px solid currentColor; padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq{white-space:nowrap}
+.sq::before{content:"√"; padding-right:.04em}
+.sq>span{border-top:1.3px solid currentColor; padding:0 .12em}
+sub,sup{font-size:.72em; line-height:0}
+
+.rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
+.rumus .big{font-family:var(--font-m); font-size:22px; text-align:center; padding:6px 0; white-space:nowrap}
+.rumus .cap{font-size:14px; color:var(--muted); text-align:center}
+.t1 .rumus{border-color:var(--b1); background:var(--b1s)}
+.t2 .rumus{border-color:var(--b2); background:var(--b2s)}
+.t3 .rumus{border-color:var(--b3); background:var(--b3s)}
+.t4 .rumus{border-color:var(--b4); background:var(--b4s)}
+.t5 .rumus{border-color:var(--b5); background:var(--b5s)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0}
+.grid2 .rumus, .grid3 .rumus{margin:0}
+.grid3 .rumus .big{font-size:19px}
+
+.box{margin:16px 0; padding:14px 16px 14px 18px; border-radius:12px; border-left:6px solid}
+.box>.lbl{display:block; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px}
+.box p:first-of-type{margin-top:4px}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+.why{background:var(--whys); border-color:var(--why)} .why>.lbl{color:var(--why)}
+.trap{background:var(--traps); border-color:var(--trap)} .trap>.lbl{color:var(--trap)}
+.tip{background:var(--tips); border-color:var(--tip)} .tip>.lbl{color:var(--tip)}
+.step{background:var(--paper); border-color:var(--muted)} .step>.lbl{color:var(--muted)}
+
+.ex{margin:18px 0; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden}
+.ex .q{padding:14px 16px; border-bottom:1.5px dashed var(--line)}
+.ex .q b.n{display:inline-block; font-family:var(--font-d); font-size:14px; padding:1px 9px; border-radius:7px; margin-right:6px; color:var(--paper)}
+.t1 .ex .q b.n{background:var(--b1)} .t2 .ex .q b.n{background:var(--b2)} .t3 .ex .q b.n{background:var(--b3)} .t4 .ex .q b.n{background:var(--b4)} .t5 .ex .q b.n{background:var(--b5)}
+.ex .a{padding:12px 16px 14px}
+.ex .a ol{margin:6px 0}
+.ans{display:inline-block; font-weight:700; padding:2px 10px; border-radius:8px; background:var(--tips); color:var(--tip); margin-top:6px}
+
+figure{margin:20px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px; padding:0 4px}
+.fig text{font-family:var(--font-b); fill:var(--ink); font-size:13px}
+.fig .mt{font-family:var(--font-m); font-style:italic; font-size:15px}
+.fig .sm{font-size:11.5px}
+.fig .bd{font-weight:700}
+.fig .mu{fill:var(--muted)}
+.fig .tw{fill:var(--paper)}
+.fig .c1{fill:var(--b1)} .fig .c2{fill:var(--b2)} .fig .c3{fill:var(--b3)} .fig .c4{fill:var(--b4)} .fig .c5{fill:var(--b5)} .fig .cw{fill:var(--why)} .fig .ct{fill:var(--trap)}
+.f1{fill:var(--b1)} .f1s{fill:var(--b1s)} .f2{fill:var(--b2)} .f2s{fill:var(--b2s)} .f3{fill:var(--b3)} .f3s{fill:var(--b3s)} .f4{fill:var(--b4)} .f4s{fill:var(--b4s)} .f5{fill:var(--b5)} .f5s{fill:var(--b5s)}
+.fw{fill:var(--why)} .fws{fill:var(--whys)} .ft{fill:var(--trap)} .fts{fill:var(--traps)} .fp{fill:var(--paper)} .fi{fill:var(--ink)} .fm{fill:var(--muted)}
+.s1{stroke:var(--b1)} .s2{stroke:var(--b2)} .s3{stroke:var(--b3)} .s4{stroke:var(--b4)} .s5{stroke:var(--b5)} .sw{stroke:var(--why)} .st{stroke:var(--trap)} .si{stroke:var(--ink)} .smu{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none} .w1{stroke-width:1.25} .w2{stroke-width:2} .w3{stroke-width:3} .w4{stroke-width:4.5} .dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.op5{opacity:.55}
+
+.tbl{margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--paper); border-radius:12px; overflow:hidden}
+th,td{padding:8px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{font-family:var(--font-d); font-weight:600; font-size:15px}
+.t1 th{background:var(--b1s)} .t2 th{background:var(--b2s)} .t3 th{background:var(--b3s)} .t4 th{background:var(--b4s)} .t5 th{background:var(--b5s)}
+.tr th{background:var(--whys)}
+
+details{margin:8px 0; border:1.5px solid var(--line); border-radius:12px; background:var(--paper)}
+details summary{padding:12px 14px; font-weight:700; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 14px; border-top:1.5px dashed var(--line); padding-top:10px}
+.qtext{font-weight:400}
+.pill{display:inline-block; font-size:12.5px; font-weight:700; padding:1px 9px; border-radius:999px; border:1.5px solid currentColor; margin-right:6px}
+.p1{color:var(--b1)} .p2{color:var(--b2)} .p3{color:var(--b3)} .p4{color:var(--b4)} .p5{color:var(--b5)}
+.foot{margin-top:50px; font-size:14px; color:var(--muted)}
+.check li{list-style:none; position:relative; padding-left:4px}
+.check li::before{content:""; position:absolute; left:-22px; top:6px; width:14px; height:14px; border:2px solid var(--muted); border-radius:4px}
+
+
+.ex .vis{padding:10px 16px 6px; border-bottom:1.5px dashed var(--line)}
+.ex .vis svg{display:block; width:100%; height:auto}
+.igrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 6px}
+.icard{background:var(--paper); border:1.5px solid var(--t1c, var(--line)); border-radius:12px; padding:8px 10px 10px; text-align:center}
+.icard svg{display:block; width:100%; height:auto}
+.icard b{display:block; font-family:var(--font-d); font-size:14.5px; margin-top:4px; line-height:1.25}
+.icard .m{display:block; margin-top:4px; font-size:18px}
+.icard small{display:block; color:var(--muted); font-size:12.5px}
+
+
+ol.steps{list-style:none; padding:0; counter-reset:s; margin:16px 0}
+ol.steps li{counter-increment:s; position:relative; padding:10px 12px 10px 52px; margin:8px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:12px}
+ol.steps li::before{content:counter(s); position:absolute; left:12px; top:10px; width:28px; height:28px; border-radius:8px; background:var(--b3); color:var(--paper); font-weight:700; display:grid; place-items:center; font-size:14px}
+.opts{display:block; font-weight:400; color:var(--muted); font-size:.95em; margin-top:4px}
+figure .fig{max-height:320px}
+.teks{background:var(--bg); border-left:4px solid var(--b1); padding:12px 14px; border-radius:10px; margin:10px 0; font-weight:400; line-height:1.6}
+#cerpen{border-left-color:var(--b3); background:var(--paper); border:1.5px solid var(--line); border-left:5px solid var(--b3)}
+.opts-list{margin-top:8px; color:var(--muted); font-weight:400}
+.nav{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; align-items:center; scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; font-weight:700; font-size:14px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; color:var(--ink)}
+.nav a.n1{border-color:var(--b1); color:var(--b1)} .nav a.n2{border-color:var(--b2); color:var(--b2)} .nav a.n3{border-color:var(--b3); color:var(--b3)}
+.nav a.n4{border-color:var(--b4); color:var(--b4)} .nav a.n5{border-color:var(--b5); color:var(--b5)}
+.nav a.nr{border-color:var(--why); color:var(--why)} .nav a.nl{border-color:var(--trap); color:var(--trap)}
+.nav a.on{background:currentColor} .nav a.on span{color:var(--paper)}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+/* HP */
+.back{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.back a{display:inline-block;max-width:820px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--b1)}
+.tbl{overflow-x:auto}
+details summary{cursor:pointer}
+details summary::before{content:"+";display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:8px;background:var(--whys);color:var(--why)}
+details[open] summary::before{content:"−"}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.grid3,.map{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr 1fr}
+  h3{font-size:20px}
+  .rumus .big{font-size:20px}
+}
+/* cetak / PDF */
+@page{size:A4; margin:14mm 12mm}
+@media print{
+  body{font-size:14.5px}
+  main{max-width:none; padding:0}
+  .hero{padding-top:0}
+  main>section{break-before:page}
+  main>section#bab1{break-before:auto}
+  .bab{margin-top:0; break-after:avoid}
+  .rumus,.ex .q,figure,tr,.map a,.grid2,.grid3,details summary,.box{break-inside:avoid}
+  .tbl{break-inside:avoid}
+  .icard,.ex .vis{break-inside:avoid}
+  .ex .q{break-after:avoid}
+  h3,h4{break-after:avoid}
+  h3{margin-top:28px}
+}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.hero .cd{margin:0 0 10px 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f3"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f2"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f1"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f4"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker></defs></svg>
+<nav class="nav" aria-label="Navigasi bab">
+  <div class="nav-in">
+    <a href="index.html">← Semua mapel</a>
+    <a href="#mulai"><span>Mulai</span></a>
+    <a class="n1" href="#bab1"><span>1 · Teks Argumentasi</span></a>
+    <a class="n2" href="#bab2"><span>2 · Teks Berita</span></a>
+    <a class="n3" href="#bab3"><span>3 · Cerpen Sejarah</span></a>
+    <a class="nl" href="#latihan"><span>Latihan</span></a>
+  </div>
+</nav>
+<main>
+<header class="hero" id="mulai">
+  <span class="tag">Bahasa Indonesia · ASAS Ganjil · Jumat, 27 Nov · 07.00</span> <span class="cd" data-start="2026-11-27T07:00" data-end="2026-11-27T09:00"></span>
+  <h1>Rangkuman Teks Argumentasi, Teks Berita, dan Cerpen Berlatar Sejarah</h1>
+  <p class="lead">Disusun persis dari kisi-kisi ASAS. Soal Bahasa Indonesia hampir selalu berbentuk <b>teks + pertanyaan</b>, jadi tiap subbab ada contoh teks pendek dan cara menjawabnya.</p>
+  <div class="map">
+    <a class="m1" href="#bab1"><b>1 · Teks Argumentasi</b><span>Pola paragraf, fakta-opini, bukti, simpulan, kohesi, konjungsi, poster.</span></a>
+    <a class="m2" href="#bab2"><b>2 · Teks Berita</b><span>Nilai berita, ADIKSIMBA, struktur, verifikasi, kata baku, vlog berita.</span></a>
+    <a class="m3" href="#bab3"><b>3 · Cerpen Sejarah</b><span>Tema, tokoh, alur, latar, sudut pandang, gaya bahasa, nilai, resensi.</span></a>
+    <a class="m6" href="#latihan"><b>Latihan</b><span>23 soal berbasis teks + pembahasan.</span></a>
+  </div>
+  <div class="box tip"><span class="lbl">Cara jawab soal berbasis teks</span>
+    <ol><li><b>Baca pertanyaannya dulu</b>, baru teksnya. Jadi kamu tahu apa yang dicari.</li>
+    <li>Cari <b>kata kunci</b> di teks yang cocok dengan pertanyaan.</li>
+    <li>Jawaban yang benar harus <b>bisa dibuktikan dari teks</b>, bukan dari pendapatmu sendiri.</li></ol>
+  </div>
+</header>
+
+<!-- ===================== BAB 1 ===================== -->
+<section class="t1" id="bab1">
+  <div class="bab x1"><div class="k">Bab 1</div><h2>Teks Argumentasi</h2>
+    <p>Teks yang berisi <b>pendapat</b> penulis, diperkuat <b>alasan dan bukti</b>, supaya pembaca percaya bahwa pendapat itu benar.</p></div>
+
+  <h3><span class="no">1.1</span> Struktur teks argumentasi</h3>
+  <div class="tbl"><table>
+    <tr><th>Bagian</th><th>Isi</th></tr>
+    <tr><td><b>Pernyataan pendapat (tesis)</b></td><td>Pendapat utama penulis tentang suatu masalah.</td></tr>
+    <tr><td><b>Argumentasi</b></td><td>Alasan + bukti pendukung: data, fakta, contoh, pendapat ahli.</td></tr>
+    <tr><td><b>Penegasan ulang (simpulan)</b></td><td>Menegaskan kembali pendapat, kadang ditambah saran.</td></tr>
+  </table></div>
+
+  <h3><span class="no">1.2</span> Ide pokok dan pola paragraf</h3>
+  <p><b>Ide pokok</b> = gagasan utama paragraf. Letaknya di <b>kalimat utama</b>. Kalimat lain cuma menjelaskan (kalimat penjelas).</p>
+  <figure><svg viewBox="0 0 480 134" class="fig" role="img" aria-label="Letak kalimat utama pada paragraf deduktif, induktif, campuran"><g transform="translate(0,0)"><rect x="4" y="22" width="148" height="104" rx="10" class="fp sl w1"/><text x="78" y="14" text-anchor="middle" class="sm bd">Deduktif</text><rect x="14" y="40" width="128" height="9" rx="4" class="f1"/><rect x="14" y="58" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="76" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="94" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="112" width="90" height="9" rx="4" class="fm op5"/></g><g transform="translate(162,0)"><rect x="4" y="22" width="148" height="104" rx="10" class="fp sl w1"/><text x="78" y="14" text-anchor="middle" class="sm bd">Induktif</text><rect x="14" y="40" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="58" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="76" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="94" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="112" width="90" height="9" rx="4" class="f1"/></g><g transform="translate(324,0)"><rect x="4" y="22" width="148" height="104" rx="10" class="fp sl w1"/><text x="78" y="14" text-anchor="middle" class="sm bd">Campuran</text><rect x="14" y="40" width="128" height="9" rx="4" class="f1"/><rect x="14" y="58" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="76" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="94" width="128" height="9" rx="4" class="fm op5"/><rect x="14" y="112" width="90" height="9" rx="4" class="f1"/></g></svg><figcaption>Gambar 1.1 · Pola paragraf ditentukan dari letak kalimat utama (garis biru).</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>Pola</th><th>Letak kalimat utama</th><th>Ciri</th></tr>
+    <tr><td><b>Deduktif</b></td><td>di <b>awal</b></td><td>umum → khusus. Kalimat pertama sudah berisi inti.</td></tr>
+    <tr><td><b>Induktif</b></td><td>di <b>akhir</b></td><td>khusus → umum. Biasanya diawali kata <i>jadi, dengan demikian, oleh karena itu</i>.</td></tr>
+    <tr><td><b>Campuran</b></td><td>di <b>awal dan akhir</b></td><td>inti disebut di awal, lalu ditegaskan lagi di akhir dengan kalimat yang mirip.</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Cara cepat nemuin kalimat utama</span>
+    <p>Coba hapus satu kalimat. Kalau paragrafnya jadi kehilangan inti, berarti itu kalimat utama. Kalimat utama sifatnya <b>umum</b> dan bisa "menaungi" semua kalimat lain. Kalimat penjelas biasanya berisi angka, contoh, atau rincian.</p>
+  </div>
+
+  <div class="ex"><div class="q"><b class="n">Contoh 1</b> Bacalah paragraf berikut.
+    <div class="teks">(1) Penggunaan gawai berlebihan dapat menurunkan prestasi belajar siswa. (2) Siswa yang bermain gawai lebih dari lima jam sehari cenderung kurang tidur. (3) Kurang tidur membuat konsentrasi di kelas menurun. (4) Selain itu, waktu belajar di rumah ikut berkurang karena tersita untuk media sosial.</div>
+    Ide pokok dan pola paragraf tersebut adalah …</div>
+    <div class="a">Kalimat (1) bersifat umum, kalimat (2)–(4) memberi rincian. <span class="ans">Ide pokok: gawai berlebihan menurunkan prestasi belajar · pola deduktif</span></div></div>
+
+  <h3><span class="no">1.3</span> Fakta dan opini</h3>
+  <div class="grid2">
+    <div class="box step"><span class="lbl">Fakta</span><ul>
+      <li>Sudah terjadi / nyata, <b>bisa dibuktikan</b>.</li>
+      <li>Sering memuat <b>angka, data, tempat, waktu</b>, hasil penelitian.</li>
+      <li>Contoh: <i>Pada 2025, sekolah itu memasang 40 panel surya.</i></li></ul></div>
+    <div class="box step"><span class="lbl">Opini</span><ul>
+      <li>Pendapat atau penilaian, <b>belum tentu benar</b>, bisa diperdebatkan.</li>
+      <li>Kata penanda: <i>menurut saya, sebaiknya, seharusnya, mungkin, tampaknya, perlu, sangat, paling</i>.</li>
+      <li>Contoh: <i>Sebaiknya semua sekolah memakai panel surya.</i></li></ul></div>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>"<b>Menurut ahli</b>, …" belum tentu opini. Kalau isinya <b>data hasil penelitian</b> ("Menurut BPS, jumlah penduduk … sebanyak …"), itu fakta. Kalau isinya <b>saran/penilaian</b>, itu opini. Lihat isinya, bukan cuma pembukanya.</p>
+  </div>
+
+  <h3><span class="no">1.4</span> Bukti pendukung, penalaran, dan simpulan</h3>
+  <ul>
+    <li><b>Bukti yang relevan</b> = langsung mendukung pendapat penulis. Bentuknya data statistik, hasil penelitian, contoh kejadian, atau pendapat ahli di bidangnya.</li>
+    <li><b>Simpulan yang sesuai</b> = tidak melebihi isi teks, tidak menambah hal yang tidak dibahas.</li>
+    <li><b>Tanggapan kritis</b> = setuju/tidak setuju + <b>alasan</b> + <b>bukti</b>. Bahasanya santun, tidak menyerang pribadi.</li>
+  </ul>
+  <div class="ex"><div class="q"><b class="n">Contoh 2</b> Pendapat: "Sekolah perlu menyediakan tempat sampah terpilah." Data mana yang paling relevan untuk mendukungnya?
+    <div class="opts-list">(A) Banyak siswa suka jajan di kantin. · (B) Survei OSIS: 70% sampah sekolah adalah plastik yang sebenarnya bisa didaur ulang. · (C) Kantin buka pukul 07.00. · (D) Sekolah punya taman yang luas.</div></div>
+    <div class="a"><span class="ans">B</span> Hanya B yang langsung menunjukkan kenapa sampah perlu dipilah.</div></div>
+
+  <h3><span class="no">1.5</span> Kohesi dan koherensi</h3>
+  <div class="grid2">
+    <div class="box step"><span class="lbl">Kohesi (padu bentuk)</span><p>Kalimat-kalimat tersambung lewat <b>kata penghubung</b> dan <b>kata rujukan</b>: <i>ini, itu, tersebut, -nya, ia, mereka, hal itu</i>.</p></div>
+    <div class="box step"><span class="lbl">Koherensi (padu makna)</span><p>Semua kalimat membahas <b>satu ide pokok</b> dan urutannya logis.</p></div>
+  </div>
+  <ul>
+    <li><b>Kalimat tidak padu</b> = kalimat yang <b>keluar dari ide pokok</b>. Cari kalimat yang topiknya beda sendiri.</li>
+    <li><b>Kata rujukan</b>: cari kata benda <b>sebelumnya</b> yang dirujuk. "Hal tersebut" biasanya merujuk ke isi kalimat tepat sebelumnya.</li>
+    <li><b>Paragraf rumpang</b>: kalimat yang diisi harus nyambung dengan kalimat <b>sebelum dan sesudahnya</b>.</li>
+  </ul>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b>
+    <div class="teks">(1) Membaca buku setiap hari melatih daya pikir. (2) Saat membaca, otak dipaksa memahami dan menghubungkan informasi. (3) Harga buku di toko daring kini sering didiskon. (4) Kebiasaan ini juga menambah kosakata pembaca.</div>
+    Kalimat tidak padu dan rujukan kata "ini" pada kalimat (4) adalah …</div>
+    <div class="a">Kalimat (3) membahas harga buku, keluar dari ide pokok "manfaat membaca". "Ini" merujuk ke <b>membaca buku setiap hari</b>.<br><span class="ans">Tidak padu: (3) · "ini" = membaca buku setiap hari</span></div></div>
+
+  <h3><span class="no">1.6</span> Kaidah kebahasaan: sinonim, antonim, konjungsi</h3>
+  <p><b>Sinonim</b> = sama makna (pandai – cerdas). <b>Antonim</b> = lawan makna (meningkat – menurun). Di soal, pilih yang cocok dengan <b>konteks kalimat</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Hubungan antargagasan</th><th>Konjungsi</th></tr>
+    <tr><td>Sebab</td><td>karena, sebab, oleh karena</td></tr>
+    <tr><td>Akibat</td><td>sehingga, akibatnya, oleh karena itu, maka</td></tr>
+    <tr><td>Pertentangan</td><td>tetapi, namun, sebaliknya, padahal</td></tr>
+    <tr><td>Penambahan</td><td>selain itu, dan, juga, bahkan, di samping itu</td></tr>
+    <tr><td>Syarat</td><td>jika, apabila, asalkan</td></tr>
+    <tr><td>Contoh</td><td>misalnya, contohnya, seperti</td></tr>
+    <tr><td>Simpulan</td><td>jadi, dengan demikian, oleh sebab itu</td></tr>
+    <tr><td>Waktu/urutan</td><td>kemudian, setelah itu, lalu, sebelum</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">Jebakan konjungsi</span>
+    <p><b>Namun</b> dan <b>oleh karena itu</b> dipakai di <b>awal kalimat</b> dan diikuti koma. <b>Tetapi</b> dan <b>sehingga</b> dipakai di <b>tengah kalimat</b>. Contoh: <i>Hujan turun deras. Namun, kami tetap berangkat.</i></p>
+  </div>
+
+  <h3><span class="no">1.7</span> Poster persuasif</h3>
+  <div class="tbl"><table>
+    <tr><th>Yang ditanya di soal</th><th>Cara menjawab</th></tr>
+    <tr><td><b>Pesan ajakan</b></td><td>Inti ajakannya: mengajak melakukan/tidak melakukan apa.</td></tr>
+    <tr><td><b>Sasaran</b></td><td>Siapa yang diajak (pelajar, pengendara, masyarakat umum). Lihat gambar, kata sapaan, dan tempat poster dipasang.</td></tr>
+    <tr><td><b>Unsur verbal</b></td><td>Tulisan: judul, slogan, kalimat ajakan. Efektif kalau <b>singkat, jelas, mudah dibaca</b>.</td></tr>
+    <tr><td><b>Unsur visual</b></td><td>Gambar, warna, tata letak. Efektif kalau <b>sesuai pesan</b> dan menarik perhatian.</td></tr>
+    <tr><td><b>Slogan yang sesuai</b></td><td>Singkat, padat, mudah diingat, sering berima, dan <b>sesuai tema</b> poster.</td></tr>
+  </table></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Poster bergambar bumi yang dililit plastik, ditujukan untuk siswa. Slogan yang paling sesuai adalah …
+    <div class="opts-list">(A) Belajar rajin, masa depan cerah. · (B) Kurangi plastik, selamatkan bumi! · (C) Plastik murah dan praktis. · (D) Ayo jaga kebersihan kelas.</div></div>
+    <div class="a"><span class="ans">B</span> Singkat, berupa ajakan, dan sesuai gambar (plastik + bumi). C malah tidak mengajak, D temanya beda.</div></div>
+</section>
+
+<!-- ===================== BAB 2 ===================== -->
+<section class="t2" id="bab2">
+  <div class="bab x2"><div class="k">Bab 2</div><h2>Teks Berita</h2>
+    <p>Teks yang melaporkan <b>peristiwa nyata</b> yang baru terjadi, secara <b>faktual, objektif, dan tidak beropini</b>.</p></div>
+
+  <h3><span class="no">2.1</span> Nilai berita (kenapa layak diberitakan)</h3>
+  <div class="tbl"><table>
+    <tr><th>Nilai berita</th><th>Artinya</th><th>Contoh</th></tr>
+    <tr><td><b>Aktualitas</b></td><td>Baru terjadi, masih hangat</td><td>Banjir tadi pagi</td></tr>
+    <tr><td><b>Kedekatan</b></td><td>Dekat dengan pembaca, secara tempat atau perasaan</td><td>Kejadian di kota sendiri</td></tr>
+    <tr><td><b>Kepentingan / dampak</b></td><td>Menyangkut atau berdampak ke banyak orang</td><td>Kenaikan harga BBM</td></tr>
+    <tr><td><b>Sisi kemanusiaan (human interest)</b></td><td>Menyentuh perasaan, membangkitkan empati</td><td>Kakek penjual koran yang tetap menyekolahkan cucunya</td></tr>
+    <tr><td>Keterkenalan</td><td>Melibatkan tokoh atau tempat terkenal</td><td>Presiden meresmikan jalan tol</td></tr>
+    <tr><td>Keluarbiasaan / konflik</td><td>Aneh, jarang terjadi, atau ada pertentangan</td><td>Hujan es di daerah tropis</td></tr>
+  </table></div>
+
+  <h3><span class="no">2.2</span> Unsur berita: ADIKSIMBA</h3>
+  <div class="rumus"><div class="big">A · DI · K · SI · M · BA</div><div class="cap"><b>A</b>pa · <b>Di</b> mana · <b>K</b>apan · <b>Si</b>apa · <b>M</b>engapa · <b>Ba</b>gaimana (5W + 1H)</div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul><li><b>Mengapa</b> = penyebab. <b>Bagaimana</b> = jalannya kejadian/kronologi/upaya penanganan.</li>
+    <li>Soal "unsur yang <b>tidak ada</b>": cek satu-satu keenam pertanyaan ke teks. Yang tidak bisa dijawab dari teks, itu jawabannya.</li></ul>
+  </div>
+
+  <h3><span class="no">2.3</span> Struktur teks berita (piramida terbalik)</h3>
+  <figure><svg viewBox="0 0 480 220" class="fig" role="img" aria-label="Piramida terbalik struktur berita">
+<polygon points="10,10 400,10 342,80 68,80" class="f2"/>
+<polygon points="68,84 342,84 284,154 126,154" class="f2s s2 w2"/>
+<polygon points="126,158 284,158 205,214" class="fm op5"/>
+<text x="205" y="40" text-anchor="middle" class="bd tw">KEPALA BERITA</text>
+<text x="205" y="60" text-anchor="middle" class="sm tw">judul + teras: apa, siapa, di mana, kapan</text>
+<text x="205" y="114" text-anchor="middle" class="bd">TUBUH BERITA</text>
+<text x="205" y="134" text-anchor="middle" class="sm">rincian, mengapa, bagaimana, narasumber</text>
+<text x="205" y="186" text-anchor="middle" class="sm bd">EKOR</text>
+<text x="412" y="34" class="sm mu">paling</text><text x="412" y="50" class="sm mu">penting</text>
+<text x="412" y="190" class="sm mu">kurang</text><text x="412" y="206" class="sm mu">penting</text>
+</svg><figcaption>Gambar 2.1 · Informasi paling penting di atas, makin ke bawah makin tidak penting. Kalau berita harus dipotong, yang dipotong bagian bawah.</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>Bagian</th><th>Isi dan fungsi</th></tr>
+    <tr><td><b>Kepala berita</b> (judul + teras/lead)</td><td>Ringkasan inti peristiwa, menjawab sebagian besar ADIKSIMBA (biasanya apa, siapa, di mana, kapan). Paragraf pertama.</td></tr>
+    <tr><td><b>Tubuh berita</b></td><td>Rincian: kronologi, penyebab (mengapa), cara (bagaimana), keterangan dan kutipan <b>narasumber</b>.</td></tr>
+    <tr><td><b>Ekor berita</b></td><td>Informasi tambahan yang kurang penting, boleh dihilangkan.</td></tr>
+  </table></div>
+
+  <h3><span class="no">2.4</span> Menyusun kepala berita dari catatan liputan</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Catatan liputan:
+    <div class="teks">Apa: lomba daur ulang sampah · Siapa: 120 siswa dari 15 SMA · Di mana: aula SMAN 3 Serang · Kapan: Sabtu, 21 November 2026 · Mengapa: memperingati Hari Cinta Puspa dan Satwa · Bagaimana: peserta membuat karya dari sampah plastik dalam 3 jam</div>
+    Susunlah kepala berita (teras) yang tepat.</div>
+    <div class="a">Gabungkan unsur terpenting dalam <b>satu-dua kalimat</b>, pakai kalimat berita (bukan ajakan, bukan opini):
+      <div class="teks">Sebanyak 120 siswa dari 15 SMA mengikuti lomba daur ulang sampah di aula SMAN 3 Serang, Sabtu (21/11/2026), dalam rangka memperingati Hari Cinta Puspa dan Satwa.</div>
+      <span class="ans">Apa, siapa, di mana, kapan, mengapa ada di satu kalimat</span></div></div>
+  <div class="box tip"><span class="lbl">Ciri pilihan jawaban kepala berita yang benar</span>
+    <ul><li>Lengkap unsur pentingnya (minimal apa, siapa, di mana, kapan).</li>
+    <li><b>Tidak ada opini</b> ("sangat meriah", "luar biasa") dan tidak ada ajakan.</li>
+    <li>Penulisan tanggal dan nama tempat benar.</li></ul>
+  </div>
+
+  <h3><span class="no">2.5</span> Isi berita dan verifikasi informasi</h3>
+  <ul>
+    <li><b>Simpulan berita</b>: intinya apa yang terjadi, tidak menambah hal baru.</li>
+    <li><b>Relevansi</b>: informasi yang berhubungan langsung dengan peristiwa utama.</li>
+    <li><b>Layak berita</b>: peristiwa yang memenuhi nilai berita (baru, penting, dekat, menyentuh).</li>
+  </ul>
+  <div class="box step"><span class="lbl">Langkah verifikasi (cek kebenaran berita)</span>
+    <ol><li>Cek <b>sumber</b>: media resmi/terpercaya atau akun tidak jelas?</li>
+    <li><b>Bandingkan</b> dengan berita dari beberapa media lain.</li>
+    <li><b>Konfirmasi</b> ke narasumber atau pihak berwenang langsung.</li>
+    <li>Cek <b>tanggal</b> dan keaslian <b>foto/video</b> (bisa jadi kejadian lama).</li>
+    <li>Waspadai judul yang provokatif/berlebihan.</li></ol>
+  </div>
+
+  <h3><span class="no">2.6</span> Kaidah kebahasaan berita</h3>
+  <div class="grid2">
+    <div class="tbl"><table>
+      <tr><th>Baku</th><th>Tidak baku</th></tr>
+      <tr><td>aktivitas</td><td>aktifitas</td></tr>
+      <tr><td>analisis</td><td>analisa</td></tr>
+      <tr><td>apotek</td><td>apotik</td></tr>
+      <tr><td>izin</td><td>ijin</td></tr>
+      <tr><td>jadwal</td><td>jadual</td></tr>
+      <tr><td>kualitas</td><td>kwalitas</td></tr>
+      <tr><td>praktik</td><td>praktek</td></tr>
+      <tr><td>risiko</td><td>resiko</td></tr>
+      <tr><td>sistem</td><td>sistim</td></tr>
+      <tr><td>teknik</td><td>tehnik</td></tr>
+      <tr><td>objek</td><td>obyek</td></tr>
+      <tr><td>nasihat</td><td>nasehat</td></tr>
+      <tr><td>Jumat</td><td>Jum'at</td></tr>
+      <tr><td>cabai</td><td>cabe</td></tr>
+      <tr><td>kreatif, efektif</td><td>kreatip, efektip</td></tr>
+    </table></div>
+    <div>
+      <div class="box step"><span class="lbl">Huruf kapital</span><ul>
+        <li>Awal kalimat, nama orang, nama hari/bulan, nama geografi (Sungai Ciujung), nama lembaga (Dinas Kesehatan).</li>
+        <li>Setiap kata dalam <b>judul</b>, kecuali kata tugas (di, ke, dari, dan, yang, untuk).</li>
+        <li>Nama arah <b>tidak kapital</b> kalau bukan nama tempat: <i>ke arah barat</i>, tapi <i>Jawa Barat</i>.</li></ul></div>
+      <div class="box step"><span class="lbl">Tanda baca kutipan narasumber</span>
+        <p>"Kami akan memperbaiki jalan itu minggu depan<b>,</b>" <b>kata</b> Kepala Dinas. → koma di dalam tanda petik, "kata" huruf kecil.</p></div>
+    </div>
+  </div>
+
+  <h3><span class="no">2.7</span> Vlog berita</h3>
+  <div class="tbl"><table>
+    <tr><th>Aspek</th><th>Yang baik</th></tr>
+    <tr><td><b>Naskah pembuka</b></td><td>Sapaan singkat + langsung menyebut inti peristiwa (apa, di mana, kapan). Bukan basa-basi panjang.</td></tr>
+    <tr><td><b>Audio</b></td><td>Suara jelas, volume cukup, tidak tertutup bising.</td></tr>
+    <tr><td><b>Visual</b></td><td>Gambar stabil, terang, menampilkan lokasi/kejadian yang diberitakan.</td></tr>
+    <tr><td><b>Penyampaian</b></td><td>Runtut, intonasi jelas, tidak terlalu cepat.</td></tr>
+    <tr><td><b>Prinsip jurnalistik</b></td><td>Faktual, <b>berimbang</b> (dua pihak), <b>tidak beropini</b>, menyebut narasumber, tidak menyebar hoaks atau data pribadi.</td></tr>
+  </table></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Naskah pembuka vlog berita yang paling informatif adalah …
+    <div class="opts-list">(A) Halo semuanya, jangan lupa like dan subscribe ya! · (B) Halo, Sobat! Saya sedang di Pasar Rau, Serang, Senin pagi ini, tempat harga cabai naik hingga dua kali lipat sejak sepekan terakhir. · (C) Wah, hari ini panas sekali, ya. · (D) Menurut saya pedagang di sini curang.</div></div>
+    <div class="a"><span class="ans">B</span> Langsung menyebut di mana, kapan, dan apa yang terjadi. D beropini, melanggar prinsip jurnalistik.</div></div>
+</section>
+
+<!-- ===================== BAB 3 ===================== -->
+<section class="t3" id="bab3">
+  <div class="bab x3"><div class="k">Bab 3</div><h2>Cerpen Berlatar Sejarah &amp; Resensi</h2>
+    <p>Cerita pendek fiksi yang <b>latarnya peristiwa sejarah nyata</b> (misalnya masa penjajahan, proklamasi, pertempuran 10 November). Tokohnya bisa rekaan, tapi peristiwa latarnya benar terjadi.</p></div>
+
+  <div class="teks" id="cerpen"><b>Kutipan cerpen untuk contoh soal di bab ini</b><br><br>
+  (1) Surabaya, November 1945. Asap hitam menggantung di atas kota, dan setiap dentuman membuat kaca jendela bergetar seperti ketakutan. (2) Aku meringkuk di balik karung pasir bersama Darman. (3) "Kau pulang saja, Man. Ibumu sendirian," bisikku. (4) Darman menggeleng. (5) Tangannya gemetar, tetapi ia tetap menggenggam bambu runcing itu erat-erat. (6) "Kalau semua pulang, siapa yang menjaga kota ini?" katanya pelan. (7) Pagi itu aku belajar bahwa berani bukan berarti tidak takut.</div>
+
+  <h3><span class="no">3.1</span> Peristiwa sejarah dan tema</h3>
+  <ul>
+    <li><b>Peristiwa sejarah</b>: cari petunjuk waktu dan tempat nyata. Di kutipan: <i>Surabaya, November 1945</i> → <b>pertempuran 10 November di Surabaya</b>.</li>
+    <li><b>Tema</b> = gagasan dasar cerita, dilihat dari <b>konflik utamanya</b>. Di kutipan: <b>keberanian dan pengorbanan membela tanah air</b>.</li>
+  </ul>
+
+  <h3><span class="no">3.2</span> Tokoh dan penokohan</h3>
+  <div class="grid2">
+    <div class="box step"><span class="lbl">Jenis tokoh</span><ul>
+      <li><b>Protagonis</b>: tokoh utama/baik.</li>
+      <li><b>Antagonis</b>: penentang protagonis.</li>
+      <li><b>Tritagonis</b>: penengah/pendamai.</li>
+      <li><b>Tokoh sederhana (datar)</b>: satu sifat saja.</li>
+      <li><b>Tokoh bulat (kompleks)</b>: punya <b>campuran sifat</b>, baik dan buruk, bisa berubah.</li></ul></div>
+    <div class="box step"><span class="lbl">Teknik penggambaran watak</span><ul>
+      <li><b>Analitik (langsung)</b>: pengarang langsung menyebut sifatnya. "Darman anak yang pemberani."</li>
+      <li><b>Dramatik (tidak langsung)</b>: lewat <b>tindakan, dialog, pikiran</b>, tanggapan tokoh lain, atau lingkungan.</li>
+      <li><b>Campuran</b>: gabungan analitik dan dramatik.</li></ul></div>
+  </div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Watak Darman dan cara pengarang menggambarkannya dalam kutipan cerpen adalah …</div>
+    <div class="a">Kalimat (5) dan (6): tangannya gemetar tapi tetap menggenggam bambu runcing, dan ia menolak pulang. Wataknya <b>pemberani dan rela berkorban</b>, digambarkan lewat <b>tindakan dan dialog</b>.<br><span class="ans">Pemberani · teknik dramatik (tindakan dan dialog)</span></div></div>
+  <div class="box trap"><span class="lbl">Istilah "campuran" di soal</span>
+    <p>Bisa berarti <b>tokoh bulat</b> (punya sifat baik dan buruk sekaligus), atau <b>teknik penokohan campuran</b> (analitik + dramatik). Lihat konteks pertanyaannya: tanya <b>tokohnya</b> atau tanya <b>cara penggambarannya</b>.</p>
+  </div>
+
+  <h3><span class="no">3.3</span> Alur dan konflik</h3>
+  <figure><svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Grafik tahapan alur cerita">
+<line x1="20" y1="160" x2="500" y2="160" class="smu w1"/>
+<path d="M30,150 L120,150 C200,150 230,40 290,30 C340,24 360,120 420,140 L500,145" class="s3 w3 nf"/>
+<circle cx="75" cy="150" r="6" class="f3"/><circle cx="200" cy="100" r="6" class="f3"/><circle cx="290" cy="30" r="7" class="f3"/><circle cx="380" cy="118" r="6" class="f3"/><circle cx="465" cy="143" r="6" class="f3"/>
+<text x="75" y="180" text-anchor="middle" class="sm bd">Orientasi</text>
+<text x="200" y="180" text-anchor="middle" class="sm bd">Komplikasi</text>
+<text x="290" y="180" text-anchor="middle" class="sm bd c3">Klimaks</text>
+<text x="380" y="180" text-anchor="middle" class="sm bd">Resolusi</text>
+<text x="465" y="180" text-anchor="middle" class="sm bd">Koda</text>
+<text x="300" y="20" class="sm mu">puncak konflik</text>
+</svg><figcaption>Gambar 3.1 · Tahapan alur. Tiap tahap terjadi karena tahap sebelumnya (hubungan sebab-akibat).</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>Tahap</th><th>Isi</th></tr>
+    <tr><td><b>Orientasi</b></td><td>Pengenalan tokoh, latar, situasi awal.</td></tr>
+    <tr><td><b>Komplikasi</b></td><td>Masalah mulai muncul dan berkembang.</td></tr>
+    <tr><td><b>Klimaks</b></td><td>Puncak konflik, paling menegangkan.</td></tr>
+    <tr><td><b>Resolusi</b></td><td>Konflik mulai/selesai terpecahkan.</td></tr>
+    <tr><td><b>Koda</b></td><td>Pesan atau komentar penutup (tidak selalu ada).</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Jenis alur</b>: maju (urut), mundur/sorot balik (flashback), campuran.</li>
+    <li><b>Konflik batin</b> (dalam diri tokoh) vs <b>konflik fisik/sosial</b> (dengan tokoh lain, alam, masyarakat).</li>
+    <li><b>Penyelesaian yang logis</b> = sesuai sebab-akibat dan watak tokoh, bukan tiba-tiba ajaib.</li>
+  </ul>
+
+  <h3><span class="no">3.4</span> Latar dan sudut pandang</h3>
+  <p><b>Latar</b>: tempat (Surabaya), waktu (November 1945, pagi), <b>suasana</b> (mencekam). Bukti suasana dicari dari kata-kata seperti <i>asap hitam, dentuman, meringkuk, gemetar</i>.</p>
+  <div class="tbl"><table>
+    <tr><th>Sudut pandang</th><th>Ciri / bukti di teks</th></tr>
+    <tr><td><b>Orang pertama pelaku utama</b></td><td>"Aku" menceritakan dirinya sendiri sebagai tokoh utama.</td></tr>
+    <tr><td><b>Orang pertama pelaku sampingan</b></td><td>"Aku" ada di cerita, tapi yang diceritakan terutama <b>tokoh lain</b>.</td></tr>
+    <tr><td><b>Orang ketiga serba tahu</b></td><td>Pakai <b>dia/ia/nama</b>; pencerita tahu isi hati <b>semua</b> tokoh.</td></tr>
+    <tr><td><b>Orang ketiga terbatas (pengamat)</b></td><td>Pakai dia/nama; pencerita cuma tahu yang tampak atau isi hati <b>satu</b> tokoh.</td></tr>
+  </table></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Sudut pandang kutipan cerpen di atas adalah …</div>
+    <div class="a">Pencerita memakai "aku" dan ikut ada di cerita (kalimat 2, 3, 7). Tapi tindakan berani yang disorot adalah Darman, jadi bisa dibaca sebagai <b>pelaku sampingan</b>. Kalau pilihannya hanya "orang pertama" vs "orang ketiga", jawab <b>orang pertama</b>.<br><span class="ans">Orang pertama (aku), cenderung pelaku sampingan</span></div></div>
+
+  <h3><span class="no">3.5</span> Gaya bahasa (majas)</h3>
+  <div class="tbl"><table>
+    <tr><th>Majas</th><th>Ciri</th><th>Contoh</th></tr>
+    <tr><td><b>Personifikasi</b></td><td>benda mati seolah hidup/bersifat manusia</td><td>kaca jendela bergetar <i>seperti ketakutan</i></td></tr>
+    <tr><td><b>Simile</b></td><td>perbandingan dengan kata <i>seperti, bagai, laksana</i></td><td>wajahnya pucat bagai kapas</td></tr>
+    <tr><td><b>Metafora</b></td><td>perbandingan langsung tanpa kata pembanding</td><td>pemuda itu <i>tulang punggung</i> keluarga</td></tr>
+    <tr><td><b>Hiperbola</b></td><td>melebih-lebihkan</td><td>suaranya membelah langit</td></tr>
+    <tr><td><b>Litotes</b></td><td>merendahkan diri</td><td>mampirlah ke gubuk kami</td></tr>
+    <tr><td><b>Ironi</b></td><td>sindiran halus, berkebalikan dengan kenyataan</td><td>rapi sekali kamarmu, sampai kaus kaki di atas meja</td></tr>
+    <tr><td><b>Sarkasme</b></td><td>sindiran kasar</td><td>dasar otak udang!</td></tr>
+    <tr><td><b>Repetisi</b></td><td>pengulangan kata untuk penegasan</td><td>merdeka, sekali merdeka, tetap merdeka</td></tr>
+    <tr><td><b>Metonimia</b></td><td>menyebut merek/ciri untuk bendanya</td><td>ayah membeli Honda baru</td></tr>
+    <tr><td><b>Sinekdoke</b></td><td>sebagian untuk seluruh (pars pro toto) atau seluruh untuk sebagian (totem pro parte)</td><td>tak tampak <i>batang hidungnya</i> · <i>Indonesia</i> menang</td></tr>
+  </table></div>
+  <div class="box tip"><span class="lbl">Fungsi gaya bahasa</span>
+    <p>Di soal "fungsi", jawabannya biasanya: <b>menghidupkan suasana</b>, <b>menegaskan perasaan tokoh</b>, atau membuat gambaran lebih jelas. Contoh: "kaca bergetar seperti ketakutan" berfungsi menegaskan suasana mencekam.</p>
+  </div>
+
+  <h3><span class="no">3.6</span> Amanat dan nilai kehidupan</h3>
+  <ul>
+    <li><b>Amanat</b> = pesan pengarang, dilihat dari <b>konflik dan cara penyelesaiannya</b>. Kutipan: <i>keberanian adalah tetap bertindak benar walaupun takut</i> (kalimat 7).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Nilai</th><th>Berkaitan dengan</th><th>Contoh di cerpen sejarah</th></tr>
+    <tr><td><b>Politik</b></td><td>kekuasaan, pemerintahan, perjuangan bangsa</td><td>rakyat melawan penjajah untuk mempertahankan kemerdekaan</td></tr>
+    <tr><td><b>Moral</b></td><td>baik-buruk perilaku</td><td>berani, jujur, rela berkorban</td></tr>
+    <tr><td><b>Agama</b></td><td>hubungan dengan Tuhan</td><td>tokoh berdoa sebelum bertempur</td></tr>
+    <tr><td><b>Sosial</b></td><td>hubungan dengan sesama</td><td>tolong-menolong, peduli ibu teman</td></tr>
+  </table></div>
+
+  <h3><span class="no">3.7</span> Resensi cerpen</h3>
+  <div class="tbl"><table>
+    <tr><th>Bagian resensi</th><th>Isi</th></tr>
+    <tr><td><b>Identitas</b></td><td>judul, pengarang, penerbit, tahun, tebal buku</td></tr>
+    <tr><td><b>Pendahuluan/orientasi</b></td><td>pengantar tentang karya atau pengarang</td></tr>
+    <tr><td><b>Sinopsis</b></td><td><b>ringkasan isi cerita</b> (tanpa penilaian)</td></tr>
+    <tr><td><b>Kelebihan</b></td><td>hal yang bagus: alur, bahasa, penokohan, nilai</td></tr>
+    <tr><td><b>Kelemahan</b></td><td>hal yang kurang: salah ketik, alur lambat, istilah sulit</td></tr>
+    <tr><td><b>Simpulan/rekomendasi</b></td><td>layak dibaca atau tidak, untuk siapa</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Penilaian yang objektif</span>
+    <p>Penilaian peresensi harus <b>berdasarkan bukti dari isi cerita</b>, bukan selera pribadi atau menyerang pengarang. ✗ "Ceritanya jelek, saya tidak suka perang." ✓ "Bagian tengah cerita terasa lambat karena deskripsi pertempuran diulang tiga kali."</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan resensi</span>
+    <ul><li>Kalimat yang <b>menceritakan isi</b> = sinopsis. Kalimat yang <b>menilai</b> = kelebihan/kelemahan.</li>
+    <li>Kalau soal minta "penilaian yang tidak sesuai dengan isi cerita", cari klaim peresensi yang <b>tidak ada buktinya</b> di cerpen.</li></ul>
+  </div>
+</section>
+
+<section id="latihan">
+  <div class="bab xl"><div class="k">Uji diri</div><h2>Latihan (model soal ASAS)</h2>
+    <p>Semua teks di latihan ini rekaan untuk latihan. Kerjakan dulu, baru ketuk soalnya untuk membuka pembahasan.</p></div>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">1. <div class="teks">(1) Kantin sehat perlu diterapkan di semua sekolah. (2) Data UKS sekolah tahun ini mencatat 35% siswa kelas XI mengalami kelebihan berat badan. (3) Di kantin, makanan tinggi gula dan minyak dijual setiap hari. (4) Menurut saya, kantin sehat adalah solusi paling tepat. (5) Oleh karena itu, sekolah sebaiknya hanya menjual makanan bergizi seimbang.</div>Pola paragraf di atas adalah …<br><span class="opts">A. deduktif · B. induktif · C. campuran · D. naratif · E. deskriptif</span></span></summary>
+    <div class="body"><b>C. campuran.</b> Ide pokok (kantin sehat perlu diterapkan) ada di kalimat (1) dan ditegaskan lagi di (5).</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">2. Berdasarkan teks kantin sehat di atas, kalimat fakta terdapat pada nomor …<br><span class="opts">A. (1) dan (4) · B. (2) dan (3) · C. (4) dan (5) · D. (1) dan (5) · E. (3) dan (4)</span></span></summary>
+    <div class="body"><b>B. (2) dan (3).</b> Berisi data dan kenyataan yang bisa dicek. (4) ada "menurut saya", (5) ada "sebaiknya".</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">3. Simpulan yang sesuai dengan isi teks kantin sehat adalah …<br><span class="opts">A. Semua siswa wajib berolahraga setiap pagi. · B. Kantin sehat perlu diterapkan untuk mencegah siswa kelebihan berat badan. · C. Makanan berminyak dilarang di seluruh Indonesia. · D. Siswa kelas XI malas makan sayur. · E. UKS harus menimbang siswa setiap hari.</span></span></summary>
+    <div class="body"><b>B.</b> Pilihan lain menambah hal yang tidak dibahas teks.</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">4. Lengkapi dengan konjungsi yang tepat: "Banyak siswa tahu bahaya minuman manis. ___, mereka tetap membelinya setiap hari."<br><span class="opts">A. Oleh karena itu · B. Namun · C. Selain itu · D. Misalnya · E. Jadi</span></span></summary>
+    <div class="body"><b>B. Namun</b> (hubungan pertentangan: tahu bahaya ↔ tetap membeli).</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">5. <div class="teks">(1) Olahraga pagi bermanfaat bagi kesehatan jantung. (2) Detak jantung yang terlatih membuat aliran darah lebih lancar. (3) Sepatu lari bermerek kini harganya makin mahal. (4) Selain itu, olahraga pagi membantu tubuh menyerap vitamin D dari sinar matahari.</div>Kalimat yang tidak padu adalah …<br><span class="opts">A. (1) · B. (2) · C. (3) · D. (4) · E. tidak ada</span></span></summary>
+    <div class="body"><b>C. (3).</b> Membahas harga sepatu, keluar dari ide pokok manfaat olahraga pagi.</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">6. Sinonim kata <i>signifikan</i> dalam kalimat "Jumlah sampah plastik di sekolah meningkat signifikan." adalah …<br><span class="opts">A. sedikit · B. berarti (cukup besar) · C. perlahan · D. tetap · E. menurun</span></span></summary>
+    <div class="body"><b>B. berarti/cukup besar.</b></div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">7. Sebuah poster bergambar pelajar mengendarai motor bertuliskan "Pakai helmmu, sayangi nyawamu!". Sasaran poster tersebut adalah …<br><span class="opts">A. pedagang helm · B. polisi lalu lintas · C. pelajar pengendara motor · D. guru · E. orang tua</span></span></summary>
+    <div class="body"><b>C.</b> Dilihat dari gambar (pelajar naik motor) dan isi ajakan.</div></details>
+  <details><summary><span class="pill p1">Bab 1</span> <span class="qtext">8. Tanggapan kritis yang paling tepat terhadap pendapat "Sekolah sebaiknya hanya menjual makanan bergizi" adalah …<br><span class="opts">A. Pendapat itu bodoh. · B. Saya setuju karena data UKS menunjukkan banyak siswa kelebihan berat badan, tetapi sekolah perlu menjaga harga tetap terjangkau. · C. Terserah sekolah saja. · D. Saya tidak suka makanan sehat. · E. Penulisnya pasti tidak pernah jajan.</span></span></summary>
+    <div class="body"><b>B.</b> Ada sikap, alasan, bukti, dan bahasanya santun.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">9. <div class="teks"><b>Serang</b> — Sebanyak 300 rumah di Kecamatan Kasemen terendam banjir setinggi 80 cm pada Selasa (17/11/2026) pagi. Banjir terjadi karena hujan deras selama enam jam membuat sungai di wilayah itu meluap. "Air mulai masuk rumah sekitar pukul 04.00," kata Rohman, warga setempat. Petugas BPBD mengevakuasi 120 warga ke masjid terdekat menggunakan perahu karet.</div>Unsur <b>mengapa</b> dalam berita di atas adalah …<br><span class="opts">A. 300 rumah terendam · B. hujan deras selama enam jam membuat sungai meluap · C. Selasa pagi · D. warga dievakuasi ke masjid · E. Rohman, warga setempat</span></span></summary>
+    <div class="body"><b>B.</b> Mengapa = penyebab.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">10. Unsur <b>bagaimana</b> dalam berita banjir tersebut adalah …<br><span class="opts">A. Kecamatan Kasemen · B. banjir setinggi 80 cm · C. petugas BPBD mengevakuasi 120 warga dengan perahu karet · D. hujan deras · E. Selasa (17/11/2026)</span></span></summary>
+    <div class="body"><b>C.</b> Bagaimana = jalannya peristiwa/penanganan.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">11. Kalimat pertama berita banjir tersebut termasuk bagian …<br><span class="opts">A. ekor berita · B. tubuh berita · C. kepala berita (teras) · D. kutipan narasumber · E. simpulan</span></span></summary>
+    <div class="body"><b>C. kepala berita</b>, karena memuat inti: apa, di mana, kapan, berapa banyak.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">12. Berita tentang seorang guru honorer yang berjalan kaki 10 km setiap hari untuk mengajar di desa terpencil paling menonjolkan nilai berita …<br><span class="opts">A. aktualitas · B. keterkenalan · C. sisi kemanusiaan · D. konflik · E. kedekatan</span></span></summary>
+    <div class="body"><b>C. sisi kemanusiaan</b> (menyentuh perasaan).</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">13. Kamu menerima pesan berantai: "Besok sekolah libur karena banjir." Langkah verifikasi yang paling tepat adalah …<br><span class="opts">A. langsung meneruskan ke grup kelas · B. mengecek pengumuman resmi sekolah atau bertanya ke wali kelas · C. percaya karena banyak yang mengirim · D. menghapus pesan tanpa membaca · E. membuat status di media sosial</span></span></summary>
+    <div class="body"><b>B.</b> Konfirmasi ke sumber resmi.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">14. Kalimat yang seluruh katanya baku adalah …<br><span class="opts">A. Petugas melakukan analisa resiko sebelum memberi ijin. · B. Petugas melakukan analisis risiko sebelum memberi izin. · C. Petugas melakukan analisis resiko sebelum memberi izin. · D. Petugas melakukan analisa risiko sebelum memberi ijin. · E. Petugas melakukan analisis risiko sebelum memberi ijin.</span></span></summary>
+    <div class="body"><b>B.</b> Baku: analisis, risiko, izin.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">15. Penulisan huruf kapital yang benar terdapat pada kalimat …<br><span class="opts">A. Rapat dipimpin Kepala dinas kesehatan pada hari senin. · B. Rapat dipimpin Kepala Dinas Kesehatan pada hari Senin. · C. Rapat dipimpin kepala Dinas kesehatan pada Hari Senin. · D. Banjir bergerak ke arah Barat. · E. rapat dipimpin Kepala Dinas Kesehatan pada hari Senin.</span></span></summary>
+    <div class="body"><b>B.</b> Nama lembaga dan nama hari kapital; kata "hari" kecil; arah mata angin tidak kapital kalau bukan nama tempat.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">16. Penulisan kutipan narasumber yang benar adalah …<br><span class="opts">A. "Kami akan terus memantau ketinggian air" kata Kepala BPBD. · B. "Kami akan terus memantau ketinggian air," kata Kepala BPBD. · C. "Kami akan terus memantau ketinggian air", Kata Kepala BPBD. · D. "Kami akan terus memantau ketinggian air." kata Kepala BPBD. · E. Kami akan terus memantau ketinggian air, "kata Kepala BPBD."</span></span></summary>
+    <div class="body"><b>B.</b> Koma di dalam tanda petik, "kata" huruf kecil.</div></details>
+  <details><summary><span class="pill p2">Bab 2</span> <span class="qtext">17. Sebuah vlog berita direkam di pinggir jalan raya. Suara pembawa berita tertutup bunyi kendaraan, tetapi gambarnya jelas dan isinya runtut. Aspek yang perlu diperbaiki adalah …<br><span class="opts">A. visual · B. audio · C. naskah pembuka · D. kelengkapan unsur berita · E. prinsip berimbang</span></span></summary>
+    <div class="body"><b>B. audio.</b></div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">18. <div class="teks">(1) Batavia, 1942. Pasar Senen mendadak sunyi ketika truk-truk tentara Jepang lewat. (2) Mak Isah buru-buru menutup lapak sayurnya. (3) Ia selalu ketus kepada pembeli yang menawar, tetapi diam-diam memberikan sebungkus nasi kepada anak-anak yang kelaparan. (4) "Zaman susah, Nak. Kalau bukan kita yang saling menolong, siapa lagi?" ujarnya kepada Sarip. (5) Langit sore itu seolah ikut menahan napas.</div>Peristiwa sejarah yang menjadi latar kutipan cerpen di atas adalah …<br><span class="opts">A. Pertempuran 10 November · B. Proklamasi Kemerdekaan · C. masa awal pendudukan Jepang di Batavia · D. Sumpah Pemuda · E. Agresi Militer Belanda II</span></span></summary>
+    <div class="body"><b>C.</b> Petunjuk: Batavia, 1942, truk-truk tentara Jepang.</div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">19. Watak Mak Isah dalam kutipan cerpen tersebut menunjukkan bahwa ia termasuk tokoh …<br><span class="opts">A. datar, karena hanya ketus · B. bulat/campuran, karena ketus tetapi dermawan · C. antagonis, karena memarahi pembeli · D. tritagonis · E. figuran</span></span></summary>
+    <div class="body"><b>B.</b> Kalimat (3) menunjukkan dua sifat yang berlawanan sekaligus: ketus dan suka menolong.</div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">20. Majas pada kalimat (5) "Langit sore itu seolah ikut menahan napas" dan fungsinya adalah …<br><span class="opts">A. hiperbola, untuk melucu · B. personifikasi, untuk menegaskan suasana tegang · C. metafora, untuk membandingkan langit · D. ironi, untuk menyindir · E. litotes, untuk merendah</span></span></summary>
+    <div class="body"><b>B. personifikasi.</b> Langit diberi sifat manusia (menahan napas) untuk menghidupkan suasana tegang.</div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">21. Nilai kehidupan yang paling menonjol pada kalimat (4) adalah nilai …<br><span class="opts">A. agama · B. politik · C. sosial · D. budaya · E. ekonomi</span></span></summary>
+    <div class="body"><b>C. sosial</b> (saling menolong sesama).</div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">22. Sudut pandang kutipan cerpen Mak Isah adalah …<br><span class="opts">A. orang pertama pelaku utama · B. orang pertama pelaku sampingan · C. orang ketiga · D. orang kedua · E. campuran orang pertama dan kedua</span></span></summary>
+    <div class="body"><b>C. orang ketiga.</b> Pencerita memakai "ia" dan nama tokoh, tidak ada "aku".</div></details>
+  <details><summary><span class="pill p3">Bab 3</span> <span class="qtext">23. Kalimat berikut yang merupakan <b>kelemahan</b> cerpen dalam sebuah resensi adalah …<br><span class="opts">A. Cerpen ini berkisah tentang pedagang sayur di Pasar Senen pada 1942. · B. Penulis menggambarkan suasana pendudukan Jepang dengan detail. · C. Banyak istilah Jepang yang dipakai tanpa penjelasan sehingga pembaca muda sulit memahami beberapa bagian. · D. Cerpen ini cocok dibaca pelajar. · E. Tokoh Mak Isah digambarkan dengan kuat.</span></span></summary>
+    <div class="body"><b>C.</b> A = sinopsis, B dan E = kelebihan, D = rekomendasi.</div></details>
+  <div class="box tip" style="margin-top:28px"><span class="lbl">Strategi di ruang ujian</span>
+    <ul><li>Baca pertanyaannya dulu, baru cari jawabannya di teks.</li>
+    <li>Jawaban yang benar <b>bisa ditunjuk buktinya</b> di teks. Pilihan yang menambah informasi baru biasanya salah.</li>
+    <li>Untuk kata baku dan ejaan, cek <b>tiap kata</b> di pilihan, jangan cuma satu.</li></ul>
+  </div>
+  <p class="foot">Disusun dari kisi-kisi SAS Bahasa Indonesia kelas XI semester ganjil 2026/2027. Contoh teks dan data di halaman ini rekaan untuk latihan.</p>
+</section>
+
+</main>
+<script>
+(function(){try{
+var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var a=links[cur];if(a){var box=a.parentNode;var l=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'})}}
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
+}catch(e){}})();
+</script>
+<script>
+(function(){try{
+function lbl(st,en){var now=new Date(),s=new Date(st+':00+07:00'),e=new Date(en+':00+07:00');
+ if(now>=e)return['Selesai ✓','ok'];if(now>=s)return['Lagi ujian','now'];
+ var dd=function(d){return Date.UTC(+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',year:'numeric'}),+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',month:'numeric'})-1,+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',day:'numeric'}))};
+ var n=Math.round((dd(s)-dd(now))/864e5);
+ if(n<=0){var h=Math.floor((s-now)/36e5),m=Math.ceil((s-now)%36e5/6e4);if(m===60){h++;m=0}return['Hari ini · '+(h?h+' jam ':'')+(m?m+' mnt':'')+' lagi','soon']}
+ if(n===1)return['Besok','soon'];return[n+' hari lagi','']}
+function run(){[].forEach.call(document.querySelectorAll('[data-start]'),function(el){var r=lbl(el.dataset.start,el.dataset.end);
+ var t=el.classList.contains('cd')?el:el.querySelector('.cd');if(t){t.textContent=r[0];t.className='cd '+r[1]}
+ if(el.tagName==='LI'||el.dataset.mark){el.classList.toggle('isdone',r[1]==='ok')}});
+ [].forEach.call(document.querySelectorAll('.sched li'),function(li){var it=li.querySelectorAll('[data-start]');var all=it.length&&[].every.call(it,function(x){return x.classList.contains('isdone')});li.classList.toggle('done',!!all)})}
+run();setInterval(run,30000);
+}catch(e){}})();
+</script>
+</body>
+</html>

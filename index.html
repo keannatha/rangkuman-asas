@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman ASAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rak buku belajar milik sendiri, hangat dan rapi
+   IDEA: sampul-sampul buku catatan berwarna yang dijajarkan
+   PICTURE: kartu mapel bergaya sampul buku, warna per bab sama dengan halaman materi
+   COLOUR and TYPE: sama dengan halaman rangkuman (biru, hijau, oranye, biru laut, merah muda) · Bricolage + Atkinson
+   LAYOUT: satu kolom di HP, dua kolom di layar lebar */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff; --b2:#0b8a69; --b2s:#ddf4ec; --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa; --b5:#c2335b; --b5s:#fde6ee; --why:#7449d4; --whys:#efe8ff;
+  --tip:#13865a; --tips:#e3f6ec; --trap:#b97c00;
+  --font-d:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-b:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+    --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+    --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27; --why:#bba0ff; --whys:#29213f;
+    --tip:#5fd69c; --tips:#123425; --trap:#ffca52; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27; --why:#bba0ff; --whys:#29213f;
+  --tip:#5fd69c; --tips:#123425; --trap:#ffca52; color-scheme:dark;
+}
+*{box-sizing:border-box; min-width:0}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--font-b); overflow-x:clip}
+a{color:inherit}
+main{max-width:980px; margin:0 auto; padding:28px 16px 64px}
+h1,h2,h3{font-family:var(--font-d); margin:0; line-height:1.1; text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px); font-weight:800}
+h2{font-size:24px; font-weight:800; margin:40px 0 4px}
+.sub{color:var(--muted); margin:10px 0 0; max-width:60ch}
+.stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.stat{background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:10px 14px}
+.stat b{display:block; font-family:var(--font-d); font-size:26px; line-height:1}
+.stat span{font-size:13px; color:var(--muted)}
+.hint{color:var(--muted); font-size:14px; margin:0 0 14px}
+
+/* kartu mapel = sampul buku */
+.shelf{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+@media (max-width:700px){ .shelf{grid-template-columns:1fr} }
+.book{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column}
+.cover{padding:18px 18px 16px; color:var(--paper); position:relative}
+.cover .k{font-size:13px; font-weight:700; opacity:.9}
+.cover h3{font-size:26px; font-weight:800; margin-top:2px}
+.cover p{margin:6px 0 0; font-size:14px; opacity:.95}
+.cover svg{position:absolute; right:14px; top:14px; width:58px; height:58px; opacity:.9}
+.m-mtk .cover{background:linear-gradient(135deg,var(--b1),var(--why))}
+.m-fis .cover{background:linear-gradient(135deg,var(--b4),var(--b2))}
+.chap{list-style:none; margin:0; padding:10px 12px 4px}
+.chap li{margin:0}
+.chap a{display:flex; align-items:center; gap:10px; padding:10px 8px; border-radius:10px; text-decoration:none; min-height:44px}
+.chap a:hover,.chap a:focus-visible{background:var(--bg)}
+.chap .n{flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:13px; color:var(--paper)}
+.chap .t{font-weight:700; font-size:15px; line-height:1.25}
+.chap .t small{display:block; font-weight:400; color:var(--muted); font-size:13px}
+.c1{background:var(--b1)} .c2{background:var(--b2)} .c3{background:var(--b3)} .c4{background:var(--b4)} .c5{background:var(--b5)} .cw{background:var(--why)} .ct{background:var(--trap)}
+.actions{display:flex; gap:8px; padding:6px 18px 18px; margin-top:auto; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border-radius:12px; font-weight:700; text-decoration:none; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:15px; cursor:pointer; font-family:inherit}
+.btn.main{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--why); outline-offset:2px}
+
+/* target harian */
+.todo{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; padding:16px}
+.add{display:flex; gap:8px}
+.add input{flex:1; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); padding:0 12px; font:16px var(--font-b)}
+.list{list-style:none; margin:14px 0 0; padding:0}
+.list li{display:flex; align-items:center; gap:10px; padding:8px 4px; border-top:1px solid var(--line)}
+.list label{flex:1; display:flex; align-items:center; gap:10px; min-height:40px; cursor:pointer}
+.list input[type=checkbox]{width:22px; height:22px; accent-color:var(--tip); flex:none}
+.list .done span{text-decoration:line-through; color:var(--muted)}
+.x{background:none; border:0; color:var(--muted); font-size:20px; width:40px; height:40px; border-radius:10px; cursor:pointer}
+.x:hover{background:var(--bg)}
+.empty{color:var(--muted); font-size:14px; padding:10px 4px 0}
+.row{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.row .btn{min-height:40px; font-size:14px}
+.bar{height:8px; border-radius:99px; background:var(--bg); margin-top:12px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--tip); transition:width .3s}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} }
+.sched{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.sched li{background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; gap:14px; align-items:center}
+.sched .d{flex:none; width:58px; text-align:center; font-family:var(--font-d)}
+.sched .d b{display:block; font-size:24px; line-height:1}
+.sched .d span{font-size:12px; color:var(--muted)}
+.sched .m{display:flex; flex-wrap:wrap; gap:6px}
+.sched .m a, .sched .m span{font-weight:700; font-size:14px; padding:6px 10px; border-radius:999px; text-decoration:none; border:1.5px solid var(--line)}
+.sched .tag{font-size:12px; font-weight:700; color:var(--trap); display:block; margin-bottom:4px}
+.sched li.done .d{opacity:.6}
+.sched .m [data-start]{display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 6px}
+.sched .m .cd{font-size:11px; padding:2px 8px}
+.sched .cd.day{margin-bottom:6px}
+.sched .m .isdone .cd{}
+.cover .cd{margin-left:6px}
+.sched small{font-weight:400; color:var(--muted); margin-left:4px}
+.sched .nolink{color:var(--muted); border-style:dashed}
+.m-bin .cover{background:linear-gradient(135deg,var(--b5),var(--b3))}
+.m-sbd .cover{background:linear-gradient(135deg,var(--b3),var(--trap))}
+.badge{display:inline-block; background:var(--paper); color:var(--ink); font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; margin-bottom:6px}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.book.empty{border-style:dashed}
+.book.empty .cover{background:var(--bg); color:var(--ink)}
+.book.empty .cover h3{color:var(--ink)}
+.book.empty .cover p{color:var(--muted)}
+.book.empty .badge{background:var(--paper); border:1.5px solid var(--line)}
+.soon-box{margin:0 18px 18px; padding:14px; border:1.5px dashed var(--line); border-radius:12px; color:var(--muted); font-size:14px; text-align:center}
+
+.jb{background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:0 14px; margin:28px 0 8px}
+.jb summary{list-style:none; cursor:pointer; display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; padding:14px 26px 14px 0; position:relative; min-height:44px}
+.jb summary::-webkit-details-marker{display:none}
+.jb .jt{font-family:var(--font-d); font-weight:800; font-size:20px}
+.jb .jn{font-size:14px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap}
+.jb .jn b{color:var(--ink)}
+.jb .chev{position:absolute; right:4px; top:50%; width:10px; height:10px; border-right:2.5px solid var(--muted); border-bottom:2.5px solid var(--muted); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+.jb[open] .chev{transform:translateY(-30%) rotate(-135deg)}
+.jb[open]{padding-bottom:14px}
+.top{position:relative; overflow:hidden; border-radius:22px; padding:22px 20px 20px; margin-top:6px; color:var(--ink);
+  background:
+   radial-gradient(90% 70% at 100% 0%, color-mix(in srgb,var(--why) 16%,transparent), transparent 65%),
+   radial-gradient(70% 60% at 0% 100%, color-mix(in srgb,var(--b2) 12%,transparent), transparent 65%),
+   var(--paper);
+  border:1.5px solid var(--line)}
+.top::before{content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,var(--b1),var(--why),var(--b5),var(--b3),var(--trap),var(--b2)); opacity:.85}
+.top>*{position:relative; z-index:1}
+.top .deco{position:absolute; right:-46px; top:-52px; width:160px; height:160px; z-index:0}
+.top .d1{fill:color-mix(in srgb,var(--why) 14%,transparent)} .top .d2{fill:color-mix(in srgb,var(--trap) 12%,transparent)} .top .d3{fill:color-mix(in srgb,var(--b2) 12%,transparent)} .top .d4{fill:color-mix(in srgb,var(--b5) 18%,transparent)}
+.top .kick{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--muted); background:var(--bg); border:1px solid var(--line); padding:5px 11px; border-radius:999px}
+.top .dot{width:8px; height:8px; border-radius:50%; background:var(--tip)}
+.top h1{color:var(--ink); margin:14px 0 6px; font-size:clamp(34px,9vw,52px); line-height:1.02; letter-spacing:-.02em}
+.top .grad{color:var(--why)}
+.top .sub{color:var(--muted); max-width:34ch; margin:0}
+.top .stats{margin-top:18px}
+.top .stat{background:var(--bg); border:1px solid var(--line); flex:1 1 0; min-width:0; padding:10px 12px; border-top-width:3px}
+.top .stat span{color:var(--muted); font-size:12px; white-space:nowrap}
+.top .stat b small{font-size:15px; color:var(--muted); margin-left:1px}
+.top .stat.s1{border-top-color:var(--b1)} .top .stat.s2{border-top-color:var(--b2)} .top .stat.s3{border-top-color:var(--b5)}
+.top a.stat{text-decoration:none; color:inherit}
+.kl{background:var(--paper); border:1.5px solid var(--line); border-radius:18px; padding:14px}
+.kl-tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg); padding:4px; border-radius:12px}
+.kl-tab{font:inherit; font-weight:700; font-size:15px; min-height:42px; border:0; border-radius:9px; background:transparent; color:var(--muted); cursor:pointer}
+.kl-tab.on{background:var(--paper); color:var(--ink); box-shadow:0 1px 0 var(--line), 0 0 0 1.5px var(--line)}
+.kl-mapel{display:flex; gap:6px; overflow-x:auto; padding:12px 0 4px; scrollbar-width:none}
+.kl-mapel::-webkit-scrollbar{display:none}
+.kl-mapel button{flex:none; font:inherit; font-size:13.5px; font-weight:700; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); background:transparent; color:var(--muted); cursor:pointer}
+.kl-mapel button.on{border-color:var(--why); color:var(--why); background:color-mix(in srgb,var(--why) 12%,transparent)}
+.kl-meta{display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; color:var(--muted); margin:8px 0}
+.kl-meta .muted{font-weight:400}
+.kl-q{font-size:16px; line-height:1.55}
+.kl-q .qtext{display:block}
+.kl-q .opts{display:block; margin-top:8px; color:var(--muted)}
+.kl-q .teks,.kl-a .teks{background:var(--bg); border-left:4px solid var(--b1); padding:10px 12px; border-radius:10px; margin:8px 0}
+.kl-q svg,.kl-a svg{max-width:100%; height:auto}
+.kl-a{margin-top:12px; padding:12px 14px; border-radius:12px; background:color-mix(in srgb,var(--tip) 12%,transparent); border:1.5px solid color-mix(in srgb,var(--tip) 40%,transparent)}
+.kl-a .muted{color:var(--muted)}
+.kl-row{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.kl-row .btn{flex:1 1 0; min-width:0; padding:0 10px}
+.card3d{display:block; width:100%; height:210px; perspective:1000px; border:0; padding:0; background:none; cursor:pointer; font:inherit; color:inherit}
+.card3d .inner{position:relative; display:block; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d}
+.card3d.flip .inner{transform:rotateY(180deg)}
+.card3d .face{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:18px; border-radius:16px; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:1.5px solid var(--line)}
+.card3d .front{background:var(--bg); font-family:var(--font-d); font-weight:800; font-size:24px; line-height:1.2; border-top:4px solid var(--why)}
+.card3d .back{background:color-mix(in srgb,var(--why) 10%,var(--paper)); transform:rotateY(180deg); font-size:16.5px; line-height:1.5; border-top:4px solid var(--tip)}
+@media (prefers-reduced-motion:reduce){.card3d .inner{transition:none}}
+.kl-tabs{grid-template-columns:1fr 1fr}
+.kl-tab{font-size:14px}
+[hidden]{display:none!important}
+.wr .pv{display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px}
+.kl-tip{font-size:13px; color:var(--muted); margin:8px 0 0}
+.ch{display:grid; gap:8px; margin-top:12px}
+.opt{display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:15px; line-height:1.45; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; min-height:44px}
+.opt .L{flex:none; width:24px; height:24px; border-radius:7px; display:grid; place-items:center; font-weight:800; font-size:13px; background:var(--paper); border:1.5px solid var(--line)}
+.opt.sel{border-color:var(--why)} .opt.sel .L{background:var(--why); color:var(--paper); border-color:var(--why)}
+.opt.right{border-color:var(--tip); background:color-mix(in srgb,var(--tip) 14%,var(--bg))} .opt.right .L{background:var(--tip); color:var(--paper); border-color:var(--tip)}
+.opt.wrong{border-color:#e11d48; background:color-mix(in srgb,#e11d48 12%,var(--bg))} .opt.wrong .L{background:#e11d48; color:#fff; border-color:#e11d48}
+.opt:disabled{cursor:default; opacity:1}
+.cek,.reveal{margin-top:12px; width:100%}
+.bs{display:grid; gap:8px; margin-top:12px}
+.bsr{display:flex; gap:10px; align-items:center; justify-content:space-between; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:8px 10px}
+.bsr.right{border-color:var(--tip)} .bsr.wrong{border-color:#e11d48}
+.bst{font-size:14.5px; line-height:1.4}
+.bsb{flex:none; display:flex; gap:6px; align-items:center}
+.bsb button{font:inherit; font-weight:800; width:40px; height:38px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer}
+.bsb button.sel{background:var(--why); border-color:var(--why); color:var(--paper)}
+.bsb em{font-style:normal; font-weight:800; color:var(--tip); font-size:13px}
+.bsr.wrong .bsb em{color:#e11d48}
+.self{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; font-size:14px; color:var(--muted)}
+.self span{flex-basis:100%}
+.self .btn{flex:1}
+.flash{min-height:0; font-weight:800; font-size:14px; margin-top:10px}
+.flash:empty{display:none}
+.flash.good{color:var(--tip)} .flash.bad{color:#e11d48}
+#qSkor{font-weight:400} #qSkor b{color:var(--ink)}
+.btn.good{background:var(--tip); border-color:var(--tip); color:var(--paper)}
+.btn.bad{border-color:#e11d48; color:#e11d48}
+.btn.wide{width:100%}
+.kl-row.small .btn{min-height:38px; font-size:13.5px}
+.link{font:inherit; font-size:13px; font-weight:700; background:none; border:1.5px solid var(--line); color:var(--muted); border-radius:999px; padding:3px 10px; cursor:pointer}
+.link.on{border-color:var(--why); color:var(--why)}
+.pbar{height:6px; border-radius:99px; background:var(--bg); overflow:hidden; margin:2px 0 6px}
+.pbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--b2),var(--tip)); border-radius:99px; transition:width .3s}
+.ok-tag{color:var(--tip)}
+.tap{text-align:center; font-size:12.5px; color:var(--muted); margin:6px 0 0}
+.minfo{background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:14px; margin:8px 0 12px; line-height:1.6}
+.timer{font-variant-numeric:tabular-nums; color:var(--ink)} .timer.low{color:#e11d48}
+.mscore{text-align:center; padding:16px; border-radius:14px; background:var(--bg); border:1.5px solid var(--line); margin:8px 0 14px}
+.mscore b{display:block; font-family:var(--font-d); font-size:52px; line-height:1; color:var(--why)}
+.mscore span{font-size:14px; color:var(--muted)}
+#mEnd h4{margin:6px 0 8px; font-size:16px}
+.wr{border:1.5px solid var(--line); border-radius:12px; padding:0 12px; margin-bottom:8px; background:var(--bg)}
+.wr summary{cursor:pointer; font-weight:700; padding:10px 0}
+.wr .kl-a{margin-bottom:12px}
+.ol{margin:8px 0 0; padding-left:22px}
+.rs{background:var(--bg); border:1.5px solid var(--line); border-left:5px solid var(--b1); border-radius:12px; padding:12px 14px; margin-top:10px}
+.rs.r2{border-left-color:var(--b2)} .rs.r3{border-left-color:var(--b3)} .rs.r4{border-left-color:var(--b4)} .rs.r5{border-left-color:var(--b5)}
+.rs h4{margin:0 0 6px; font-family:var(--font-d); font-size:17px}
+.rs ul{margin:0; padding-left:18px} .rs li{margin:4px 0; line-height:1.5; font-size:15px}
+.foot{margin-top:40px; color:var(--muted); font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="150" cy="50" r="38" class="d1"/>
+      <rect x="40" y="96" width="70" height="70" rx="16" transform="rotate(-14 75 131)" class="d2"/>
+      <path d="M150 120 l34 60 h-68z" class="d3"/>
+      <circle cx="60" cy="40" r="12" class="d4"/>
+    </svg>
+    <div class="kick"><span class="dot"></span><span id="today">Hari ini</span> · XI.6</div>
+    <h1>Rangkuman <span class="grad">ASAS</span></h1>
+    <p class="sub">Semua rangkuman di satu tempat. Ketuk bab yang mau dipelajari, langsung loncat ke materinya.</p>
+    <div class="stats">
+      <div class="stat s1"><b>4<small>/13</small></b><span>mapel siap</span></div>
+      <div class="stat s2"><b>16</b><span>bab</span></div>
+      <a class="stat s3" href="#kilat"><b>86</b><span>soal latihan</span></a>
+    </div>
+  </header>
+
+  <details class="jb">
+    <summary>
+      <span class="jt">Jadwal ujian</span>
+      <span class="jn" id="nextEx">Berikutnya: …</span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <p class="hint" style="margin-top:12px">ASAS Ganjil 2026/2027 · XI.6. <span class="cd ok">hijau</span> sudah ujian · <span class="cd soon" style="animation:none">merah</span> belum. Garis putus-putus = belum ada rangkuman.</p>
+  <ul class="sched">
+    <li data-start="2026-11-26T07:30" data-end="2026-11-26T11:30"><div class="d"><b>26</b><span>Kam, Nov</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-11-26T07:30" data-end="2026-11-26T09:00">Pendidikan Agama <small>07.30</small> <span class="cd"></span></span><a href="matematika.html" data-start="2026-11-26T09:30" data-end="2026-11-26T11:30">Matematika Wajib <small>09.30</small> <span class="cd"></span></a></div></div></li>
+    <li data-start="2026-11-27T07:00" data-end="2026-11-27T11:00"><div class="d"><b>27</b><span>Jum, Nov</span></div><div><span class="cd day"></span><div class="m"><a href="bindo.html" data-start="2026-11-27T07:00" data-end="2026-11-27T09:00">Bahasa Indonesia <small>07.00</small> <span class="cd"></span></a><a href="senibudaya.html" data-start="2026-11-27T09:30" data-end="2026-11-27T11:00">Seni Budaya <small>09.30</small> <span class="cd"></span></a></div></div></li>
+    <li data-start="2026-11-30T07:30" data-end="2026-11-30T11:30"><div class="d"><b>30</b><span>Sen, Nov</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-11-30T07:30" data-end="2026-11-30T09:00">Sejarah Wajib <small>07.30</small> <span class="cd"></span></span><a href="fisika.html" data-start="2026-11-30T09:30" data-end="2026-11-30T11:30">Fisika <small>09.30</small> <span class="cd"></span></a></div></div></li>
+    <li data-start="2026-12-01T07:30" data-end="2026-12-01T11:30"><div class="d"><b>1</b><span>Sel, Des</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-12-01T07:30" data-end="2026-12-01T09:30">Kimia <small>07.30</small> <span class="cd"></span></span><span class="nolink" data-start="2026-12-01T10:00" data-end="2026-12-01T11:30">Penjas Orkes <small>10.00</small> <span class="cd"></span></span></div></div></li>
+    <li data-start="2026-12-02T07:30" data-end="2026-12-02T12:00"><div class="d"><b>2</b><span>Rab, Des</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-12-02T07:30" data-end="2026-12-02T09:30">Biologi <small>07.30</small> <span class="cd"></span></span><span class="nolink" data-start="2026-12-02T10:00" data-end="2026-12-02T12:00">Bahasa Jepang <small>10.00</small> <span class="cd"></span></span></div></div></li>
+    <li data-start="2026-12-03T07:30" data-end="2026-12-03T11:30"><div class="d"><b>3</b><span>Kam, Des</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-12-03T07:30" data-end="2026-12-03T09:00">PPKN <small>07.30</small> <span class="cd"></span></span><span class="nolink" data-start="2026-12-03T09:30" data-end="2026-12-03T11:30">Bahasa Inggris <small>09.30</small> <span class="cd"></span></span></div></div></li>
+    <li data-start="2026-12-04T07:00" data-end="2026-12-04T09:00"><div class="d"><b>4</b><span>Jum, Des</span></div><div><span class="cd day"></span><div class="m"><span class="nolink" data-start="2026-12-04T07:00" data-end="2026-12-04T09:00">Matematika Tingkat Lanjut <small>07.00</small> <span class="cd"></span></span></div></div></li>
+  </ul>
+  </details>
+
+  <h2>Mata pelajaran</h2>
+  <p class="hint">Urut sesuai jadwal ujian. Kotak bergaris putus-putus belum ada isinya.</p>
+  <div class="shelf">
+    <article class="book empty" data-start="2026-11-26T07:30" data-end="2026-11-26T09:00">
+      <div class="cover">
+        <span class="badge">Kam, 26 Nov · 07.30</span><span class="cd" data-start="2026-11-26T07:30" data-end="2026-11-26T09:00"></span>
+        <h3>Pendidikan Agama</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book m-mtk" data-start="2026-11-26T09:30" data-end="2026-11-26T11:30">
+      <div class="cover">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="20" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 18h18M45 9v18M36 46h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="badge">Kam, 26 Nov · 09.30</span><span class="cd" data-start="2026-11-26T09:30" data-end="2026-11-26T11:30"></span>
+        <h3>Matematika Wajib</h3>
+        <p>3 bab · 27 contoh soal · 20 latihan</p>
+      </div>
+      <ul class="chap">
+        <li><a href="matematika.html#bab1"><span class="n c1">1</span><span class="t">Barisan &amp; Deret<small>aritmetika, geometri, tak hingga, aritmetika → geometri</small></span></a></li>
+        <li><a href="matematika.html#bab2"><span class="n c2">2</span><span class="t">Komposisi &amp; Invers Fungsi<small>domain, f∘g, fungsi yang hilang, invers, soal cerita</small></span></a></li>
+        <li><a href="matematika.html#bab3"><span class="n c3">3</span><span class="t">Lingkaran<small>sudut, juring &amp; arsiran, garis singgung, sabuk</small></span></a></li>
+        <li><a href="matematika.html#rumus"><span class="n cw">∑</span><span class="t">Lembar rumus</span></a></li>
+        <li><a href="matematika.html#latihan"><span class="n ct">?</span><span class="t">Latihan campuran<small>20 soal, ketuk untuk buka pembahasan</small></span></a></li>
+      </ul>
+      <div class="actions"><a class="btn main" href="matematika.html">Buka dari awal</a></div>
+    </article>
+    <article class="book m-bin" data-start="2026-11-27T07:00" data-end="2026-11-27T09:00">
+      <div class="cover">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 14h28M10 24h40M10 34h34M10 44h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="badge">Jum, 27 Nov · 07.00</span><span class="cd" data-start="2026-11-27T07:00" data-end="2026-11-27T09:00"></span>
+        <h3>Bahasa Indonesia</h3>
+        <p>3 bab · 8 contoh soal · 23 latihan</p>
+      </div>
+      <ul class="chap">
+        <li><a href="bindo.html#bab1"><span class="n c1">1</span><span class="t">Teks Argumentasi<small>pola paragraf, fakta-opini, kohesi, konjungsi, poster</small></span></a></li>
+        <li><a href="bindo.html#bab2"><span class="n c2">2</span><span class="t">Teks Berita<small>nilai berita, ADIKSIMBA, struktur, kata baku, vlog</small></span></a></li>
+        <li><a href="bindo.html#bab3"><span class="n c3">3</span><span class="t">Cerpen Berlatar Sejarah<small>tokoh, alur, sudut pandang, majas, nilai, resensi</small></span></a></li>
+        <li><a href="bindo.html#latihan"><span class="n ct">?</span><span class="t">Latihan<small>23 soal, ketuk untuk buka pembahasan</small></span></a></li>
+      </ul>
+      <div class="actions"><a class="btn main" href="bindo.html">Buka dari awal</a></div>
+    </article>
+    <article class="book m-sbd" data-start="2026-11-27T09:30" data-end="2026-11-27T11:00">
+      <div class="cover">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="22" rx="10" ry="5" transform="rotate(45 22 22)"/><ellipse cx="38" cy="22" rx="10" ry="5" transform="rotate(-45 38 22)"/><ellipse cx="22" cy="38" rx="10" ry="5" transform="rotate(-45 22 38)"/><ellipse cx="38" cy="38" rx="10" ry="5" transform="rotate(45 38 38)"/></g></svg>
+        <span class="badge">Jum, 27 Nov · 09.30</span><span class="cd" data-start="2026-11-27T09:30" data-end="2026-11-27T11:00"></span>
+        <h3>Seni Budaya</h3>
+        <p>5 bab · 23 latihan</p>
+      </div>
+      <ul class="chap">
+        <li><a href="senibudaya.html#bab1"><span class="n c1">1</span><span class="t">Teknik Seni Rupa 2D<small>arsir, dusel, pointilis, blok, aquarel, plakat</small></span></a></li>
+        <li><a href="senibudaya.html#bab2"><span class="n c2">2</span><span class="t">Unsur, Warna, Prinsip<small>lingkaran warna, komplementer, ciri karya baik</small></span></a></li>
+        <li><a href="senibudaya.html#bab3"><span class="n c3">3</span><span class="t">Batik: Alat &amp; Proses<small>hari batik, alat bahan, malam, pewarna, urutan</small></span></a></li>
+        <li><a href="senibudaya.html#bab4"><span class="n c4">4</span><span class="t">Motif Batik Daerah<small>Banten, Betawi, Bali, Cirebon, Garut, Solo, kawung</small></span></a></li>
+        <li><a href="senibudaya.html#bab5"><span class="n c5">5</span><span class="t">Aliran &amp; Tokoh Lukis<small>realisme sampai surealisme</small></span></a></li>
+        <li><a href="senibudaya.html#latihan"><span class="n ct">?</span><span class="t">Latihan<small>23 soal model ASAS</small></span></a></li>
+      </ul>
+      <div class="actions"><a class="btn main" href="senibudaya.html">Buka dari awal</a></div>
+    </article>
+    <article class="book empty" data-start="2026-11-30T07:30" data-end="2026-11-30T09:00">
+      <div class="cover">
+        <span class="badge">Sen, 30 Nov · 07.30</span><span class="cd" data-start="2026-11-30T07:30" data-end="2026-11-30T09:00"></span>
+        <h3>Sejarah Wajib</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book m-fis" data-start="2026-11-30T09:30" data-end="2026-11-30T11:30">
+      <div class="cover">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 44c8-14 14-14 22 0s14 14 22 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <span class="badge">Sen, 30 Nov · 09.30</span><span class="cd" data-start="2026-11-30T09:30" data-end="2026-11-30T11:30"></span>
+        <h3>Fisika</h3>
+        <p>5 bab · 39 contoh soal · 20 latihan</p>
+      </div>
+      <ul class="chap">
+        <li><a href="fisika.html#bab1"><span class="n c1">1</span><span class="t">Dinamika Rotasi<small>momen gaya, inersia, menggelinding, kesetimbangan</small></span></a></li>
+        <li><a href="fisika.html#bab2"><span class="n c2">2</span><span class="t">Elastisitas &amp; Gerak Harmonik<small>Hooke, susunan pegas, GHS, bandul</small></span></a></li>
+        <li><a href="fisika.html#bab3"><span class="n c3">3</span><span class="t">Fluida Statis<small>hidrostatis, Pascal, Archimedes, kapilaritas</small></span></a></li>
+        <li><a href="fisika.html#bab4"><span class="n c4">4</span><span class="t">Fluida Dinamis<small>kontinuitas, Bernoulli, Torricelli, sayap pesawat</small></span></a></li>
+        <li><a href="fisika.html#bab5"><span class="n c5">5</span><span class="t">Suhu, Kalor &amp; Perpindahannya<small>pemuaian, Asas Black, konduksi–radiasi</small></span></a></li>
+        <li><a href="fisika.html#rumus"><span class="n cw">∑</span><span class="t">Lembar rumus</span></a></li>
+        <li><a href="fisika.html#latihan"><span class="n ct">?</span><span class="t">Latihan campuran<small>20 soal, ketuk untuk buka pembahasan</small></span></a></li>
+      </ul>
+      <div class="actions"><a class="btn main" href="fisika.html">Buka dari awal</a></div>
+    </article>
+    <article class="book empty" data-start="2026-12-01T07:30" data-end="2026-12-01T09:30">
+      <div class="cover">
+        <span class="badge">Sel, 1 Des · 07.30</span><span class="cd" data-start="2026-12-01T07:30" data-end="2026-12-01T09:30"></span>
+        <h3>Kimia</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-01T10:00" data-end="2026-12-01T11:30">
+      <div class="cover">
+        <span class="badge">Sel, 1 Des · 10.00</span><span class="cd" data-start="2026-12-01T10:00" data-end="2026-12-01T11:30"></span>
+        <h3>Penjas Orkes</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-02T07:30" data-end="2026-12-02T09:30">
+      <div class="cover">
+        <span class="badge">Rab, 2 Des · 07.30</span><span class="cd" data-start="2026-12-02T07:30" data-end="2026-12-02T09:30"></span>
+        <h3>Biologi</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-02T10:00" data-end="2026-12-02T12:00">
+      <div class="cover">
+        <span class="badge">Rab, 2 Des · 10.00</span><span class="cd" data-start="2026-12-02T10:00" data-end="2026-12-02T12:00"></span>
+        <h3>Bahasa Jepang</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-03T07:30" data-end="2026-12-03T09:00">
+      <div class="cover">
+        <span class="badge">Kam, 3 Des · 07.30</span><span class="cd" data-start="2026-12-03T07:30" data-end="2026-12-03T09:00"></span>
+        <h3>PPKN</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-03T09:30" data-end="2026-12-03T11:30">
+      <div class="cover">
+        <span class="badge">Kam, 3 Des · 09.30</span><span class="cd" data-start="2026-12-03T09:30" data-end="2026-12-03T11:30"></span>
+        <h3>Bahasa Inggris</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+    <article class="book empty" data-start="2026-12-04T07:00" data-end="2026-12-04T09:00">
+      <div class="cover">
+        <span class="badge">Jum, 4 Des · 07.00</span><span class="cd" data-start="2026-12-04T07:00" data-end="2026-12-04T09:00"></span>
+        <h3>Matematika Tingkat Lanjut</h3>
+        <p>Belum ada isinya</p>
+      </div>
+      <div class="soon-box">Rangkuman bakal ditambahin di sini. Kirim kisi-kisinya aja.</div>
+    </article>
+  </div>
+
+  <h2 id="kilat">Belajar kilat</h2>
+  <p class="hint">Mapel otomatis pilih yang ujiannya paling dekat. Skor dan kartu hafal tersimpan di HP ini.</p>
+  <section class="kl">
+    <div class="kl-tabs" role="tablist">
+      <button class="kl-tab on" data-mode="q" role="tab">⚡ Soal kilat</button>
+      <button class="kl-tab" data-mode="c" role="tab">🃏 Kartu hafalan</button>
+      <button class="kl-tab" data-mode="m" role="tab">⏱ Ujian mini</button>
+      <button class="kl-tab" data-mode="r" role="tab">📄 Ringkasan</button>
+    </div>
+    <div class="kl-mapel" id="klMapel"></div>
+
+    <div id="klQ">
+      <div class="kl-meta"><span id="qNo"></span><span id="qSkor"></span></div>
+      <div id="qBox"></div>
+      <div class="flash" id="qFlash" aria-live="polite"></div>
+      <div class="kl-row"><button class="btn" id="qReset">Reset skor</button><button class="btn main" id="qNext">Lewati →</button></div>
+    </div>
+
+    <div id="klC" hidden>
+      <div class="kl-meta"><span id="cProg"></span><button class="link" id="cOnly">Hanya yang belum hafal</button></div>
+      <div class="pbar"><i id="cBar"></i></div>
+      <div class="kl-meta"><span id="cNo"></span><span class="ok-tag" id="cTag"></span></div>
+      <button class="card3d" id="card" aria-live="polite"><span class="inner"><span class="face front" id="cFront"></span><span class="face back" id="cBack"></span></span></button>
+      <p class="tap">ketuk kartu buat balik</p>
+      <div class="kl-row" id="cMark"><button class="btn bad" id="cNo2">✗ Belum</button><button class="btn good" id="cYes">✓ Hafal</button></div>
+      <div class="kl-row small"><button class="btn" id="cPrev">← Balik</button><button class="btn" id="cShuf">Acak</button><button class="btn" id="cReset">Reset</button></div>
+    </div>
+
+    <div id="klM" hidden>
+      <div id="mStart"><p class="minfo" id="mInfo"></p><button class="btn main wide" id="mBegin">Mulai ujian mini</button></div>
+      <div id="mRun" hidden>
+        <div class="kl-meta"><span id="mNo"></span><span class="timer" id="mTime"></span></div>
+        <div class="pbar"><i id="mBar"></i></div>
+        <div id="mBox"></div>
+        <div class="kl-row"><button class="btn main wide" id="mGo" hidden>Lanjut →</button></div>
+      </div>
+      <div id="mEnd" hidden></div>
+    </div>
+
+    <div id="klR" hidden><div id="rBox"></div></div>
+  </section>
+
+  <p class="foot">Kirim kisi-kisi mapel lain buat ditambahkan.</p>
+</main>
+<script>
+(function(){try{
+function lbl(st,en){var now=new Date(),s=new Date(st+':00+07:00'),e=new Date(en+':00+07:00');
+ if(now>=e)return['Selesai ✓','ok'];if(now>=s)return['Lagi ujian','now'];
+ var dd=function(d){return Date.UTC(+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',year:'numeric'}),+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',month:'numeric'})-1,+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',day:'numeric'}))};
+ var n=Math.round((dd(s)-dd(now))/864e5);
+ if(n<=0){var h=Math.floor((s-now)/36e5),m=Math.ceil((s-now)%36e5/6e4);if(m===60){h++;m=0}return['Hari ini · '+(h?h+' jam ':'')+(m?m+' mnt':'')+' lagi','soon']}
+ if(n===1)return['Besok','soon'];return[n+' hari lagi','']}
+function run(){
+ [].forEach.call(document.querySelectorAll('[data-start]'),function(el){var r=lbl(el.dataset.start,el.dataset.end);
+  el.classList.toggle('isdone',r[1]==='ok');
+  var li=el.tagName==='LI'?null:el.closest('.sched li');
+  var t=el.classList.contains('cd')?el:el.querySelector('.cd');if(!t)return;
+  if(li){var dr=lbl(li.dataset.start,li.dataset.end)[1];if(dr!=='now'){t.textContent='';t.className='cd';return}r=[r[0].replace('Hari ini · ','').replace(' jam ','j ').replace(' mnt','m'),r[1]]}
+  t.textContent=r[0];t.className='cd'+(el.tagName==='LI'?' day ':' ')+r[1]});
+ [].forEach.call(document.querySelectorAll('.sched li'),function(li){li.classList.toggle('done',li.classList.contains('isdone'))});
+ (function(){var nx=document.getElementById('nextEx');if(!nx)return;var it=[].slice.call(document.querySelectorAll('.sched .m [data-start]')).filter(function(x){return !x.classList.contains('isdone')});
+  if(!it.length){nx.innerHTML='<b>Semua ujian selesai 🎉</b>';return}
+  var first=it[0],day=first.dataset.start.slice(0,10),names=it.filter(function(x){return x.dataset.start.slice(0,10)===day}).map(function(x){return x.firstChild.textContent.trim()});
+  var li=first.closest('li'),c=li.querySelector('.cd.day');nx.innerHTML='Berikutnya: <b>'+names.join(' &amp; ')+'</b> <span class="'+c.className.replace(' day','')+'">'+c.textContent+'</span>'})();
+}
+run();setInterval(run,30000);
+}catch(e){}})();
+</script>
+<script>try{document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',timeZone:'Asia/Jakarta'})}catch(e){}</script>
+<script id="kilatData" type="application/json">{"q": {"bindo": [{"t": "pg", "q": "<span class=\"qtext\"><div class=\"teks\">(1) Kantin sehat perlu diterapkan di semua sekolah. (2) Data UKS sekolah tahun ini mencatat 35% siswa kelas XI mengalami kelebihan berat badan. (3) Di kantin, makanan tinggi gula dan minyak dijual setiap hari. (4) Menurut saya, kantin sehat adalah solusi paling tepat. (5) Oleh karena itu, sekolah sebaiknya hanya menjual makanan bergizi seimbang.<\/div>Pola paragraf di atas adalah …", "o": ["deduktif", "induktif", "campuran", "naratif", "deskriptif"], "k": [2], "a": "<div class=\"body\"><b>C. campuran.<\/b> Ide pokok (kantin sehat perlu diterapkan) ada di kalimat (1) dan ditegaskan lagi di (5).<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Berdasarkan teks kantin sehat di atas, kalimat fakta terdapat pada nomor …", "o": ["(1) dan (4)", "(2) dan (3)", "(4) dan (5)", "(1) dan (5)", "(3) dan (4)"], "k": [1], "a": "<div class=\"body\"><b>B. (2) dan (3).<\/b> Berisi data dan kenyataan yang bisa dicek. (4) ada \"menurut saya\", (5) ada \"sebaiknya\".<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Simpulan yang sesuai dengan isi teks kantin sehat adalah …", "o": ["Semua siswa wajib berolahraga setiap pagi.", "Kantin sehat perlu diterapkan untuk mencegah siswa kelebihan berat badan.", "Makanan berminyak dilarang di seluruh Indonesia.", "Siswa kelas XI malas makan sayur.", "UKS harus menimbang siswa setiap hari."], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Pilihan lain menambah hal yang tidak dibahas teks.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Lengkapi dengan konjungsi yang tepat: \"Banyak siswa tahu bahaya minuman manis. ___, mereka tetap membelinya setiap hari.\"", "o": ["Oleh karena itu", "Namun", "Selain itu", "Misalnya", "Jadi"], "k": [1], "a": "<div class=\"body\"><b>B. Namun<\/b> (hubungan pertentangan: tahu bahaya ↔ tetap membeli).<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\"><div class=\"teks\">(1) Olahraga pagi bermanfaat bagi kesehatan jantung. (2) Detak jantung yang terlatih membuat aliran darah lebih lancar. (3) Sepatu lari bermerek kini harganya makin mahal. (4) Selain itu, olahraga pagi membantu tubuh menyerap vitamin D dari sinar matahari.<\/div>Kalimat yang tidak padu adalah …", "o": ["(1)", "(2)", "(3)", "(4)", "tidak ada"], "k": [2], "a": "<div class=\"body\"><b>C. (3).<\/b> Membahas harga sepatu, keluar dari ide pokok manfaat olahraga pagi.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Sinonim kata <i>signifikan<\/i> dalam kalimat \"Jumlah sampah plastik di sekolah meningkat signifikan.\" adalah …", "o": ["sedikit", "berarti (cukup besar)", "perlahan", "tetap", "menurun"], "k": [1], "a": "<div class=\"body\"><b>B. berarti/cukup besar.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Sebuah poster bergambar pelajar mengendarai motor bertuliskan \"Pakai helmmu, sayangi nyawamu!\". Sasaran poster tersebut adalah …", "o": ["pedagang helm", "polisi lalu lintas", "pelajar pengendara motor", "guru", "orang tua"], "k": [2], "a": "<div class=\"body\"><b>C.<\/b> Dilihat dari gambar (pelajar naik motor) dan isi ajakan.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Tanggapan kritis yang paling tepat terhadap pendapat \"Sekolah sebaiknya hanya menjual makanan bergizi\" adalah …", "o": ["Pendapat itu bodoh.", "Saya setuju karena data UKS menunjukkan banyak siswa kelebihan berat badan, tetapi sekolah perlu menjaga harga tetap terjangkau.", "Terserah sekolah saja.", "Saya tidak suka makanan sehat.", "Penulisnya pasti tidak pernah jajan."], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Ada sikap, alasan, bukti, dan bahasanya santun.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\"><div class=\"teks\"><b>Serang<\/b> — Sebanyak 300 rumah di Kecamatan Kasemen terendam banjir setinggi 80 cm pada Selasa (17/11/2026) pagi. Banjir terjadi karena hujan deras selama enam jam membuat sungai di wilayah itu meluap. \"Air mulai masuk rumah sekitar pukul 04.00,\" kata Rohman, warga setempat. Petugas BPBD mengevakuasi 120 warga ke masjid terdekat menggunakan perahu karet.<\/div>Unsur <b>mengapa<\/b> dalam berita di atas adalah …", "o": ["300 rumah terendam", "hujan deras selama enam jam membuat sungai meluap", "Selasa pagi", "warga dievakuasi ke masjid", "Rohman, warga setempat"], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Mengapa = penyebab.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Unsur <b>bagaimana<\/b> dalam berita banjir tersebut adalah …", "o": ["Kecamatan Kasemen", "banjir setinggi 80 cm", "petugas BPBD mengevakuasi 120 warga dengan perahu karet", "hujan deras", "Selasa (17/11/2026)"], "k": [2], "a": "<div class=\"body\"><b>C.<\/b> Bagaimana = jalannya peristiwa/penanganan.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Kalimat pertama berita banjir tersebut termasuk bagian …", "o": ["ekor berita", "tubuh berita", "kepala berita (teras)", "kutipan narasumber", "simpulan"], "k": [2], "a": "<div class=\"body\"><b>C. kepala berita<\/b>, karena memuat inti: apa, di mana, kapan, berapa banyak.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Berita tentang seorang guru honorer yang berjalan kaki 10 km setiap hari untuk mengajar di desa terpencil paling menonjolkan nilai berita …", "o": ["aktualitas", "keterkenalan", "sisi kemanusiaan", "konflik", "kedekatan"], "k": [2], "a": "<div class=\"body\"><b>C. sisi kemanusiaan<\/b> (menyentuh perasaan).<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Kamu menerima pesan berantai: \"Besok sekolah libur karena banjir.\" Langkah verifikasi yang paling tepat adalah …", "o": ["langsung meneruskan ke grup kelas", "mengecek pengumuman resmi sekolah atau bertanya ke wali kelas", "percaya karena banyak yang mengirim", "menghapus pesan tanpa membaca", "membuat status di media sosial"], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Konfirmasi ke sumber resmi.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Kalimat yang seluruh katanya baku adalah …", "o": ["Petugas melakukan analisa resiko sebelum memberi ijin.", "Petugas melakukan analisis risiko sebelum memberi izin.", "Petugas melakukan analisis resiko sebelum memberi izin.", "Petugas melakukan analisa risiko sebelum memberi ijin.", "Petugas melakukan analisis risiko sebelum memberi ijin."], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Baku: analisis, risiko, izin.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Penulisan huruf kapital yang benar terdapat pada kalimat …", "o": ["Rapat dipimpin Kepala dinas kesehatan pada hari senin.", "Rapat dipimpin Kepala Dinas Kesehatan pada hari Senin.", "Rapat dipimpin kepala Dinas kesehatan pada Hari Senin.", "Banjir bergerak ke arah Barat.", "rapat dipimpin Kepala Dinas Kesehatan pada hari Senin."], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Nama lembaga dan nama hari kapital; kata \"hari\" kecil; arah mata angin tidak kapital kalau bukan nama tempat.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Penulisan kutipan narasumber yang benar adalah …", "o": ["\"Kami akan terus memantau ketinggian air\" kata Kepala BPBD.", "\"Kami akan terus memantau ketinggian air,\" kata Kepala BPBD.", "\"Kami akan terus memantau ketinggian air\", Kata Kepala BPBD.", "\"Kami akan terus memantau ketinggian air.\" kata Kepala BPBD.", "Kami akan terus memantau ketinggian air, \"kata Kepala BPBD.\""], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Koma di dalam tanda petik, \"kata\" huruf kecil.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Sebuah vlog berita direkam di pinggir jalan raya. Suara pembawa berita tertutup bunyi kendaraan, tetapi gambarnya jelas dan isinya runtut. Aspek yang perlu diperbaiki adalah …", "o": ["visual", "audio", "naskah pembuka", "kelengkapan unsur berita", "prinsip berimbang"], "k": [1], "a": "<div class=\"body\"><b>B. audio.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\"><div class=\"teks\">(1) Batavia, 1942. Pasar Senen mendadak sunyi ketika truk-truk tentara Jepang lewat. (2) Mak Isah buru-buru menutup lapak sayurnya. (3) Ia selalu ketus kepada pembeli yang menawar, tetapi diam-diam memberikan sebungkus nasi kepada anak-anak yang kelaparan. (4) \"Zaman susah, Nak. Kalau bukan kita yang saling menolong, siapa lagi?\" ujarnya kepada Sarip. (5) Langit sore itu seolah ikut menahan napas.<\/div>Peristiwa sejarah yang menjadi latar kutipan cerpen di atas adalah …", "o": ["Pertempuran 10 November", "Proklamasi Kemerdekaan", "masa awal pendudukan Jepang di Batavia", "Sumpah Pemuda", "Agresi Militer Belanda II"], "k": [2], "a": "<div class=\"body\"><b>C.<\/b> Petunjuk: Batavia, 1942, truk-truk tentara Jepang.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Watak Mak Isah dalam kutipan cerpen tersebut menunjukkan bahwa ia termasuk tokoh …", "o": ["datar, karena hanya ketus", "bulat/campuran, karena ketus tetapi dermawan", "antagonis, karena memarahi pembeli", "tritagonis", "figuran"], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Kalimat (3) menunjukkan dua sifat yang berlawanan sekaligus: ketus dan suka menolong.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Majas pada kalimat (5) \"Langit sore itu seolah ikut menahan napas\" dan fungsinya adalah …", "o": ["hiperbola, untuk melucu", "personifikasi, untuk menegaskan suasana tegang", "metafora, untuk membandingkan langit", "ironi, untuk menyindir", "litotes, untuk merendah"], "k": [1], "a": "<div class=\"body\"><b>B. personifikasi.<\/b> Langit diberi sifat manusia (menahan napas) untuk menghidupkan suasana tegang.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Nilai kehidupan yang paling menonjol pada kalimat (4) adalah nilai …", "o": ["agama", "politik", "sosial", "budaya", "ekonomi"], "k": [2], "a": "<div class=\"body\"><b>C. sosial<\/b> (saling menolong sesama).<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Sudut pandang kutipan cerpen Mak Isah adalah …", "o": ["orang pertama pelaku utama", "orang pertama pelaku sampingan", "orang ketiga", "orang kedua", "campuran orang pertama dan kedua"], "k": [2], "a": "<div class=\"body\"><b>C. orang ketiga.<\/b> Pencerita memakai \"ia\" dan nama tokoh, tidak ada \"aku\".<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Kalimat berikut yang merupakan <b>kelemahan<\/b> cerpen dalam sebuah resensi adalah …", "o": ["Cerpen ini berkisah tentang pedagang sayur di Pasar Senen pada 1942.", "Penulis menggambarkan suasana pendudukan Jepang dengan detail.", "Banyak istilah Jepang yang dipakai tanpa penjelasan sehingga pembaca muda sulit memahami beberapa bagian.", "Cerpen ini cocok dibaca pelajar.", "Tokoh Mak Isah digambarkan dengan kuat."], "k": [2], "a": "<div class=\"body\"><b>C.<\/b> A = sinopsis, B dan E = kelebihan, D = rekomendasi.<\/div>"}], "senibudaya": [{"t": "pg", "q": "<span class=\"qtext\">Teknik menggambar dengan cara menggosokkan pensil atau arang sampai terbentuk gradasi halus tanpa garis yang terlihat disebut …", "o": ["arsir", "dusel", "pointilis", "blok", "aquarel"], "k": [1], "a": "<div class=\"body\"><b>B. dusel.<\/b> Kata kuncinya \"digosok\" dan \"gradasi halus\". Arsir garisnya kelihatan.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Pilih <b>semua<\/b> teknik yang mengatur gelap terang lewat <b>kerapatan<\/b>.", "o": ["arsir", "dusel", "pointilis", "blok", "plakat"], "k": [0, 2], "a": "<div class=\"body\"><b>A dan C.<\/b> Arsir (kerapatan garis) dan pointilis (kerapatan titik). Dusel mengatur gelap terang lewat gosokan, bukan kerapatan.<\/div>"}, {"t": "bs", "q": "<span class=\"qtext\">Tentukan benar (B) atau salah (S): <\/span>", "o": ["Aquarel menghasilkan warna transparan.", "Teknik plakat memakai cat yang encer.", "Teknik blok menonjolkan unsur bidang.", "Pointilisme dipelopori Georges Seurat."], "k": ["B", "S", "B", "B"], "a": "<div class=\"body\"><b>(1) B · (2) S<\/b> (plakat = cat kental, menutup) <b>· (3) B · (4) B<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Unsur seni rupa yang paling menonjol pada gambar dengan teknik pointilis adalah …", "o": ["garis", "bidang", "titik", "tekstur", "ruang"], "k": [2], "a": "<div class=\"body\"><b>C. titik.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Warna sekunder yang dihasilkan dari campuran kuning dan biru adalah …", "o": ["ungu", "oranye", "hijau", "cokelat", "abu-abu"], "k": [2], "a": "<div class=\"body\"><b>C. hijau.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Pasangan warna komplementer yang benar adalah …", "o": ["merah–oranye", "kuning–hijau", "biru–ungu", "merah–hijau", "kuning–oranye"], "k": [3], "a": "<div class=\"body\"><b>D. merah–hijau.<\/b> Komplementer = berhadapan di lingkaran warna. Pasangan lain: kuning–ungu, biru–oranye.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Prinsip seni rupa yang membuat sebuah karya memiliki pusat perhatian adalah …", "o": ["kesatuan", "keseimbangan", "irama", "penekanan (dominasi)", "proporsi"], "k": [3], "a": "<div class=\"body\"><b>D. penekanan (dominasi).<\/b> Pusat perhatian = center of interest.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Hari Batik Nasional diperingati setiap tanggal …", "o": ["2 Mei", "17 Agustus", "2 Oktober", "28 Oktober", "10 November"], "k": [2], "a": "<div class=\"body\"><b>C. 2 Oktober<\/b>, karena pada 2 Oktober 2009 UNESCO menetapkan batik sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Bagian canting yang menjadi tempat keluarnya malam cair adalah …", "o": ["nyamplung", "cucuk", "gagang", "gawangan", "bandul"], "k": [1], "a": "<div class=\"body\"><b>B. cucuk.<\/b> Nyamplung = wadah malam, gawangan = tempat membentangkan kain.<\/div>"}, {"t": "bs", "q": "<span class=\"qtext\">Tentukan B/S: <\/span>", "o": ["Nglorod adalah melepas malam dengan air mendidih.", "Nyanting adalah menggambar pola dengan pensil.", "Nembok adalah menutup bidang luas dengan malam.", "Mencelup kain ke larutan warna disebut medel."], "k": ["B", "S", "B", "B"], "a": "<div class=\"body\"><b>(1) B · (2) S<\/b> (menggambar pola pakai pensil = nyorek/molani) <b>· (3) B · (4) B<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Urutan proses batik tulis yang benar adalah …", "o": ["nyanting – nyorek – nglorod – pewarnaan", "nyorek – nyanting – pewarnaan – nglorod", "nyorek – pewarnaan – nyanting – nglorod", "nglorod – nyorek – nyanting – pewarnaan", "pewarnaan – nyorek – nyanting – nglorod"], "k": [1], "a": "<div class=\"body\"><b>B.<\/b> Pola → malam → warna → lepas malam.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Pewarna sintetis yang warnanya baru muncul setelah kain dijemur di bawah sinar matahari adalah …", "o": ["naptol", "indigosol", "remasol", "rapid", "soga"], "k": [1], "a": "<div class=\"body\"><b>B. indigosol.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Pilih <b>semua<\/b> yang termasuk pewarna alami batik.", "o": ["daun indigo", "naptol", "kunyit", "kulit kayu soga", "remasol"], "k": [0, 2], "a": "<div class=\"body\"><b>A, C, dan D.<\/b> Naptol dan remasol itu pewarna sintetis.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Jenis kain mori dengan kualitas paling halus adalah …", "o": ["blaco", "biru", "prima", "primissima", "katun biasa"], "k": [3], "a": "<div class=\"body\"><b>D. primissima.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Batik yang dibuat dengan cara mengikat bagian kain menggunakan tali lalu dicelup ke pewarna disebut …", "o": ["batik tulis", "batik cap", "batik colet", "batik celup ikat (jumputan)", "batik printing"], "k": [3], "a": "<div class=\"body\"><b>D. celup ikat (jumputan).<\/b> Perintangnya ikatan tali, bukan malam.<\/div>"}, {"t": "bs", "q": "<span class=\"qtext\">Tentukan B/S tentang malam batik: <\/span>", "o": ["Damar mata kucing membantu malam melekat dan membentuk garis tegas.", "Parafin membuat malam mudah lepas saat dilorod.", "Lilin lebah membuat malam kaku dan mudah patah."], "k": ["B", "B", "S"], "a": "<div class=\"body\"><b>(1) B · (2) B · (3) S<\/b> (lilin lebah memberi kelenturan dan daya lekat)<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Motif batik berupa awan bergradasi warna biru yang bermakna kesabaran (menahan amarah) berasal dari …", "o": ["Pekalongan", "Solo", "Cirebon", "Garut", "Bali"], "k": [2], "a": "<div class=\"body\"><b>C. Cirebon<\/b>, motif Mega Mendung.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Batik yang dihidupkan kembali sejak 2002 berdasarkan ragam hias pada pecahan gerabah di situs Banten Lama adalah batik …", "o": ["Betawi", "Banten", "Garutan", "Cirebon", "Pekalongan"], "k": [1], "a": "<div class=\"body\"><b>B. Banten.<\/b> Nama motifnya diambil dari tokoh dan tempat Kesultanan Banten, misalnya Surosowan dan Datulaya.<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Batik dengan warna latar khas gumading (krem/kuning muda) dan motif Merak Ngibing berasal dari …", "o": ["Garut", "Cirebon", "Bali", "Jakarta", "Solo"], "k": [0], "a": "<div class=\"body\"><b>A. Garut<\/b> (batik Garutan).<\/div>"}, {"t": "bs", "q": "<span class=\"qtext\">Tentukan B/S tentang batik Betawi: <\/span>", "o": ["Ondel-ondel menjadi salah satu motifnya.", "Motif Nusa Kelapa terinspirasi dari nama lama Jakarta.", "Mega Mendung adalah motif khas Betawi.", "Batik Betawi mendapat pengaruh budaya Cina dan Arab."], "k": ["B", "B", "S", "B"], "a": "<div class=\"body\"><b>(1) B · (2) B · (3) S<\/b> (Mega Mendung khas Cirebon) <b>· (4) B<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Motif batik berbentuk empat bulatan lonjong yang mengelilingi satu titik, terinspirasi dari buah aren, disebut …", "o": ["parang", "truntum", "kawung", "sidomukti", "jlamprang"], "k": [2], "a": "<div class=\"body\"><b>C. kawung.<\/b><\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Aliran seni lukis yang menonjolkan luapan perasaan pelukis, dengan tokoh Affandi dan Vincent van Gogh, adalah …", "o": ["impresionisme", "ekspresionisme", "kubisme", "realisme", "naturalisme"], "k": [1], "a": "<div class=\"body\"><b>B. ekspresionisme.<\/b> Jangan ketuker dengan impresionisme (kesan cahaya, Monet).<\/div>"}, {"t": "pg", "q": "<span class=\"qtext\">Lukisan \"The Persistence of Memory\" dengan gambar jam yang meleleh adalah karya … dari aliran …", "o": ["Picasso – kubisme", "Monet – impresionisme", "Salvador Dalí – surealisme", "Van Gogh – ekspresionisme", "Leonardo da Vinci – renaisans"], "k": [2], "a": "<div class=\"body\"><b>C. Salvador Dalí – surealisme.<\/b><\/div>"}], "fisika": [{"t": "open", "q": "<span class=\"qtext\">Gaya 20 N bekerja di ujung batang sepanjang 50 cm dengan sudut 53° terhadap batang (sin 53° = 0,8). Berapa momen gayanya terhadap ujung yang lain?<\/span>", "a": "<div class=\"body\"><span class=\"m\">τ = 0,5 × 20 × 0,8 = 8 N·m<\/span> → <b>8 N·m<\/b> <span class=\"muted\">(1.2)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Silinder pejal bermassa 4 kg dan berjari-jari 10 cm berputar 600 rpm. Berapa energi kinetik rotasinya?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>I<\/i> = ½ × 4 × 0,1² = 0,02 kg·m²<\/span>; <span class=\"m\">ω = 600 × 2π/60 = 20π rad/s<\/span><br><span class=\"m\"><i>E<sub>k<\/sub><\/i> = ½ × 0,02 × (20π)² = 4π² ≈ 39,5 J<\/span> <span class=\"muted\">(1.1, 1.5)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Bola berongga tipis menggelinding dari ketinggian 3 m. Berapa kecepatannya di dasar?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>v<\/i> = √(2 × 10 × 3 / (1 + ⅔)) = √(60 × 3/5) = √36 = 6 m/s<\/span> <span class=\"muted\">(1.5)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Piringan (I = 0,5 kg·m²) berputar 4 rad/s. Gumpalan tanah liat 0,5 kg jatuh dan menempel 1 m dari poros. Kecepatan sudut akhir?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>I<\/i>₂ = 0,5 + 0,5 × 1² = 1 kg·m²<\/span> → <span class=\"m\">0,5 × 4 = 1 × ω₂ → ω₂ = 2 rad/s<\/span> <span class=\"muted\">(1.6)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Papan homogen 6 m, berat 200 N, ditopang di kedua ujungnya (A dan B). Anak seberat 400 N berdiri 1,5 m dari A. Gaya tumpu di A dan B?<\/span>", "a": "<div class=\"body\">Poros di A: <span class=\"m\"><i>N<sub>B<\/sub><\/i> · 6 = 200 · 3 + 400 · 1,5 = 1200 → <i>N<sub>B<\/sub><\/i> = 200 N<\/span><br><span class=\"m\"><i>N<sub>A<\/sub><\/i> = 600 − 200 = 400 N<\/span> <span class=\"muted\">(1.7)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Kawat panjang 1 m, diameter 2 mm, ditarik gaya 314 N sehingga bertambah 0,5 mm. Hitung modulus Young-nya (π = 3,14).<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>A<\/i> = π(10⁻³)² = 3,14×10⁻⁶ m²<\/span> → <span class=\"m\">σ = 314/3,14×10⁻⁶ = 10⁸ Pa<\/span><br><span class=\"m\"><i>e<\/i> = 0,5×10⁻³/1 = 5×10⁻⁴<\/span> → <span class=\"m\"><i>E<\/i> = 10⁸/5×10⁻⁴ = 2×10¹¹ Pa<\/span> <span class=\"muted\">(2.1)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Dua pegas masing-masing 200 N/m disusun seri dan digantungi beban 1 kg. Berapa pertambahan panjang dan energi potensialnya?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>k<sub>s<\/sub><\/i> = 200/2 = 100 N/m<\/span> → <span class=\"m\">Δ<i>x<\/i> = 10/100 = 0,1 m<\/span> → <span class=\"m\"><i>E<sub>p<\/sub><\/i> = ½ × 100 × 0,1² = 0,5 J<\/span> <span class=\"muted\">(2.2, 2.3)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Benda bergetar harmonik dengan amplitudo 10 cm dan frekuensi 2 Hz. Berapa kecepatannya saat simpangan 6 cm?<\/span>", "a": "<div class=\"body\"><span class=\"m\">ω = 2π × 2 = 4π rad/s<\/span> → <span class=\"m\"><i>v<\/i> = 4π√(10² − 6²) = 4π × 8 = 32π cm/s ≈ 1 m/s<\/span> <span class=\"muted\">(2.4)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Bandul berperiode 2 s. Panjang talinya dijadikan ¼ semula, dan massa bebannya digandakan. Berapa periodenya sekarang?<\/span>", "a": "<div class=\"body\">Massa tidak berpengaruh. <span class=\"m\"><i>T<\/i> = 2 × √(¼) = 1 s<\/span> <span class=\"muted\">(2.5)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Di kedalaman berapa di bawah permukaan laut tekanan mutlaknya 3×10⁵ Pa? (ρ = 1000 kg/m³, P₀ = 10⁵ Pa)<\/span>", "a": "<div class=\"body\"><span class=\"m\">ρ<i>gh<\/i> = 3×10⁵ − 10⁵ = 2×10⁵<\/span> → <span class=\"m\"><i>h<\/i> = 2×10⁵/10⁴ = 20 m<\/span> <span class=\"muted\">(3.2 · jebakan: jangan lupa kurangi P₀)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Penghisap kecil dongkrak luasnya 10 cm², penghisap besar 1000 cm². Berapa gaya minimal untuk mengangkat mobil 15.000 N?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>F<\/i>₁ = 15.000 × 10/1000 = 150 N<\/span> <span class=\"muted\">(3.3)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Benda bervolume 0,002 m³ dan bermassa 1,5 kg dimasukkan ke air. Terapung, melayang, atau tenggelam? Berapa volume yang tercelup?<\/span>", "a": "<div class=\"body\"><span class=\"m\">ρ = 1,5/0,002 = 750 kg/m³ &lt; 1000<\/span> → <b>terapung<\/b>. Bagian tercelup = 750/1000 = 75% → <span class=\"m\"><i>V<\/i> = 1,5×10⁻³ m³<\/span> <span class=\"muted\">(3.4)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Pipa mendatar, luas penampang 10 cm² dan 5 cm². Kecepatan air di bagian besar 3 m/s. Berapa beda tekanan kedua bagian?<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>v<\/i>₂ = 3 × 10/5 = 6 m/s<\/span> → <span class=\"m\">Δ<i>P<\/i> = ½ × 1000 × (36 − 9) = 13.500 Pa<\/span> <span class=\"muted\">(4.2, 4.3)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Tangki terbuka punya lubang 5 m di bawah permukaan air dan 1,8 m di atas tanah. Hitung kecepatan pancaran dan jarak jatuhnya air.<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>v<\/i> = √(2 × 10 × 5) = 10 m/s<\/span>; <span class=\"m\"><i>x<\/i> = 2√(5 × 1,8) = 2 × 3 = 6 m<\/span> <span class=\"muted\">(4.4)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Kenapa penyemprot nyamuk bisa menyedot cairan dari tabungnya?<\/span>", "a": "<div class=\"body\">Saat dipompa, udara mengalir cepat melewati ujung atas pipa. Menurut Bernoulli, kecepatan besar → tekanan kecil. Tekanan di atas pipa jadi lebih kecil dari tekanan udara di permukaan cairan, sehingga cairan terdorong naik lalu tersembur. <span class=\"muted\">(4.6)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">2 kg air dipanaskan dari 20°C sampai 70°C dengan pemanas 1000 W. Berapa lama waktunya? (c = 4200 J/kg°C)<\/span>", "a": "<div class=\"body\"><span class=\"m\"><i>Q<\/i> = 2 × 4200 × 50 = 420.000 J<\/span> → <span class=\"m\"><i>t<\/i> = <i>Q<\/i>/<i>P<\/i> = 420 s = 7 menit<\/span> <span class=\"muted\">(5.3)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">50 g es 0°C dimasukkan ke 200 g air 30°C. Berapa suhu akhirnya? (L = 80 kal/g, c air = 1 kal/g°C)<\/span>", "a": "<div class=\"body\">Cek: lebur semua es butuh 50 × 80 = 4.000 kal; air bisa melepas 200 × 30 = 6.000 kal → es melebur semua.<br>\n      <span class=\"m\">4.000 + 50<i>T<\/i> = 200(30 − <i>T<\/i>) → 250<i>T<\/i> = 2.000 → <i>T<\/i> = 8°C<\/span> <span class=\"muted\">(5.4)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Batang P dan Q berukuran sama disambung. Konduktivitas P tiga kali Q. Ujung bebas P 90°C, ujung bebas Q 10°C. Suhu sambungan?<\/span>", "a": "<div class=\"body\"><span class=\"m\">3(90 − <i>T<\/i>) = <i>T<\/i> − 10 → 270 − 3<i>T<\/i> = <i>T<\/i> − 10 → 4<i>T<\/i> = 280 → <i>T<\/i> = 70°C<\/span> <span class=\"muted\">(5.5)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Suhu sebuah benda naik dari 127°C menjadi 527°C. Daya radiasinya jadi berapa kali?<\/span>", "a": "<div class=\"body\"><span class=\"m\">400 K → 800 K → (800/400)⁴ = 16 kali<\/span> <span class=\"muted\">(5.5 · wajib kelvin)<\/span><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Pelat logam seluas 100 cm² (α = 2×10⁻⁵ /°C) dipanaskan sehingga suhunya naik 50°C. Berapa pertambahan luasnya?<\/span>", "a": "<div class=\"body\"><span class=\"m\">β = 2α = 4×10⁻⁵<\/span> → <span class=\"m\">Δ<i>A<\/i> = 100 × 4×10⁻⁵ × 50 = 0,2 cm²<\/span> <span class=\"muted\">(5.2)<\/span><\/div>"}], "matematika": [{"t": "open", "q": "<span class=\"qtext\">Suku ke-4 barisan aritmetika = 17 dan suku ke-9 = 37. Tentukan suku ke-15.<\/span>", "a": "<div class=\"body\"><p>b = (37 − 17)/(9 − 4) = 4; a = 17 − 3·4 = 5; U₁₅ = 5 + 14·4 = <b>61<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Hitung jumlah 10 suku pertama deret 5 + 8 + 11 + …<\/span>", "a": "<div class=\"body\"><p>a = 5, b = 3. S₁₀ = 10/2 (2·5 + 9·3) = 5 × 37 = <b>185<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Hitung jumlah 6 suku pertama deret 2 + 6 + 18 + …<\/span>", "a": "<div class=\"body\"><p>a = 2, r = 3. S₆ = 2(3⁶ − 1)/(3 − 1) = 3⁶ − 1 = <b>728<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Tentukan jumlah tak hingga 18 + 6 + 2 + …<\/span>", "a": "<div class=\"body\"><p>a = 18, r = 1/3 (memenuhi −1 &lt; r &lt; 1). S∞ = 18/(1 − ⅓) = 18 × 3/2 = <b>27<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Deret geometri tak hingga punya jumlah 10 dan suku pertama 6. Tentukan suku kedua.<\/span>", "a": "<div class=\"body\"><p>10 = 6/(1 − r) → 1 − r = 0,6 → r = 0,4. U₂ = 6 × 0,4 = <b>2,4<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Bakteri membelah jadi dua setiap 20 menit. Awalnya ada 50. Berapa banyaknya setelah 2 jam?<\/span>", "a": "<div class=\"body\"><p>2 jam = 6 kali membelah. Jumlah awal adalah M₀ (bukan U₁), jadi pangkatnya n: 50 × 2⁶ = <b>3200<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Sebuah bola dijatuhkan dari ketinggian 6 m dan memantul ⅔ tinggi sebelumnya. Tentukan panjang lintasan sampai berhenti.<\/span>", "a": "<div class=\"body\"><p>h(q + p)/(q − p) = 6 × (3 + 2)/(3 − 2) = <b>30 m<\/b>. (Turun 6/(1/3) = 18, naik 4/(1/3) = 12, total 30 ✓)<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Tiga bilangan membentuk barisan aritmetika naik dengan jumlah 18. Jika suku ketiga ditambah 3, terbentuk barisan geometri. Tentukan ketiga bilangan itu.<\/span>", "a": "<div class=\"body\"><p>a = 6 → 6 − b, 6, 9 + b geometri: 36 = (6 − b)(9 + b) → b² + 3b − 18 = 0 → (b + 6)(b − 3) = 0 → b = 3 (b = −6 membuat suku jadi 0). Bilangannya <b>3, 6, 9<\/b> (jadi 3, 6, 12 ✓).<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">f(x) = x² + 1 dan g(x) = 2x − 3. Tentukan (f ∘ g)(x) dan (g ∘ f)(2).<\/span>", "a": "<div class=\"body\"><p>(f ∘ g)(x) = (2x − 3)² + 1 = <b>4x² − 12x + 10<\/b>. (g ∘ f)(2) = g(f(2)) = g(5) = <b>7<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">f(x) = 2x − 1 dan (g ∘ f)(x) = 4x² − 4x + 3. Tentukan g(x).<\/span>", "a": "<div class=\"body\"><p>Fungsi dalam (f) diketahui → misal u = 2x − 1, x = (u + 1)/2. g(u) = (u + 1)² − 2(u + 1) + 3 = u² + 2. Atau perhatikan 4x² − 4x + 3 = (2x − 1)² + 2. Jadi <b>g(x) = x² + 2<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">f(x) = (3x + 2)/(x − 4), x ≠ 4. Tentukan f⁻¹(x) dan f⁻¹(2).<\/span>", "a": "<div class=\"body\"><p>Tukar a dan d lalu ganti tanda: <b>f⁻¹(x) = (4x + 2)/(x − 3)<\/b>, x ≠ 3. f⁻¹(2) = 10/(−1) = <b>−10<\/b>. Cek: f(−10) = (−28)/(−14) = 2 ✓<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">f(x) = x + 2 dan g(x) = 3x. Tentukan (f ∘ g)⁻¹(11).<\/span>", "a": "<div class=\"body\"><p>(f ∘ g)(x) = 3x + 2. Cari x dengan 3x + 2 = 11 → <b>x = 3<\/b>. (Tidak perlu cari rumus inversnya.)<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Tentukan domain f(x) = √(x − 1) / (x − 5).<\/span>", "a": "<div class=\"body\"><p>x − 1 ≥ 0 dan x − 5 ≠ 0 → <b>x ≥ 1 dan x ≠ 5<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Sudut pusat menghadap busur AB sebesar 140°. Berapa sudut keliling yang menghadap busur AB?<\/span>", "a": "<div class=\"body\"><p>½ × 140° = <b>70°<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Segiempat tali busur ABCD dengan ∠B = 3x dan ∠D = 2x + 30°. Tentukan ∠B.<\/span>", "a": "<div class=\"body\"><p>B dan D berhadapan: 3x + 2x + 30 = 180 → x = 30. ∠B = <b>90°<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Jari-jari 21 cm, sudut pusat 60°. Tentukan panjang busur dan luas juring (π = 22/7).<\/span>", "a": "<div class=\"body\"><p>Busur = ⅙ × 2 × 22/7 × 21 = ⅙ × 132 = <b>22 cm<\/b>. Juring = ⅙ × 22/7 × 441 = ⅙ × 1386 = <b>231 cm²<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Dua lingkaran berjari-jari 9 cm dan 4 cm, jarak pusatnya 13 cm. Tentukan panjang garis singgung persekutuan luar.<\/span>", "a": "<div class=\"body\"><p>Luar → jari-jari dikurang: √(13² − 5²) = √144 = <b>12 cm<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Tali busur AC dan BD berpotongan di P di dalam lingkaran. ∠AOB = 70° dan ∠COD = 110°. Tentukan ∠APB.<\/span>", "a": "<div class=\"body\"><p>½ (70° + 110°) = <b>90°<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Dua juring pada lingkaran yang sama bersudut 45° dan 120°. Luas juring kecil 33 cm². Tentukan luas juring besar.<\/span>", "a": "<div class=\"body\"><p>33 × 120/45 = <b>88 cm²<\/b>.<\/p><\/div>"}, {"t": "open", "q": "<span class=\"qtext\">Dua roda sama besar berjari-jari 7 cm, jarak pusatnya 30 cm, dililit sabuk. Tentukan panjang sabuk (π = 22/7).<\/span>", "a": "<div class=\"body\"><p>Roda sama besar → garis singgung = jarak pusat. Panjang = 2 × 30 + 2 × 22/7 × 7 = 60 + 44 = <b>104 cm<\/b>.<\/p><\/div>"}]}, "c": {"bindo": [{"t": "Struktur teks argumentasi", "d": "Tesis (pendapat) → argumen (alasan + bukti) → penegasan ulang (simpulan)."}, {"t": "Paragraf deduktif", "d": "Kalimat utama di <b>awal<\/b>, lalu penjelasan."}, {"t": "Paragraf induktif", "d": "Penjelasan dulu, kalimat utama di <b>akhir<\/b>."}, {"t": "Paragraf campuran", "d": "Kalimat utama di <b>awal dan ditegaskan lagi di akhir<\/b>."}, {"t": "Fakta vs opini", "d": "Fakta bisa dibuktikan (data, angka, waktu, tempat). Opini ada kata <i>menurut saya, sebaiknya, seharusnya<\/i>."}, {"t": "Kohesi", "d": "Padu <b>bentuk<\/b>: kalimat tersambung lewat konjungsi dan kata rujukan (ini, itu, tersebut, -nya)."}, {"t": "Koherensi", "d": "Padu <b>makna<\/b>: semua kalimat membahas satu ide pokok yang sama."}, {"t": "ADIKSIMBA", "d": "Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana."}, {"t": "Struktur berita", "d": "Kepala (judul + teras) → tubuh (rincian) → ekor (tambahan, boleh dipotong)."}, {"t": "Piramida terbalik", "d": "Info paling penting di atas, makin ke bawah makin kurang penting."}, {"t": "Teras berita (lead)", "d": "Paragraf pertama berisi inti peristiwa: biasanya apa, siapa, di mana, kapan."}, {"t": "Mengapa vs bagaimana", "d": "Mengapa = <b>penyebab<\/b>. Bagaimana = <b>jalannya peristiwa / penanganan<\/b>."}, {"t": "Tokoh bulat", "d": "Punya campuran sifat (baik dan buruk), bisa berubah."}, {"t": "Penokohan analitik vs dramatik", "d": "Analitik: pengarang langsung sebut sifatnya. Dramatik: lewat tindakan, dialog, pikiran, tanggapan tokoh lain."}, {"t": "Urutan alur", "d": "Orientasi → komplikasi → klimaks → resolusi → koda."}, {"t": "Sudut pandang orang ketiga", "d": "Pencerita pakai <i>dia/ia<\/i> atau nama tokoh, tidak ada <i>aku<\/i>."}, {"t": "Personifikasi", "d": "Benda mati diberi sifat manusia. <i>Langit menahan napas.<\/i>"}, {"t": "Hiperbola", "d": "Melebih-lebihkan. <i>Tangisnya membanjiri kota.<\/i>"}, {"t": "Metafora vs simile", "d": "Metafora: membandingkan langsung. Simile: pakai <i>seperti, bagai, laksana<\/i>."}, {"t": "Bagian resensi", "d": "Identitas buku, sinopsis, kelebihan, kelemahan, rekomendasi/simpulan."}], "senibudaya": [{"t": "Arsir", "d": "Garis-garis sejajar atau bersilang. Garisnya kelihatan."}, {"t": "Dusel", "d": "Pensil/arang digosok sampai gradasinya halus, garis tidak kelihatan."}, {"t": "Pointilis", "d": "Gambar dari titik-titik (dipelopori Georges Seurat)."}, {"t": "Blok", "d": "Menutup bidang dengan satu warna penuh, tanpa gradasi."}, {"t": "Aquarel", "d": "Cat air tipis dan transparan, warna bawah masih tembus."}, {"t": "Plakat", "d": "Cat kental, menutup rata, tidak transparan."}, {"t": "Impasto", "d": "Cat sangat tebal sampai menonjol/bertekstur di kanvas."}, {"t": "Warna primer", "d": "Merah, kuning, biru. Tidak bisa dibuat dari campuran."}, {"t": "Warna sekunder", "d": "Campuran 2 primer: oranye, hijau, ungu."}, {"t": "Komplementer", "d": "Warna yang <b>berhadapan<\/b> di lingkaran warna. Kontras kuat."}, {"t": "Analog", "d": "Warna yang <b>bersebelahan<\/b> di lingkaran warna. Kesan selaras."}, {"t": "Hari Batik Nasional", "d": "2 Oktober. Batik diakui UNESCO tahun 2009."}, {"t": "Canting", "d": "Alat menorehkan malam. Bagian: nyamplung (wadah malam), cucuk (ujung), gagang."}, {"t": "Gawangan", "d": "Tempat membentangkan kain saat dibatik."}, {"t": "Nyorek / molani", "d": "Menggambar pola di kain mori pakai pensil."}, {"t": "Nglowong", "d": "Menebalkan garis pola dengan malam pakai canting."}, {"t": "Nembok", "d": "Menutup bidang yang ingin tetap putih dengan malam tebal."}, {"t": "Medel", "d": "Mencelup kain ke warna pertama (biasanya warna tua)."}, {"t": "Nglorod", "d": "Merebus kain di air mendidih untuk melepas seluruh malam."}, {"t": "Urutan membatik", "d": "Nyorek → nglowong → ngiseni → nembok → medel → ngerok → mbironi → nyoga → nglorod → cuci & jemur."}, {"t": "Mega Mendung", "d": "Cirebon. Awan bergradasi biru. Makna: menahan amarah, tetap sejuk."}, {"t": "Batik Garut", "d": "Warna latar gumading (krem lembut), motif Merak Ngibing, banyak garis diagonal."}, {"t": "Batik Solo", "d": "Batik keraton, warna sogan (cokelat). Truntum = cinta bersemi kembali."}, {"t": "Batik Pekalongan", "d": "Batik pesisir, warna cerah. Buketan = rangkaian bunga (pengaruh Belanda)."}, {"t": "Batik Banten", "d": "Dihidupkan lagi 2002 dari situs Banten Lama. Warna pastel, nama motif dari Kesultanan Banten."}, {"t": "Batik Betawi", "d": "Ondel-ondel, Nusa Kelapa, Pucuk Rebung. Warna cerah, pengaruh Cina & Arab."}], "fisika": [{"t": "Momen gaya (torsi)", "d": "Gaya × lengan × sin sudut. Contoh: 20 N × 0,5 m × 0,8 = 8 N·m."}, {"t": "Momen inersia partikel", "d": "Massa × jarak² ke sumbu. 2 kg di 3 m → 2 × 9 = 18 kg·m²."}, {"t": "Syarat setimbang", "d": "Total gaya = 0 <b>dan<\/b> total momen gaya = 0."}, {"t": "Tegangan (stress)", "d": "Gaya ÷ luas penampang. Satuan N/m² (Pa)."}, {"t": "Regangan (strain)", "d": "Pertambahan panjang ÷ panjang awal. Tanpa satuan."}, {"t": "Modulus Young", "d": "Tegangan ÷ regangan. Makin besar, makin susah memanjang."}, {"t": "Hukum Hooke", "d": "Gaya pegas = k × pertambahan panjang."}, {"t": "Periode pegas", "d": "2π√(m/k). Massa makin besar → periode makin lama."}, {"t": "Tekanan hidrostatis", "d": "ρ × g × h. Makin dalam, makin besar. Tidak tergantung bentuk wadah."}, {"t": "Hukum Pascal", "d": "Tekanan diteruskan sama besar: F₁/A₁ = F₂/A₂. Dasar dongkrak hidrolik."}, {"t": "Gaya Archimedes", "d": "ρ fluida × g × volume yang tercelup."}, {"t": "Terapung / melayang / tenggelam", "d": "Massa jenis benda &lt; / = / &gt; massa jenis fluida."}, {"t": "Kontinuitas", "d": "A₁v₁ = A₂v₂. Pipa menyempit → aliran makin cepat."}, {"t": "Bernoulli (intinya)", "d": "Aliran makin cepat → tekanan makin kecil. Dasar gaya angkat sayap pesawat."}, {"t": "Kalor menaikkan suhu", "d": "Q = m × c × ΔT."}, {"t": "Kalor berubah wujud", "d": "Q = m × L. Selama berubah wujud suhu tetap."}, {"t": "Asas Black", "d": "Kalor dilepas benda panas = kalor diterima benda dingin."}, {"t": "Konduksi / konveksi / radiasi", "d": "Lewat zat diam / ikut aliran zat / tanpa perantara (gelombang)."}], "matematika": [{"t": "Suku ke-n aritmetika", "d": "Suku pertama + (n − 1) × beda. a = 5, b = 4 → U₁₅ = 5 + 14·4 = 61."}, {"t": "Cari beda dari 2 suku", "d": "Selisih nilai ÷ selisih urutan. U₄ = 17, U₉ = 37 → (37−17)/(9−4) = 4."}, {"t": "Suku tengah aritmetika", "d": "Total ÷ banyak suku. Atau (suku pertama + suku terakhir) ÷ 2."}, {"t": "Jumlah n suku aritmetika", "d": "n/2 × (suku pertama + suku ke-n)."}, {"t": "Suku ke-n geometri", "d": "a × r^(n−1). a = 3, r = 2 → U₅ = 3 × 16 = 48."}, {"t": "Suku tengah geometri", "d": "tengah² = kiri × kanan. 4, x, 16 → x² = 64 → x = 8."}, {"t": "Deret geometri tak hingga", "d": "a ÷ (1 − r), syarat −1 &lt; r &lt; 1."}, {"t": "Fungsi komposisi (f∘g)(x)", "d": "Masukkan g(x) ke dalam f. Kerjakan yang <b>dalam<\/b> dulu."}, {"t": "Invers fungsi", "d": "Tukar peran x dan y, lalu susun ulang. Cek: f(f⁻¹(x)) = x."}, {"t": "Invers pecahan (ax+b)/(cx+d)", "d": "Tukar a dan d, lalu balik tandanya: (−dx+b)/(cx−a)."}, {"t": "Domain pecahan & akar", "d": "Penyebut ≠ 0. Isi akar ≥ 0."}, {"t": "Sudut keliling", "d": "Setengah sudut pusat yang menghadap busur yang sama."}, {"t": "Panjang busur", "d": "(sudut ÷ 360) × keliling lingkaran."}, {"t": "Luas juring", "d": "(sudut ÷ 360) × luas lingkaran."}, {"t": "Garis singgung persekutuan luar", "d": "√(jarak pusat² − (R − r)²)."}, {"t": "Garis singgung persekutuan dalam", "d": "√(jarak pusat² − (R + r)²)."}]}, "r": {"bindo": [["Teks argumentasi", ["Struktur: <b>tesis → argumen → penegasan ulang<\/b>.", "Pola paragraf: <b>deduktif<\/b> (utama di awal), <b>induktif<\/b> (di akhir), <b>campuran<\/b> (awal + akhir).", "<b>Fakta<\/b> bisa dicek (angka, data, waktu). <b>Opini<\/b>: <i>menurut saya, sebaiknya, seharusnya<\/i>.", "<b>Kohesi<\/b> = padu bentuk (konjungsi, rujukan). <b>Koherensi<\/b> = padu makna. Kalimat tidak padu = keluar dari ide pokok.", "Tanggapan kritis yang baik: <b>sikap + alasan + bukti<\/b>, bahasanya santun."]], ["Teks berita", ["<b>ADIKSIMBA<\/b>: apa, di mana, kapan, siapa, mengapa (penyebab), bagaimana (jalannya/penanganan).", "Struktur <b>piramida terbalik<\/b>: kepala (judul + teras) → tubuh → ekor.", "Nilai berita: aktual, dekat, tokoh terkenal, dampak, <b>sisi kemanusiaan<\/b>, konflik.", "Verifikasi = cek ke <b>sumber resmi<\/b>, jangan langsung sebar.", "Baku: analisis, risiko, izin. Kutipan: <i>\"…,\"<\/i> kata X (koma di dalam petik, <i>kata<\/i> huruf kecil)."]], ["Cerpen sejarah", ["Latar sejarah: cari petunjuk <b>tahun, tempat, tentara/penjajah<\/b>.", "<b>Tokoh bulat<\/b> = sifat campuran. Analitik = disebut langsung, dramatik = lewat tindakan/dialog.", "Alur: orientasi → komplikasi → <b>klimaks<\/b> → resolusi → koda.", "Sudut pandang: <i>aku<\/i> = orang pertama, <i>dia/nama<\/i> = orang ketiga.", "Majas: personifikasi (benda kayak manusia), hiperbola (lebay), metafora, simile (<i>seperti<\/i>).", "Resensi: identitas, sinopsis, <b>kelebihan, kelemahan<\/b>, rekomendasi."]]], "senibudaya": [["Teknik & warna", ["Arsir = garis · dusel = digosok halus · pointilis = titik (Seurat) · blok = satu warna penuh.", "Aquarel = cat air tipis transparan · plakat = kental menutup · impasto = tebal bertekstur.", "Primer: merah, kuning, biru. Sekunder: oranye, hijau, ungu. <b>Hijau bukan primer.<\/b>", "Komplementer = <b>berhadapan<\/b> di lingkaran. Analog = <b>bersebelahan<\/b>."]], ["Batik: alat & proses", ["Hari Batik Nasional <b>2 Oktober<\/b> (UNESCO 2009).", "Canting: nyamplung (wadah), cucuk (ujung), gagang. Gawangan = bentang kain.", "Urutan: <b>nyorek → nglowong → ngiseni → nembok → medel → ngerok → mbironi → nyoga → nglorod<\/b> → cuci, jemur.", "Nembok = tutup bagian yang tetap putih. Nglorod = rebus, malam lepas.", "Pewarna alami: indigo, kunyit, soga. Sintetis: naptol, indigosol, remasol."]], ["Motif daerah", ["<b>Cirebon<\/b>: Mega Mendung, awan biru, makna menahan amarah. Sentra Trusmi.", "<b>Solo<\/b>: batik keraton, sogan cokelat. Truntum = cinta bersemi lagi, Parang.", "<b>Pekalongan<\/b>: pesisir, cerah. Buketan (Belanda), Jlamprang (India).", "<b>Garut<\/b>: latar gumading (krem), Merak Ngibing.", "<b>Banten<\/b>: dihidupkan 2002 dari Banten Lama, warna pastel.", "<b>Betawi<\/b>: ondel-ondel, Nusa Kelapa, pucuk rebung. <b>Bali<\/b>: barong, cerah.", "<b>Kawung<\/b>: empat bulatan seperti buah aren."]]], "fisika": [["Rotasi", ["Momen gaya = gaya × lengan × sin sudut.", "Inersia partikel = massa × jarak².", "Setimbang: total gaya 0 <b>dan<\/b> total momen 0."]], ["Elastisitas & GHS", ["Tegangan = gaya ÷ luas. Regangan = Δpanjang ÷ panjang awal.", "Modulus Young = tegangan ÷ regangan.", "Pegas: gaya = k × Δx. Periode = 2π√(m/k)."]], ["Fluida", ["Hidrostatis = ρ g h, cuma tergantung kedalaman.", "Pascal: F₁/A₁ = F₂/A₂ (dongkrak).", "Archimedes = ρ fluida × g × volume tercelup. Benda lebih padat dari fluida → tenggelam.", "Kontinuitas A₁v₁ = A₂v₂: pipa sempit, aliran cepat.", "Bernoulli: makin cepat, tekanan makin kecil."]], ["Kalor", ["Naik suhu: Q = m c ΔT. Ganti wujud: Q = m L (suhu tetap).", "Asas Black: kalor lepas = kalor terima.", "Konduksi (zat diam), konveksi (ikut aliran), radiasi (tanpa perantara)."]]], "matematika": [["Barisan & deret", ["Beda = selisih nilai ÷ selisih urutan.", "Aritmetika: U<sub>n<\/sub> = a + (n−1)b. Suku tengah = total ÷ banyak.", "Geometri: U<sub>n<\/sub> = a·r<sup>n−1<\/sup>. tengah² = kiri × kanan.", "Tak hingga: a ÷ (1 − r), kalau −1 &lt; r &lt; 1."]], ["Komposisi & invers", ["(f∘g)(x): masukin g ke dalam f. Yang dalam dikerjain duluan.", "Invers: tukar x dan y, susun ulang.", "Pecahan (ax+b)/(cx+d): tukar a dan d, balik tandanya.", "Domain: penyebut ≠ 0, isi akar ≥ 0."]], ["Lingkaran", ["Sudut keliling = ½ sudut pusat.", "Busur dan juring = (sudut ÷ 360) × keliling atau luas.", "Singgung luar √(p² − (R−r)²), dalam √(p² − (R+r)²)."]]]}}</script>
+<script>
+(function(){try{
+var D=JSON.parse(document.getElementById('kilatData').textContent);
+var M=[{k:'bindo',n:'B. Indonesia',e:'2026-11-27T09:00'},{k:'senibudaya',n:'Seni Budaya',e:'2026-11-27T11:00'},{k:'fisika',n:'Fisika',e:'2026-11-30T11:30'},{k:'matematika',n:'Matwa',e:'2026-11-26T11:30'}];
+var now=new Date(),up=M.filter(function(m){return new Date(m.e+':00+07:00')>now});
+var order=up.concat(M.filter(function(m){return up.indexOf(m)<0}));
+var mode='q',cur=order[0].k;
+function $(i){return document.getElementById(i)}
+function esc(s){return s}
+function shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(k,d){try{var v=localStorage.getItem('ra-'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem('ra-'+k,JSON.stringify(v))}catch(e){}}
+var L='ABCDE';
+
+/* ---------- renderer soal (dipakai soal kilat & ujian mini) ---------- */
+// opts.instant: langsung koreksi. onDone(correct:boolean, chosenInfo)
+function renderQ(box,x,opts){
+  var h='<div class="kl-q">'+x.q+'</div>';
+  if(x.t==='pg'){
+    var multi=x.k.length>1;
+    if(multi)h+='<div class="kl-tip">Pilih semua yang benar, lalu ketuk Cek.</div>';
+    h+='<div class="ch">'+x.o.map(function(o,i){return '<button class="opt" data-i="'+i+'"><span class="L">'+L[i]+'</span><span>'+o+'</span></button>'}).join('')+'</div>';
+    if(multi&&opts.instant)h+='<button class="btn main cek">Cek</button>';
+  }else if(x.t==='bs'){
+    h+='<div class="bs">'+x.o.map(function(o,i){return '<div class="bsr" data-i="'+i+'"><span class="bst">('+(i+1)+') '+o+'</span><span class="bsb"><button data-v="B">B</button><button data-v="S">S</button></span></div>'}).join('')+'</div>'+(opts.instant?'<button class="btn main cek">Cek</button>':'');
+  }else{
+    h+='<button class="btn reveal">Lihat jawaban</button>';
+  }
+  h+='<div class="kl-a" hidden>'+x.a+'</div><div class="self" hidden><span>Jawabanmu tadi benar?</span><button class="btn ok">✓ Benar</button><button class="btn no">✗ Salah</button></div>';
+  box.innerHTML=h;
+  var done=false,ans=box.querySelector('.kl-a');
+  function finish(ok){if(done)return;done=true;if(opts.instant)ans.hidden=false;opts.onDone(ok)}
+  if(x.t==='pg'){
+    var sel=[],btns=[].slice.call(box.querySelectorAll('.opt'));
+    function grade(){
+      var ok=sel.length===x.k.length&&sel.every(function(i){return x.k.indexOf(i)>=0});
+      if(!opts.instant){opts.onDone(ok);return}
+      if(opts.instant)btns.forEach(function(b,i){b.disabled=true;if(x.k.indexOf(i)>=0)b.classList.add('right');else if(sel.indexOf(i)>=0)b.classList.add('wrong')});
+      else btns.forEach(function(b){b.disabled=true});
+      var c=box.querySelector('.cek');if(c)c.remove();finish(ok)}
+    btns.forEach(function(b){b.onclick=function(){if(done)return;var i=+b.dataset.i;
+      if(x.k.length>1){var p=sel.indexOf(i);p>=0?sel.splice(p,1):sel.push(i);b.classList.toggle('sel');if(!opts.instant&&sel.length)grade()}else{sel=[i];btns.forEach(function(z){z.classList.toggle('sel',z===b)});grade()}}});
+    var c=box.querySelector('.cek');if(c)c.onclick=function(){if(sel.length)grade()};
+  }else if(x.t==='bs'){
+    var v={};[].forEach.call(box.querySelectorAll('.bsr'),function(r){[].forEach.call(r.querySelectorAll('button'),function(b){b.onclick=function(){if(done)return;v[r.dataset.i]=b.dataset.v;[].forEach.call(r.querySelectorAll('button'),function(z){z.classList.toggle('sel',z===b)});
+      if(!opts.instant&&Object.keys(v).length===x.o.length)opts.onDone(x.k.every(function(k,i){return v[i]===k}))}})});
+    if(opts.instant)box.querySelector('.cek').onclick=function(){if(Object.keys(v).length<x.o.length)return;var ok=true;
+      [].forEach.call(box.querySelectorAll('.bsr'),function(r){var i=r.dataset.i,g=v[i]===x.k[i];if(!g)ok=false;
+        if(opts.instant){r.classList.add(g?'right':'wrong');r.querySelector('.bsb').insertAdjacentHTML('beforeend','<em>'+x.k[i]+'</em>')}
+        [].forEach.call(r.querySelectorAll('button'),function(z){z.disabled=true})});
+      this.remove();finish(ok)};
+  }else{
+    box.querySelector('.reveal').onclick=function(){this.remove();ans.hidden=false;box.querySelector('.self').hidden=false};
+    box.querySelector('.ok').onclick=function(){box.querySelector('.self').hidden=true;finish(true)};
+    box.querySelector('.no').onclick=function(){box.querySelector('.self').hidden=true;finish(false)};
+  }
+}
+
+/* ---------- soal kilat ---------- */
+var qOrder={},qi=0;
+function skor(){return load('skor-'+cur,{b:0,t:0,s:0,best:0})}
+function showSkor(){var s=skor();$('qSkor').innerHTML='Benar <b>'+s.b+'/'+s.t+'</b> · streak <b>🔥'+s.s+'</b> · terbaik '+s.best}
+function showQ(){var Lq=D.q[cur];if(!qOrder[cur])qOrder[cur]=shuffle(Lq.length);var x=Lq[qOrder[cur][qi%Lq.length]];
+  $('qNo').textContent='Soal '+(qi%Lq.length+1)+' dari '+Lq.length;showSkor();$('qNext').textContent='Lewati →';
+  renderQ($('qBox'),x,{instant:true,onDone:function(ok){var s=skor();s.t++;if(ok){s.b++;s.s++;if(s.s>s.best)s.best=s.s}else s.s=0;save('skor-'+cur,s);showSkor();$('qNext').textContent='Soal lain →';
+    var f=$('qFlash');f.textContent=ok?(s.s>=3?'Benar! 🔥 '+s.s+' beruntun':'Benar!'):'Belum tepat, cek pembahasannya';f.className='flash '+(ok?'good':'bad')}});
+  $('qFlash').className='flash';$('qFlash').textContent=''}
+$('qNext').onclick=function(){qi++;if(qi%D.q[cur].length===0)qOrder[cur]=shuffle(D.q[cur].length);showQ()};
+$('qReset').onclick=function(){save('skor-'+cur,{b:0,t:0,s:0,best:0});showSkor()};
+
+/* ---------- kartu hafalan ---------- */
+var ci=0,cOrder={},onlyNew=false;
+function hafal(){return load('hafal-'+cur,[])}
+function deck(){var h=hafal(),o=cOrder[cur]||D.c[cur].map(function(_,i){return i});return onlyNew?o.filter(function(i){return h.indexOf(i)<0}):o}
+function showC(){var Lc=D.c[cur],h=hafal(),dk=deck();
+  $('cBar').style.width=(h.length/Lc.length*100)+'%';$('cProg').innerHTML='Hafal <b>'+h.length+'/'+Lc.length+'</b>';
+  $('cOnly').classList.toggle('on',onlyNew);$('card').classList.remove('flip');
+  if(!dk.length){$('cNo').textContent='';$('cFront').innerHTML='Semua kartu udah hafal 🎉';$('cBack').innerHTML='Ketuk "Reset" kalau mau mulai lagi.';$('cMark').hidden=true;return}
+  $('cMark').hidden=false;if(ci>=dk.length)ci=0;var idx=dk[ci],x=Lc[idx];
+  $('cNo').textContent='Kartu '+(ci+1)+' dari '+dk.length+(onlyNew?' (belum hafal)':'');
+  $('cTag').textContent=h.indexOf(idx)>=0?'✓ hafal':'';
+  setTimeout(function(){$('cFront').innerHTML=x.t;$('cBack').innerHTML=x.d},120)}
+function mark(v){var dk=deck();if(!dk.length)return;var idx=dk[ci],h=hafal(),p=h.indexOf(idx);
+  if(v&&p<0)h.push(idx);if(!v&&p>=0)h.splice(p,1);save('hafal-'+cur,h);
+  if(!(onlyNew&&v))ci++;var n=deck().length;if(n)ci=ci%n;showC()}
+$('card').onclick=function(){this.classList.toggle('flip')};
+$('cYes').onclick=function(){mark(true)};$('cNo2').onclick=function(){mark(false)};
+$('cPrev').onclick=function(){var n=deck().length;if(n){ci=(ci-1+n)%n;showC()}};
+$('cShuf').onclick=function(){cOrder[cur]=shuffle(D.c[cur].length);ci=0;showC()};
+$('cOnly').onclick=function(){onlyNew=!onlyNew;ci=0;showC()};
+$('cReset').onclick=function(){save('hafal-'+cur,[]);ci=0;showC()};
+
+/* ---------- ujian mini ---------- */
+var mini=null,tick=null,N=10,SEC=600;
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function miniStart(){var Lq=D.q[cur],o=shuffle(Lq.length).slice(0,Math.min(N,Lq.length));
+  mini={k:cur,list:o,i:0,res:[],end:Date.now()+SEC*1000};$('mStart').hidden=true;$('mRun').hidden=false;$('mEnd').hidden=true;miniShow();
+  clearInterval(tick);tick=setInterval(function(){var left=Math.max(0,Math.round((mini.end-Date.now())/1000));$('mTime').textContent='⏱ '+fmt(left);$('mTime').classList.toggle('low',left<=60);if(!left)miniFinish()},500)}
+function miniShow(){var x=D.q[mini.k][mini.list[mini.i]];$('mNo').textContent='Soal '+(mini.i+1)+'/'+mini.list.length;$('mBar').style.width=(mini.i/mini.list.length*100)+'%';
+  $('mGo').hidden=true;renderQ($('mBox'),x,{instant:false,onDone:function(ok){mini.res[mini.i]=ok;$('mGo').hidden=false;$('mGo').textContent=mini.i+1<mini.list.length?'Lanjut →':'Selesai'}})}
+$('mGo').onclick=function(){mini.i++;mini.i<mini.list.length?miniShow():miniFinish()};
+function miniFinish(){if(!mini)return;clearInterval(tick);var used=SEC-Math.max(0,Math.round((mini.end-Date.now())/1000));
+  var b=mini.res.filter(Boolean).length,n=mini.list.length,best=load('mini-'+mini.k,0);if(b>best)save('mini-'+mini.k,b);
+  var wrong=mini.list.map(function(q,i){return {x:D.q[mini.k][q],ok:mini.res[i],i:i}}).filter(function(r){return !r.ok});
+  var nilai=Math.round(b/n*100);
+  $('mRun').hidden=true;$('mEnd').hidden=false;
+  $('mEnd').innerHTML='<div class="mscore"><b>'+nilai+'</b><span>'+b+' dari '+n+' benar · waktu '+fmt(used)+(b>best?' · rekor baru!':'')+'</span></div>'+
+   (wrong.length?'<h4>Yang perlu diulang ('+wrong.length+')</h4>'+wrong.map(function(r){return '<details class="wr"><summary>Soal '+(r.i+1)+(r.ok===undefined?' · belum dijawab':'')+' <span class="pv">'+r.x.q.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,70)+'…</span></summary><div class="kl-q">'+r.x.q+(r.x.o&&r.x.t==='pg'?'<ol class="ol" type="A">'+r.x.o.map(function(o){return '<li>'+o+'</li>'}).join('')+'</ol>':'')+(r.x.t==='bs'?'<ol class="ol">'+r.x.o.map(function(o){return '<li>'+o+'</li>'}).join('')+'</ol>':'')+'</div><div class="kl-a">'+r.x.a+'</div></details>'}).join(''):'<p>Semua benar. Mantap!</p>')+
+   '<div class="kl-row"><button class="btn main" id="mAgain">Coba lagi</button></div>';
+  $('mAgain').onclick=miniStart;mini=null}
+$('mBegin').onclick=miniStart;
+function miniIntro(){if(mini)return;$('mStart').hidden=false;$('mRun').hidden=true;$('mEnd').hidden=true;var n=Math.min(N,D.q[cur].length),best=load('mini-'+cur,null);
+  $('mInfo').innerHTML='<b>'+n+' soal acak · '+(SEC/60)+' menit</b><br>Jawaban baru dikoreksi di akhir, kayak ujian beneran.'+(best!==null?'<br>Rekor kamu: '+best+'/'+n:'')}
+
+/* ---------- ringkasan ---------- */
+function showR(){$('rBox').innerHTML=D.r[cur].map(function(s,i){return '<div class="rs r'+(i%5+1)+'"><h4>'+s[0]+'</h4><ul>'+s[1].map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div>'}).join('')}
+
+/* ---------- kontrol ---------- */
+function chips(){$('klMapel').innerHTML=order.map(function(m){return '<button data-k="'+m.k+'" class="'+(m.k===cur?'on':'')+'">'+m.n+'</button>'}).join('')}
+function render(){chips();['q','c','m','r'].forEach(function(k){$('kl'+k.toUpperCase()).hidden=mode!==k});
+  if(mode==='q')showQ();if(mode==='c')showC();if(mode==='m')miniIntro();if(mode==='r')showR()}
+[].forEach.call(document.querySelectorAll('.kl-tab'),function(b){b.onclick=function(){if(mini&&!confirmLeave())return;mode=b.dataset.mode;[].forEach.call(document.querySelectorAll('.kl-tab'),function(x){x.classList.toggle('on',x===b)});render()}});
+function confirmLeave(){clearInterval(tick);mini=null;return true}
+$('klMapel').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(mini)confirmLeave();cur=b.dataset.k;qi=0;ci=0;render()};
+render();
+}catch(e){console.error(e)}})();
+</script>
+</body>
+</html>
