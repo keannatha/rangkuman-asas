@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doa Belajar · Rangkuman ASAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff;
+  --b2:#0b8a69; --b2s:#ddf4ec;
+  --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa;
+  --b5:#c2335b; --b5s:#fde6ee;
+  --why:#7449d4; --whys:#efe8ff;
+  --trap:#b97c00; --traps:#fff3d3;
+  --tip:#13865a; --tips:#e3f6ec;
+  --font-d:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-b:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-m:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:17px; line-height:1.62}
+a{color:inherit}
+main{max-width:820px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.2; text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-.01em}
+h2{font-size:clamp(25px,4.6vw,32px); font-weight:800}
+h3{font-size:22px; font-weight:800; margin-top:36px; display:flex; gap:10px; align-items:baseline}
+h3 .no{font-size:15px; padding:2px 9px; border-radius:8px; color:var(--paper); background:var(--muted); flex:none}
+h4{font-size:17px; font-weight:600; margin-top:22px}
+p{margin:12px 0}
+ul,ol{padding-left:22px; margin:10px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.lead{font-size:18px; color:var(--muted); max-width:62ch}
+
+.hero{padding:36px 0 8px}
+.hero .tag{display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 8px}
+.map a{display:block; text-decoration:none; border-radius:14px; padding:14px 16px; border:1.5px solid var(--line); background:var(--paper)}
+.map a b{display:block; font-family:var(--font-d); font-size:18px}
+.map a span{font-size:14.5px; color:var(--muted); display:block; margin-top:4px; line-height:1.45}
+.map .m1{border-top:6px solid var(--b1)} .map .m1 b{color:var(--b1)}
+.map .m2{border-top:6px solid var(--b2)} .map .m2 b{color:var(--b2)}
+.map .m3{border-top:6px solid var(--b3)} .map .m3 b{color:var(--b3)}
+.map .m4{border-top:6px solid var(--b4)} .map .m4 b{color:var(--b4)}
+.map .m5{border-top:6px solid var(--b5)} .map .m5 b{color:var(--b5)}
+.map .m6{border-top:6px solid var(--why)} .map .m6 b{color:var(--why)}
+
+.bab{margin-top:56px; padding:22px 20px; border-radius:18px; color:var(--paper)}
+.bab .k{font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+.bab h2{margin-top:4px}
+.bab p{margin:8px 0 0; opacity:.95; max-width:62ch}
+.bab.x1{background:var(--b1)} .bab.x2{background:var(--b2)} .bab.x3{background:var(--b3)} .bab.x4{background:var(--b4)} .bab.x5{background:var(--b5)}
+.bab.xr{background:var(--why)} .bab.xl{background:var(--trap)}
+.t1 h3 .no{background:var(--b1)} .t2 h3 .no{background:var(--b2)} .t3 h3 .no{background:var(--b3)} .t4 h3 .no{background:var(--b4)} .t5 h3 .no{background:var(--b5)}
+.t1 h3{color:var(--b1)} .t2 h3{color:var(--b2)} .t3 h3{color:var(--b3)} .t4 h3{color:var(--b4)} .t5 h3{color:var(--b5)}
+
+.m{font-family:var(--font-m); font-size:1.08em; white-space:nowrap}
+.m i, .big i{font-style:italic}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr>span:first-child{border-bottom:1.3px solid currentColor; padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq{white-space:nowrap}
+.sq::before{content:"√"; padding-right:.04em}
+.sq>span{border-top:1.3px solid currentColor; padding:0 .12em}
+sub,sup{font-size:.72em; line-height:0}
+
+.rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
+.rumus .big{font-family:var(--font-m); font-size:22px; text-align:center; padding:6px 0; white-space:nowrap}
+.rumus .cap{font-size:14px; color:var(--muted); text-align:center}
+.t1 .rumus{border-color:var(--b1); background:var(--b1s)}
+.t2 .rumus{border-color:var(--b2); background:var(--b2s)}
+.t3 .rumus{border-color:var(--b3); background:var(--b3s)}
+.t4 .rumus{border-color:var(--b4); background:var(--b4s)}
+.t5 .rumus{border-color:var(--b5); background:var(--b5s)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0}
+.grid2 .rumus, .grid3 .rumus{margin:0}
+.grid3 .rumus .big{font-size:19px}
+
+.box{margin:16px 0; padding:14px 16px 14px 18px; border-radius:12px; border-left:6px solid}
+.box>.lbl{display:block; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px}
+.box p:first-of-type{margin-top:4px}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+.why{background:var(--whys); border-color:var(--why)} .why>.lbl{color:var(--why)}
+.trap{background:var(--traps); border-color:var(--trap)} .trap>.lbl{color:var(--trap)}
+.tip{background:var(--tips); border-color:var(--tip)} .tip>.lbl{color:var(--tip)}
+.step{background:var(--paper); border-color:var(--muted)} .step>.lbl{color:var(--muted)}
+
+.ex{margin:18px 0; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden}
+.ex .q{padding:14px 16px; border-bottom:1.5px dashed var(--line)}
+.ex .q b.n{display:inline-block; font-family:var(--font-d); font-size:14px; padding:1px 9px; border-radius:7px; margin-right:6px; color:var(--paper)}
+.t1 .ex .q b.n{background:var(--b1)} .t2 .ex .q b.n{background:var(--b2)} .t3 .ex .q b.n{background:var(--b3)} .t4 .ex .q b.n{background:var(--b4)} .t5 .ex .q b.n{background:var(--b5)}
+.ex .a{padding:12px 16px 14px}
+.ex .a ol{margin:6px 0}
+.ans{display:inline-block; font-weight:700; padding:2px 10px; border-radius:8px; background:var(--tips); color:var(--tip); margin-top:6px}
+
+figure{margin:20px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px; padding:0 4px}
+.fig text{font-family:var(--font-b); fill:var(--ink); font-size:13px}
+.fig .mt{font-family:var(--font-m); font-style:italic; font-size:15px}
+.fig .sm{font-size:11.5px}
+.fig .bd{font-weight:700}
+.fig .mu{fill:var(--muted)}
+.fig .tw{fill:var(--paper)}
+.fig .c1{fill:var(--b1)} .fig .c2{fill:var(--b2)} .fig .c3{fill:var(--b3)} .fig .c4{fill:var(--b4)} .fig .c5{fill:var(--b5)} .fig .cw{fill:var(--why)} .fig .ct{fill:var(--trap)}
+.f1{fill:var(--b1)} .f1s{fill:var(--b1s)} .f2{fill:var(--b2)} .f2s{fill:var(--b2s)} .f3{fill:var(--b3)} .f3s{fill:var(--b3s)} .f4{fill:var(--b4)} .f4s{fill:var(--b4s)} .f5{fill:var(--b5)} .f5s{fill:var(--b5s)}
+.fw{fill:var(--why)} .fws{fill:var(--whys)} .ft{fill:var(--trap)} .fts{fill:var(--traps)} .fp{fill:var(--paper)} .fi{fill:var(--ink)} .fm{fill:var(--muted)}
+.s1{stroke:var(--b1)} .s2{stroke:var(--b2)} .s3{stroke:var(--b3)} .s4{stroke:var(--b4)} .s5{stroke:var(--b5)} .sw{stroke:var(--why)} .st{stroke:var(--trap)} .si{stroke:var(--ink)} .smu{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none} .w1{stroke-width:1.25} .w2{stroke-width:2} .w3{stroke-width:3} .w4{stroke-width:4.5} .dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.op5{opacity:.55}
+
+.tbl{margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--paper); border-radius:12px; overflow:hidden}
+th,td{padding:8px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{font-family:var(--font-d); font-weight:600; font-size:15px}
+.t1 th{background:var(--b1s)} .t2 th{background:var(--b2s)} .t3 th{background:var(--b3s)} .t4 th{background:var(--b4s)} .t5 th{background:var(--b5s)}
+.tr th{background:var(--whys)}
+
+details{margin:8px 0; border:1.5px solid var(--line); border-radius:12px; background:var(--paper)}
+details summary{padding:12px 14px; font-weight:700; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 14px; border-top:1.5px dashed var(--line); padding-top:10px}
+.qtext{font-weight:400}
+.pill{display:inline-block; font-size:12.5px; font-weight:700; padding:1px 9px; border-radius:999px; border:1.5px solid currentColor; margin-right:6px}
+.p1{color:var(--b1)} .p2{color:var(--b2)} .p3{color:var(--b3)} .p4{color:var(--b4)} .p5{color:var(--b5)}
+.foot{margin-top:50px; font-size:14px; color:var(--muted)}
+.check li{list-style:none; position:relative; padding-left:4px}
+.check li::before{content:""; position:absolute; left:-22px; top:6px; width:14px; height:14px; border:2px solid var(--muted); border-radius:4px}
+
+
+.ex .vis{padding:10px 16px 6px; border-bottom:1.5px dashed var(--line)}
+.ex .vis svg{display:block; width:100%; height:auto}
+.igrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 6px}
+.icard{background:var(--paper); border:1.5px solid var(--t1c, var(--line)); border-radius:12px; padding:8px 10px 10px; text-align:center}
+.icard svg{display:block; width:100%; height:auto}
+.icard b{display:block; font-family:var(--font-d); font-size:14.5px; margin-top:4px; line-height:1.25}
+.icard .m{display:block; margin-top:4px; font-size:18px}
+.icard small{display:block; color:var(--muted); font-size:12.5px}
+
+
+ol.steps{list-style:none; padding:0; counter-reset:s; margin:16px 0}
+ol.steps li{counter-increment:s; position:relative; padding:10px 12px 10px 52px; margin:8px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:12px}
+ol.steps li::before{content:counter(s); position:absolute; left:12px; top:10px; width:28px; height:28px; border-radius:8px; background:var(--b3); color:var(--paper); font-weight:700; display:grid; place-items:center; font-size:14px}
+.opts{display:block; font-weight:400; color:var(--muted); font-size:.95em; margin-top:4px}
+figure .fig{max-height:320px}
+.teks{background:var(--bg); border-left:4px solid var(--b1); padding:12px 14px; border-radius:10px; margin:10px 0; font-weight:400; line-height:1.6}
+#cerpen{border-left-color:var(--b3); background:var(--paper); border:1.5px solid var(--line); border-left:5px solid var(--b3)}
+.opts-list{margin-top:8px; color:var(--muted); font-weight:400}
+.nav{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; align-items:center; scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; font-weight:700; font-size:14px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; color:var(--ink)}
+.nav a.n1{border-color:var(--b1); color:var(--b1)} .nav a.n2{border-color:var(--b2); color:var(--b2)} .nav a.n3{border-color:var(--b3); color:var(--b3)}
+.nav a.n4{border-color:var(--b4); color:var(--b4)} .nav a.n5{border-color:var(--b5); color:var(--b5)}
+.nav a.nr{border-color:var(--why); color:var(--why)} .nav a.nl{border-color:var(--trap); color:var(--trap)}
+.nav a.on{background:currentColor} .nav a.on span{color:var(--paper)}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+/* HP */
+.back{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.back a{display:inline-block;max-width:820px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--b1)}
+.tbl{overflow-x:auto}
+details summary{cursor:pointer}
+details summary::before{content:"+";display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:8px;background:var(--whys);color:var(--why)}
+details[open] summary::before{content:"−"}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.grid3,.map{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr 1fr}
+  h3{font-size:20px}
+  .rumus .big{font-size:20px}
+}
+/* cetak / PDF */
+@page{size:A4; margin:14mm 12mm}
+@media print{
+  body{font-size:14.5px}
+  main{max-width:none; padding:0}
+  .hero{padding-top:0}
+  main>section{break-before:page}
+  main>section#bab1{break-before:auto}
+  .bab{margin-top:0; break-after:avoid}
+  .rumus,.ex .q,figure,tr,.map a,.grid2,.grid3,details summary,.box{break-inside:avoid}
+  .tbl{break-inside:avoid}
+  .icard,.ex .vis{break-inside:avoid}
+  .ex .q{break-after:avoid}
+  h3,h4{break-after:avoid}
+  h3{margin-top:28px}
+}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.hero .cd{margin:0 0 10px 6px}
+</style>
+<style>
+.doa{background:var(--paper); border:1.5px solid var(--line); border-left:6px solid var(--b1); border-radius:16px; padding:16px; margin:14px 0}
+.doa.c2{border-left-color:var(--b2)} .doa.c3{border-left-color:var(--b3)} .doa.c4{border-left-color:var(--b4)} .doa.c5{border-left-color:var(--b5)}
+.doa h3{margin:0 0 4px; font-size:19px}
+.doa .use{color:var(--muted); font-size:14.5px; margin:0 0 10px}
+.src{display:inline-block; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; border:1.5px solid var(--line); margin:0 6px 6px 0}
+.src.q{border-color:var(--tip); color:var(--tip)} .src.h{border-color:var(--why); color:var(--why)} .src.u{border-color:var(--trap); color:var(--trap)}
+.ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif; direction:rtl; text-align:right; font-size:28px; line-height:2.1; margin:10px 0 8px; padding:10px 12px; background:var(--bg); border-radius:12px}
+.lat{font-style:italic; font-weight:700; margin:0 0 8px; line-height:1.55}
+.ay{display:inline-grid; place-items:center; min-width:1.6em; height:1.6em; font-size:.55em; border:1.5px solid var(--line); border-radius:50%; vertical-align:middle; margin:0 .2em; color:var(--muted)}
+.arti{margin:0; line-height:1.6}
+.arti b{color:var(--ink)}
+.note{font-size:13.5px; color:var(--muted); margin:10px 0 0}
+.grp{margin-top:34px}
+.copy{float:right; font:inherit; font-size:12.5px; font-weight:700; border:1.5px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:4px 10px; cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f3"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f2"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f1"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f4"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker></defs></svg>
+<body>
+<nav class="nav" aria-label="Navigasi">
+  <div class="nav-in">
+    <a href="index.html">← Semua mapel</a>
+    <a class="n1" href="#g1"><span>Sebelum belajar</span></a>
+    <a class="n3" href="#g2"><span>Fokus &amp; inget</span></a>
+    <a class="n5" href="#g3"><span>Saat ujian</span></a>
+  </div>
+</nav>
+<main>
+<header class="hero" id="mulai">
+  <span class="tag">Doa belajar &amp; ujian</span>
+  <h1>Doa sebelum belajar dan ujian</h1>
+  <p class="lead">Tiap doa ada sumbernya (surat &amp; ayat atau hadis), kegunaannya, tulisan Arab, latin, dan artinya. Label <b style="color:var(--tip)">hijau</b> = Al-Qur’an, <b style="color:var(--why)">ungu</b> = hadis, <b style="color:var(--trap)">oranye</b> = susunan ulama atau kebiasaan.</p>
+</header>
+<section class="grp" id="g1"><h2>Sebelum mulai belajar</h2><article class="doa c1"><button class="copy" data-t="Rabbi zidnī ‘ilmā, warzuqnī fahmā.">Salin</button><h3>Minta ditambah ilmu & dikasih paham</h3><p class="use">Doa paling umum sebelum belajar. Pendek, gampang dihafal.</p><span class="src q">QS. Thaha [20]: 114</span><span class="src u">“warzuqnī fahmā” tambahan ulama</span>
+<p class="ar" lang="ar">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p><p class="lat">Rabbi zidnī ‘ilmā, warzuqnī fahmā.</p><p class="arti">“Ya Tuhanku, tambahkanlah ilmuku, dan berilah aku pemahaman.”</p><p class="note">Yang dari Al-Qur’an cuma “Rabbi zidnī ‘ilmā” (Thaha ayat 114). Bagian “warzuqnī fahmā” tambahan yang biasa dibaca di sekolah dan pesantren.</p></article><article class="doa c1"><button class="copy" data-t="Raḍītu billāhi rabbā, wa bil-islāmi dīnā, wa bi Muḥammadin nabiyyaw wa rasūlā. Rabbi zidnī ‘ilmā, warzuqnī fahmā.">Salin</button><h3>Doa belajar versi sekolah</h3><p class="use">Yang biasa dibaca bareng sebelum pelajaran dimulai.</p><span class="src u">Susunan yang populer di sekolah</span><span class="src h">Bagian awal dari hadis HR. Muslim</span>
+<p class="ar" lang="ar">رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا، رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p><p class="lat">Raḍītu billāhi rabbā, wa bil-islāmi dīnā, wa bi Muḥammadin nabiyyaw wa rasūlā. Rabbi zidnī ‘ilmā, warzuqnī fahmā.</p><p class="arti">“Aku rida Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad sebagai nabi dan rasul. Ya Tuhanku, tambahkanlah ilmuku dan berilah aku pemahaman.”</p><p class="note">Kalimat “raḍītu billāhi rabbā…” asalnya dari hadis yang dibaca setelah azan dan saat pagi-sore. Digabung jadi doa belajar oleh guru-guru kita.</p></article><article class="doa c2"><button class="copy" data-t="Allāhummanfa‘nī bimā ‘allamtanī, wa ‘allimnī mā yanfa‘unī, wa zidnī ‘ilmā.">Salin</button><h3>Biar ilmunya bermanfaat</h3><p class="use">Minta ilmu yang dipelajari kepakai, bukan cuma dihafal.</p><span class="src h">HR. Tirmidzi no. 3599</span><span class="src h">HR. Ibnu Majah no. 3833</span>
+<p class="ar" lang="ar">اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا</p><p class="lat">Allāhummanfa‘nī bimā ‘allamtanī, wa ‘allimnī mā yanfa‘unī, wa zidnī ‘ilmā.</p><p class="arti">“Ya Allah, jadikan bermanfaat apa yang sudah Engkau ajarkan kepadaku, ajarkan aku apa yang bermanfaat bagiku, dan tambahkanlah ilmuku.”</p><p class="note">Riwayat lengkapnya masih berlanjut: “walḥamdulillāhi ‘alā kulli ḥāl…”. Tirmidzi menilainya hasan gharib.</p></article></section><section class="grp" id="g2"><h2>Biar fokus, paham, dan gampang inget</h2><article class="doa c3"><button class="copy" data-t="Rabbisyraḥ lī ṣadrī, wa yassir lī amrī, waḥlul ‘uqdatam mil lisānī, yafqahū qaulī.">Salin</button><h3>Doa Nabi Musa: dilapangkan dada, dilancarkan urusan</h3><p class="use">Biar tenang, nggak panik, dan lancar ngomong atau nulis jawaban.</p><span class="src q">QS. Thaha [20]: 25–28</span>
+<p class="ar" lang="ar">رَبِّ اشْرَحْ لِي صَدْرِي <span class="ay">٢٥</span> وَيَسِّرْ لِي أَمْرِي <span class="ay">٢٦</span> وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي <span class="ay">٢٧</span> يَفْقَهُوا قَوْلِي <span class="ay">٢٨</span></p><p class="lat">Rabbisyraḥ lī ṣadrī, wa yassir lī amrī, waḥlul ‘uqdatam mil lisānī, yafqahū qaulī.</p><p class="arti">“Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku, supaya mereka mengerti perkataanku.”</p><p class="note">Dibaca Nabi Musa sebelum menghadap Firaun. Cocok dibaca sebelum belajar, presentasi, dan ujian.</p></article><article class="doa c3"><button class="copy" data-t="Allāhummarzuqnā fahman nabiyyīn, wa ḥifẓal mursalīn, wa ilhāmal malā’ikatil muqarrabīn, biraḥmatika yā arḥamar rāḥimīn.">Salin</button><h3>Minta paham kayak para nabi & hafalan kayak para rasul</h3><p class="use">Doa pesantren buat dibaca sebelum ngaji atau belajar, biar cepet paham dan kuat hafalan.</p><span class="src u">Kitab Majmū‘ah Maqrū’āt, KH Abdullah Faqih (Langitan)</span>
+<p class="ar" lang="ar">اللَّهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ، وَحِفْظَ الْمُرْسَلِيْنَ، وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ</p><p class="lat">Allāhummarzuqnā fahman nabiyyīn, wa ḥifẓal mursalīn, wa ilhāmal malā’ikatil muqarrabīn, biraḥmatika yā arḥamar rāḥimīn.</p><p class="arti">“Ya Allah, berilah kami pemahaman para nabi, hafalan para rasul, dan ilham para malaikat yang dekat dengan-Mu, dengan rahmat-Mu wahai Yang Maha Penyayang.”</p><p class="note">Ini doa ijazah dari para kiai, bukan dari Al-Qur’an atau hadis, tapi boleh dan bagus dibaca.</p></article><article class="doa c4"><button class="copy" data-t="Ważkur rabbaka iżā nasīt.">Salin</button><h3>Kalau lupa atau nge-blank</h3><p class="use">Pas lagi ngerjain soal terus tiba-tiba lupa: tarik napas, inget Allah, lalu coba lagi.</p><span class="src q">QS. Al-Kahf [18]: 24</span>
+<p class="ar" lang="ar">وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ</p><p class="lat">Ważkur rabbaka iżā nasīt.</p><p class="arti">“Dan ingatlah Tuhanmu apabila kamu lupa.”</p><p class="note">Potongan ayat ini sering diamalkan dengan berzikir (misalnya “subḥānallāh” atau “lā ḥaula wa lā quwwata illā billāh”) saat lupa sesuatu.</p></article></section><section class="grp" id="g3"><h2>Sebelum dan saat ujian</h2><article class="doa c5"><button class="copy" data-t="Allāhumma lā sahla illā mā ja‘altahū sahlā, wa anta taj‘alul ḥazna iżā syi’ta sahlā.">Salin</button><h3>Minta dimudahkan yang susah</h3><p class="use">Dibaca sebelum ngerjain soal atau pas ketemu soal yang susah.</p><span class="src h">HR. Ibnu Hibban (sahih)</span>
+<p class="ar" lang="ar">اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا</p><p class="lat">Allāhumma lā sahla illā mā ja‘altahū sahlā, wa anta taj‘alul ḥazna iżā syi’ta sahlā.</p><p class="arti">“Ya Allah, tidak ada yang mudah kecuali yang Engkau jadikan mudah, dan Engkau bisa menjadikan yang sulit itu mudah jika Engkau kehendaki.”</p><p class="note">Ada riwayat dengan urutan kata sedikit beda (“…taj‘alul ḥazna sahlan iżā syi’ta”). Dua-duanya ada di kitab hadis.</p></article><article class="doa c2"><button class="copy" data-t="Ḥasbunallāhu wa ni‘mal wakīl.">Salin</button><h3>Biar tenang, nggak deg-degan</h3><p class="use">Pas grogi sebelum masuk ruangan atau pas waktunya mepet.</p><span class="src q">QS. Āli ‘Imrān [3]: 173</span>
+<p class="ar" lang="ar">حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ</p><p class="lat">Ḥasbunallāhu wa ni‘mal wakīl.</p><p class="arti">“Cukuplah Allah bagi kami, dan Dia sebaik-baik tempat bersandar.”</p><p class="note">Udah belajar maksimal, sisanya serahin ke Allah.</p></article></section>
+<p class="foot">Arti ditulis dengan bahasa sederhana supaya gampang dipahami. Kalau ada perbedaan bacaan dengan yang diajarkan guru agama, ikuti gurumu.</p>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(b.dataset.t);b.textContent='Tersalin ✓';setTimeout(function(){b.textContent='Salin'},1500)}catch(e){}}});
+(function(){try{var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+90,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd()}catch(e){}})();
+</script>
+</body>
+</html>
