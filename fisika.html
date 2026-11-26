@@ -207,6 +207,14 @@ details[open] summary::before{content:"−"}
 @keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
 @media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
 .hero .cd{margin:0 0 10px 6px}
+.lk{display:inline-block; font-family:var(--font-b); font-size:12px; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; border:1.5px solid var(--muted); color:var(--muted); margin-left:4px; vertical-align:middle; white-space:nowrap}
+.ex .q .lk{margin-left:6px}
+.ex .a .m, details .body .m{white-space:normal}
+.kisi details.kd{background:var(--paper); margin:6px 0}
+.kisi details.kd summary{padding:10px 14px; cursor:pointer; font-weight:700}
+.kisi details.kd ul{margin:0; padding:0 16px 12px 34px}
+.kisi details.kd li{margin:5px 0}
+.kisi details.kd a{font-weight:700; white-space:nowrap}
 </style>
 </head>
 <body>
@@ -215,8 +223,9 @@ details[open] summary::before{content:"−"}
   <div class="nav-in">
     <a href="index.html">← Semua mapel</a>
     <a href="#mulai"><span>Mulai</span></a>
+    <a class="nk" href="#kisi"><span>Kisi-kisi</span></a>
     <a class="n1" href="#bab1"><span>1 · Dinamika Rotasi</span></a>
-    <a class="n2" href="#bab2"><span>2 · Elastisitas &amp; GHS</span></a>
+    <a class="n2" href="#bab2"><span>2 · Elastisitas &amp; Getaran</span></a>
     <a class="n3" href="#bab3"><span>3 · Fluida Statis</span></a>
     <a class="n4" href="#bab4"><span>4 · Fluida Dinamis</span></a>
     <a class="n5" href="#bab5"><span>5 · Suhu &amp; Kalor</span></a>
@@ -227,18 +236,32 @@ details[open] summary::before{content:"−"}
 <main>
 <header class="hero" id="mulai">
   <span class="tag">Fisika · ASAS Ganjil · Senin, 30 Nov · 09.30</span> <span class="cd" data-start="2026-11-30T09:30" data-end="2026-11-30T11:30"></span>
-  <h1>Rangkuman Dinamika Rotasi, Elastisitas &amp; GHS, Fluida, dan Kalor</h1>
+  <h1>Rangkuman Dinamika Rotasi, Elastisitas &amp; Getaran, Fluida, dan Kalor</h1>
   <p class="lead">Sama kayak rangkuman Matematika: tiap subbab berurutan <b>konsep</b> → <b>kenapa rumusnya begitu</b> → <b>langkah ngerjain</b> → <b>contoh soal lengkap</b> → <b>jebakan</b> yang sering bikin nilai kepotong.</p>
 
   <div class="map">
-    <a class="m1" href="#bab1"><b>Bab 1 · Dinamika Rotasi</b><span>Momen gaya, momen inersia, τ = Iα, menggelinding, momentum sudut, kesetimbangan, titik berat.</span></a>
-    <a class="m2" href="#bab2"><b>Bab 2 · Elastisitas &amp; GHS</b><span>Tegangan, regangan, modulus Young, Hooke, susunan pegas, getaran pegas &amp; bandul.</span></a>
-    <a class="m3" href="#bab3"><b>Bab 3 · Fluida Statis</b><span>Tekanan hidrostatis, Pascal, Archimedes, tegangan permukaan, kapilaritas, viskositas.</span></a>
-    <a class="m4" href="#bab4"><b>Bab 4 · Fluida Dinamis</b><span>Debit, kontinuitas, Bernoulli, Torricelli, venturimeter, sayap pesawat.</span></a>
-    <a class="m5" href="#bab5"><b>Bab 5 · Kalor</b><span>Skala suhu, pemuaian, Q = mcΔT, perubahan wujud, Asas Black, konduksi–konveksi–radiasi.</span></a>
-    <a class="m6" href="#rumus"><b>Rumus &amp; Latihan</b><span>Lembar rumus semua bab + 20 soal campuran gaya ujian, lengkap dengan pembahasan.</span></a>
+    <a class="m1" href="#bab1"><b>Bab 1 · Dinamika Rotasi</b><span>Momen gaya, momen inersia, momentum sudut (penari balet), kesetimbangan, jarak setimbang, pemain sirkus.</span></a>
+    <a class="m2" href="#bab2"><b>Bab 2 · Elastisitas &amp; Getaran</b><span>Hooke, susunan pegas seri–paralel, energi potensial pegas.</span></a>
+    <a class="m3" href="#bab3"><b>Bab 3 · Fluida Statis</b><span>Tekanan hidrostatis titik A–B, pipa U, Pascal (dongkrak &amp; rem), Archimedes.</span></a>
+    <a class="m4" href="#bab4"><b>Bab 4 · Fluida Dinamis</b><span>Debit, kontinuitas, Bernoulli, Torricelli, venturimeter, sayap pesawat &amp; burung.</span></a>
+    <a class="m5" href="#bab5"><b>Bab 5 · Kalor</b><span>Skala termometer, kalor lebur &amp; uap, Asas Black, konduksi (suhu sambungan), muai volume.</span></a>
+    <a class="m6" href="#rumus"><b>Rumus &amp; Latihan</b><span>Lembar rumus semua bab + 28 soal sesuai kisi-kisi, lengkap dengan pembahasan.</span></a>
   </div>
 
+  <div class="box tip kisi" id="kisi"><span class="lbl">Kisi-kisi ASAS Fisika XI dari guru</span>
+    <p>Ketuk materi untuk lihat poinnya. Semua poin sudah ada penjelasan dan contoh soalnya, ketuk nomor subbab untuk langsung lompat ke sana.</p>
+    <details class="kd"><summary><span class="pill p1">Bab 1</span>Dinamika Rotasi <span class="muted">· 6 poin</span></summary>
+      <ul><li>Momen gaya total terhadap titik tumpu tertentu sebagai poros <a href="#s1-2">→ 1.2</a></li><li>Momen inersia sistem partikel &amp; benda tegar (silinder pejal, bola pejal, batang) <a href="#s1-3">→ 1.3</a></li><li>Faktor yang memengaruhi momentum sudut <a href="#s1-6">→ 1.6</a></li><li>Kekekalan momentum sudut pada penari balet <a href="#s1-6">→ 1.6</a></li><li>Menghitung jarak agar sistem tetap setimbang <a href="#s1-7">→ 1.7</a></li><li>Momen inersia &amp; titik berat pemain sirkus, kesetimbangan stabil <a href="#s1-9">→ 1.9</a></li></ul></details>
+    <details class="kd"><summary><span class="pill p2">Bab 2</span>Elastisitas &amp; Getaran <span class="muted">· 2 poin</span></summary>
+      <ul><li>Konstanta pengganti &amp; pertambahan panjang pegas seri dan paralel <a href="#s2-3">→ 2.3</a></li><li>Energi potensial elastis pegas saat panjangnya berubah <a href="#s2-2">→ 2.2</a></li></ul></details>
+    <details class="kd"><summary><span class="pill p3">Bab 3</span>Fluida Statis <span class="muted">· 5 poin</span></summary>
+      <ul><li>Perbandingan tekanan hidrostatis di titik A dan B <a href="#s3-2">→ 3.2</a></li><li>Tinggi zat cair di pipa U (hukum pokok hidrostatis) <a href="#s3-2">→ 3.2</a></li><li>Hukum Pascal: dongkrak &amp; rem hidrolik (cari gaya atau luas) <a href="#s3-3">→ 3.3</a></li><li>Archimedes: tenggelam, melayang, terapung <a href="#s3-4">→ 3.4</a></li><li>Analisis konsep tekanan hidrostatis &amp; Archimedes <a href="#s3-4">→ 3.4</a></li></ul></details>
+    <details class="kd"><summary><span class="pill p4">Bab 4</span>Fluida Dinamis <span class="muted">· 6 poin</span></summary>
+      <ul><li>Debit dalam selang waktu tertentu <a href="#s4-1">→ 4.1</a></li><li>Kontinuitas: kecepatan di pipa beda luas penampang <a href="#s4-2">→ 4.2</a></li><li>Bernoulli pada ketinggian sama (P + ½ρv² konstan) <a href="#s4-3">→ 4.3</a></li><li>Torricelli: kecepatan air dari lubang tangki bocor <a href="#s4-4">→ 4.4</a></li><li>Beda tekanan &amp; kecepatan pada venturimeter dan sayap pesawat <a href="#s4-5">→ 4.5</a></li><li>Burung terbang &amp; airfoil <a href="#s4-6">→ 4.6</a></li></ul></details>
+    <details class="kd"><summary><span class="pill p5">Bab 5</span>Kalor <span class="muted">· 5 poin</span></summary>
+      <ul><li>Perbandingan suhu pada skala termometer <a href="#s5-1">→ 5.1</a></li><li>Kalor lebur &amp; kalor uap saat berubah wujud <a href="#s5-3">→ 5.3</a></li><li>Asas Black: suhu campuran <a href="#s5-4">→ 5.4</a></li><li>Suhu sambungan dua logam (konduksi) <a href="#s5-5">→ 5.5</a></li><li>Laju aliran kalor &amp; koefisien muai volume <a href="#s5-5">→ 5.5</a></li></ul></details>
+    <p>Tidak ada di kisi-kisi: τ = Iα, benda menggelinding, modulus Young, getaran harmonik &amp; bandul, tegangan permukaan, viskositas, konveksi &amp; radiasi. Bagian itu ditandai <span class="lk">di luar kisi-kisi</span>.</p>
+  </div>
   <div class="box tip"><span class="lbl">Cara pakai rangkuman ini (biar efektif)</span>
     <ol>
       <li><b>Baca kotak ungu "Kenapa?"</b> dulu. Fisika itu bukan hafalan: kalau kamu ngerti asal-usul rumus, kamu bisa menurunkannya sendiri pas lupa.</li>
@@ -248,7 +271,7 @@ details[open] summary::before{content:"−"}
     </ol>
   </div>
   <div class="box step"><span class="lbl">Catatan</span>
-    <p>Kalau tidak disebut lain, semua contoh pakai <span class="m"><i>g</i> = 10 m/s²</span>, <span class="m">ρ<sub>air</sub> = 1000 kg/m³</span>, dan <span class="m"><i>P</i><sub>0</sub> = 10⁵ Pa</span>. Beberapa subbab (titik berat, tegangan permukaan, viskositas) tidak diajarkan di semua sekolah. Cek kisi-kisi dari gurumu, dan lewati yang tidak keluar.</p>
+    <p>Kalau tidak disebut lain, semua contoh pakai <span class="m"><i>g</i> = 10 m/s²</span>, <span class="m">ρ<sub>air</sub> = 1000 kg/m³</span>, dan <span class="m"><i>P</i><sub>0</sub> = 10⁵ Pa</span>. Subbab bertanda <span class="lk">di luar kisi-kisi</span> tidak disebut di kisi-kisi ASAS dari guru. Boleh dilewati kalau waktumu mepet, tapi tetap ada buat pemahaman.</p>
   </div>
 </header>
 
@@ -260,7 +283,7 @@ details[open] summary::before{content:"−"}
     <p>Di kelas 10 kamu belajar benda yang <b>bergeser</b> (translasi). Sekarang bendanya <b>berputar</b>. Kabar baiknya: setiap rumus rotasi punya "kembaran" di rumus translasi. Hafalkan pasangannya, separuh bab ini langsung beres.</p>
   </div>
 
-  <h3><span class="no">1.1</span> Kembaran translasi dan rotasi</h3>
+  <h3 id="s1-1"><span class="no">1.1</span> Kembaran translasi dan rotasi</h3>
   <div class="tbl"><table>
     <tr><th>Translasi (bergeser)</th><th>Rotasi (berputar)</th><th>Penghubung</th></tr>
     <tr><td>posisi <span class="m"><i>x</i></span> (m)</td><td>sudut <span class="m">θ</span> (rad)</td><td class="m"><i>x</i> = θ<i>R</i></td></tr>
@@ -276,7 +299,7 @@ details[open] summary::before{content:"−"}
     <p>1 putaran = 2π rad, 1 menit = 60 s. Jadi <span class="m">ω (rad/s) = rpm × <span class="fr"><span>2π</span><span>60</span></span></span>. Contoh: 120 rpm = 120 × 2π/60 = <b>4π rad/s</b>.</p>
   </div>
 
-  <h3><span class="no">1.2</span> Momen gaya (torsi)</h3>
+  <h3 id="s1-2"><span class="no">1.2</span> Momen gaya (torsi)</h3>
   <p>Momen gaya adalah <b>kemampuan gaya untuk memutar</b> benda. Contoh nyata: pintu paling gampang dibuka kalau kamu mendorong di dekat gagang (jauh dari engsel) dan tegak lurus daun pintu.</p>
   <div class="rumus"><div class="big">τ = <i>r</i> · <i>F</i> · sin θ</div><div class="cap"><i>r</i> = jarak poros ke titik tangkap gaya (m) · θ = sudut antara <i>r</i> dan <i>F</i></div></div>
   <figure>
@@ -342,7 +365,21 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">1.3</span> Momen inersia</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Batang ringan AB panjang 4 m ditumpu di titik C, 1 m dari A. Gaya 10 N ke bawah di A, 20 N ke atas di C, dan 15 N ke bawah di B. Hitung momen gaya total terhadap titik tumpu C. Lalu bandingkan kalau porosnya di A.</div>
+    <div class="vis"><svg viewBox="0 0 520 170" class="fig" role="img" aria-label="Batang dengan tiga gaya dan poros di C">
+<line x1="80" y1="90" x2="440" y2="90" class="si w4"/>
+<path d="M170,96 L156,122 L184,122 Z" class="fm"/>
+<text x="80" y="140" text-anchor="middle" class="bd">A</text><text x="170" y="140" text-anchor="middle" class="bd">C (poros)</text><text x="440" y="140" text-anchor="middle" class="bd">B</text>
+<line x1="80" y1="40" x2="80" y2="84" class="s3 w3" marker-end="url(#ar)"/><text x="80" y="30" text-anchor="middle" class="sm bd">10 N</text>
+<line x1="170" y1="84" x2="170" y2="38" class="s2 w3" marker-end="url(#ag)"/><text x="170" y="30" text-anchor="middle" class="sm bd">20 N</text>
+<line x1="440" y1="40" x2="440" y2="84" class="s3 w3" marker-end="url(#ar)"/><text x="440" y="30" text-anchor="middle" class="sm bd">15 N</text>
+<line x1="80" y1="158" x2="170" y2="158" class="smu w1"/><text x="125" y="154" text-anchor="middle" class="sm mu">1 m</text>
+<line x1="170" y1="158" x2="440" y2="158" class="smu w1"/><text x="305" y="154" text-anchor="middle" class="sm mu">3 m</text></svg></div>
+    <div class="a"><span class="m">Poros C: gaya di A (1 m kiri, ke bawah) memutar berlawanan jarum jam: +10 × 1 = +10 N·m</span><br><span class="m">Gaya di C lewat poros: τ = 0</span><br><span class="m">Gaya di B (3 m kanan, ke bawah) searah jarum jam: −15 × 3 = −45 N·m</span><br><span class="m">Στ<sub>C</sub> = 10 − 45 = −35 N·m</span> (searah jarum jam)<br><span class="m">Poros A: 20 × 1 − 15 × 4 = 20 − 60 = −40 N·m</span><br><span class="ans">Στ terhadap C = 35 N·m searah jarum jam</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Momen gaya total <b>bergantung pada titik poros</b> yang diminta soal (−35 vs −40 N·m di atas). Gaya yang lewat tepat di poros momennya nol. Jarak <i>r</i> selalu diukur dari poros yang diminta, bukan dari ujung batang.</p>
+  </div>
+  <h3 id="s1-3"><span class="no">1.3</span> Momen inersia</h3>
   <p>Momen inersia adalah <b>"kemalasan" benda untuk diputar</b>, kembaran massa di translasi. Bedanya, momen inersia tidak cuma tergantung <b>berapa besar massanya</b>, tapi juga <b>seberapa jauh massa itu dari sumbu putar</b>.</p>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>I</i> = Σ <i>m r</i>²</div><div class="cap">untuk partikel / titik massa</div></div>
@@ -353,7 +390,7 @@ details[open] summary::before{content:"−"}
     <p>Semua massa cincin ada di pinggir (r = R). Massa piringan tersebar dari pusat sampai pinggir, jadi banyak yang dekat sumbu. Karena <b>r dikuadratkan</b>, massa yang jauh dari sumbu menyumbang jauh lebih besar. Hasilnya <span class="m"><i>k</i><sub>cincin</sub> = 1 &gt; <i>k</i><sub>piringan</sub> = ½</span>. Bola pejal paling "rajin" (k = 2/5) karena massanya paling terkumpul di dekat pusat.</p>
   </div>
   <div class="rumus"><div class="big"><i>I</i> = <i>I</i><sub>pm</sub> + <i>M d</i>²</div><div class="cap">Teorema sumbu sejajar · <i>I</i><sub>pm</sub> = momen inersia terhadap sumbu lewat pusat massa · <i>d</i> = jarak sumbu baru ke pusat massa</div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Bola kecil 2 kg dan 3 kg dihubungkan batang ringan. Sumbu putar berjarak 0,5 m dari bola 2 kg dan 1 m dari bola 3 kg. Berapa momen inersia sistem?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Bola kecil 2 kg dan 3 kg dihubungkan batang ringan. Sumbu putar berjarak 0,5 m dari bola 2 kg dan 1 m dari bola 3 kg. Berapa momen inersia sistem?</div>
     <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Dua bola pada batang ringan">
 <line x1="250" y1="16" x2="250" y2="124" class="sw w2 dash"/><text x="256" y="24" class="sm cw">sumbu putar</text>
 <line x1="200" y1="70" x2="350" y2="70" class="si w2"/>
@@ -361,7 +398,7 @@ details[open] summary::before{content:"−"}
 <text x="200" y="46" text-anchor="middle" class="sm bd">2 kg</text><text x="350" y="42" text-anchor="middle" class="sm bd">3 kg</text>
 <line x1="200" y1="110" x2="250" y2="110" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="225.0" y="128" text-anchor="middle" class="sm mu">0,5 m</text><line x1="250" y1="110" x2="350" y2="110" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="300.0" y="128" text-anchor="middle" class="sm mu">1 m</text></svg></div>
     <div class="a"><span class="m"><i>I</i> = 2(0,5)² + 3(1)² = 0,5 + 3 = 3,5 kg·m²</span><br><span class="ans">I = 3,5 kg·m²</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Buktikan momen inersia batang terhadap ujungnya = ⅓<i>mL</i>².</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Buktikan momen inersia batang terhadap ujungnya = ⅓<i>mL</i>².</div>
     <div class="vis"><svg viewBox="0 0 520 150" class="fig" role="img" aria-label="Batang dengan sumbu di tengah dan di ujung">
 <rect x="80" y="64" width="360" height="12" rx="3" class="f1s s1 w2"/>
 <line x1="260" y1="14" x2="260" y2="118" class="smu w2 dash"/>
@@ -380,7 +417,9 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">1.4</span> Hukum II Newton untuk rotasi</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> (a) Batang homogen 1,2 m bermassa 3 kg diputar pada sumbu di tengahnya. Di kedua ujungnya ada bola kecil masing-masing 0,5 kg. Hitung momen inersia sistem. (b) Silinder pejal dan bola pejal sama-sama bermassa 2 kg dan berjari-jari 20 cm. Mana yang momen inersianya lebih besar?</div>
+    <div class="a"><span class="m">(a) Batang: <sup>1</sup>/<sub>12</sub> × 3 × 1,2² = 0,36 kg·m²</span><br><span class="m">Bola: 2 × 0,5 × 0,6² = 0,36 kg·m² (jarak tiap bola ke sumbu = setengah batang)</span><br><span class="m"><i>I</i> = 0,36 + 0,36 = 0,72 kg·m²</span><br><span class="m">(b) Silinder pejal: ½ × 2 × 0,2² = 0,04 kg·m². Bola pejal: <sup>2</sup>/<sub>5</sub> × 2 × 0,2² = 0,032 kg·m²</span><br><span class="ans">(a) 0,72 kg·m² · (b) silinder pejal lebih besar</span></div></div>
+  <h3 id="s1-4"><span class="no">1.4</span> Hukum II Newton untuk rotasi <span class="lk">di luar kisi-kisi</span></h3>
   <div class="rumus"><div class="big">Στ = <i>I</i> α</div><div class="cap">torsi besar → percepatan sudut besar · <i>I</i> besar → susah dipercepat</div></div>
   <p>Untuk soal <b>katrol bermassa</b> (katrolnya ikut berputar), tulis dua persamaan: satu untuk balok (<span class="m">Σ<i>F</i> = <i>ma</i></span>), satu untuk katrol (<span class="m">Στ = <i>I</i>α</span>), lalu sambungkan dengan <span class="m"><i>a</i> = α<i>R</i></span>.</p>
   <figure>
@@ -419,7 +458,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 1.2 · Balok turun, katrol berputar. Tegangan tali T menarik balok ke atas dan sekaligus memutar katrol.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Balok 2 kg digantung pada tali yang dililitkan pada katrol silinder pejal bermassa 4 kg dan berjari-jari 20 cm. Hitung percepatan balok dan tegangan tali.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Balok 2 kg digantung pada tali yang dililitkan pada katrol silinder pejal bermassa 4 kg dan berjari-jari 20 cm. Hitung percepatan balok dan tegangan tali.</div>
     <div class="a"><ol>
       <li>Balok: <span class="m"><i>mg</i> − <i>T</i> = <i>ma</i> → 20 − <i>T</i> = 2<i>a</i></span></li>
       <li>Katrol: <span class="m"><i>TR</i> = ½<i>MR</i>² · (<i>a</i>/<i>R</i>) → <i>T</i> = ½<i>Ma</i> = 2<i>a</i></span></li>
@@ -427,14 +466,14 @@ details[open] summary::before{content:"−"}
       <li><span class="m"><i>T</i> = 2 × 5 = 10 N</span></li></ol>
       <span class="ans">a = 5 m/s², T = 10 N</span></div></div>
   <div class="box tip"><span class="lbl">Rumus cepat katrol</span>
-    <p><span class="m"><i>a</i> = <span class="fr"><span>gaya penggerak</span><span>total massa + <i>I</i>/<i>R</i>²</span></span></span>. Untuk katrol pejal, <span class="m"><i>I</i>/<i>R</i>² = ½<i>M</i></span>. Contoh 5: a = 20 / (2 + 2) = 5 m/s² ✓</p>
+    <p><span class="m"><i>a</i> = <span class="fr"><span>gaya penggerak</span><span>total massa + <i>I</i>/<i>R</i>²</span></span></span>. Untuk katrol pejal, <span class="m"><i>I</i>/<i>R</i>² = ½<i>M</i></span>. Contoh 7: a = 20 / (2 + 2) = 5 m/s² ✓</p>
     <p>Dua balok di kiri-kanan katrol: <span class="m"><i>a</i> = <span class="fr"><span>(<i>m</i>₂ − <i>m</i>₁)<i>g</i></span><span><i>m</i>₁ + <i>m</i>₂ + <i>kM</i></span></span></span></p>
   </div>
   <div class="box trap"><span class="lbl">Jebakan</span>
     <p>Kalau katrol <b>bermassa</b>, tegangan tali di kiri dan kanan katrol <b>berbeda</b> (T₁ ≠ T₂). Selisih itulah yang memutar katrol. Tegangan baru sama kalau katrolnya licin dan massanya diabaikan.</p>
   </div>
 
-  <h3><span class="no">1.5</span> Energi kinetik rotasi &amp; benda menggelinding</h3>
+  <h3 id="s1-5"><span class="no">1.5</span> Energi kinetik rotasi &amp; benda menggelinding <span class="lk">di luar kisi-kisi</span></h3>
   <p>Benda yang <b>menggelinding</b> (tanpa slip) melakukan dua gerak sekaligus: bergeser dan berputar, dengan <span class="m"><i>v</i> = ω<i>R</i></span>.</p>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>E<sub>k</sub></i><sub>rot</sub> = ½ <i>I</i> ω²</div><div class="cap">benda hanya berputar di tempat</div></div>
@@ -458,7 +497,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 1.3 · "Balapan" di bidang miring: bola pejal &gt; silinder pejal &gt; bola berongga &gt; cincin, berapa pun massa dan ukurannya.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Silinder pejal menggelinding dari puncak bidang miring setinggi 1,2 m. Berapa kecepatannya di dasar?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Silinder pejal menggelinding dari puncak bidang miring setinggi 1,2 m. Berapa kecepatannya di dasar?</div>
     <div class="vis"><svg viewBox="0 0 520 160" class="fig" role="img" aria-label="Silinder menggelinding di bidang miring">
 <polygon points="40,40 440,140 40,140" class="f1s s1 w2"/>
 <circle cx="94.4" cy="35" r="18" class="f1"/><line x1="94.4" y1="35" x2="94.4" y2="18" class="sl w2"/>
@@ -473,14 +512,14 @@ details[open] summary::before{content:"−"}
     <p>Bidang <b>licin</b> → benda <b>tidak menggelinding</b>, cuma meluncur. Pakai <span class="m"><i>v</i> = √(2<i>gh</i>)</span> dan <span class="m"><i>a</i> = <i>g</i> sin θ</span>. Menggelinding butuh gesekan, tapi gesekan statis ini tidak membuang energi, jadi hukum kekekalan energi tetap berlaku.</p>
   </div>
 
-  <h3><span class="no">1.6</span> Momentum sudut &amp; hukum kekekalannya</h3>
+  <h3 id="s1-6"><span class="no">1.6</span> Momentum sudut &amp; hukum kekekalannya</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>L</i> = <i>I</i> ω</div><div class="cap">benda tegar (kg·m²/s)</div></div>
     <div class="rumus"><div class="big"><i>L</i> = <i>m v r</i></div><div class="cap">partikel yang bergerak melingkar</div></div>
   </div>
   <div class="rumus"><div class="big"><i>I</i>₁ ω₁ = <i>I</i>₂ ω₂</div><div class="cap">berlaku kalau tidak ada torsi luar</div></div>
   <p>Penari balet berputar dengan tangan terentang, lalu menarik tangan ke dada → <i>I</i> mengecil → ω membesar (putarannya makin cepat). Sama dengan peloncat indah yang meringkukkan badan saat salto.</p>
-  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Penari berputar dengan momen inersia 4 kg·m² dan kecepatan sudut 2 rad/s. Saat tangannya dilipat, momen inersianya jadi 1,6 kg·m². Berapa kecepatan sudutnya sekarang?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Penari berputar dengan momen inersia 4 kg·m² dan kecepatan sudut 2 rad/s. Saat tangannya dilipat, momen inersianya jadi 1,6 kg·m². Berapa kecepatan sudutnya sekarang?</div>
     <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Penari memutar badan">
 <path d="M88,34 A46,30 0 0 1 172,34" class="s1 w2 nf" marker-end="url(#ab)"/>
 <line x1="60" y1="70" x2="200" y2="70" class="s1 w4"/><circle cx="60" cy="70" r="5" class="f1"/><circle cx="200" cy="70" r="5" class="f1"/>
@@ -495,7 +534,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kok energinya naik?</span>
     <p>E<sub>k</sub> awal = ½·4·2² = 8 J, E<sub>k</sub> akhir = ½·1,6·5² = 20 J. Tambahan 12 J itu berasal dari <b>usaha otot penari</b> saat menarik tangannya ke dalam. Jadi yang kekal adalah <b>momentum sudut</b>, bukan energi kinetik rotasi.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Piringan dengan I = 0,4 kg·m² berputar 10 rad/s. Benda 0,4 kg dijatuhkan dan menempel pada piringan, 0,5 m dari poros. Kecepatan sudut akhir?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Piringan dengan I = 0,4 kg·m² berputar 10 rad/s. Benda 0,4 kg dijatuhkan dan menempel pada piringan, 0,5 m dari poros. Kecepatan sudut akhir?</div>
     <div class="vis"><svg viewBox="0 0 520 150" class="fig" role="img" aria-label="Benda jatuh menempel pada piringan berputar">
 <circle cx="120" cy="70" r="50" class="f1s s1 w2"/><circle cx="120" cy="70" r="3" class="fi"/>
 <path d="M90,14 A62,62 0 0 1 170,18" class="s1 w2 nf" marker-end="url(#ab)"/>
@@ -510,7 +549,18 @@ details[open] summary::before{content:"−"}
     <div class="a"><span class="m"><i>I</i>₂ = 0,4 + 0,4 × 0,5² = 0,4 + 0,1 = 0,5 kg·m²</span><br>
       <span class="m">0,4 × 10 = 0,5 × ω₂ → ω₂ = 8 rad/s</span><br><span class="ans">ω₂ = 8 rad/s</span></div></div>
 
-  <h3><span class="no">1.7</span> Kesetimbangan benda tegar</h3>
+  <div class="box why"><span class="lbl">Faktor yang memengaruhi momentum sudut</span>
+    <p>Tulis lengkap: <span class="m"><i>L</i> = <i>I</i> ω = <i>k m R</i>² ω</span> (benda tegar) atau <span class="m"><i>L</i> = <i>m v r</i></span> (partikel). Jadi <i>L</i> makin besar kalau:</p>
+    <ul>
+      <li><b>massa</b> makin besar,</li>
+      <li><b>massa makin jauh dari sumbu</b> (jari-jari besar, atau bentuk benda yang massanya di pinggir: <i>k</i> besar),</li>
+      <li><b>kecepatan sudut</b> (atau kecepatan linear) makin besar.</li>
+    </ul>
+    <p>Yang bisa mengubah <i>L</i> hanya <b>momen gaya luar</b>. Kalau Στ<sub>luar</sub> = 0, <i>L</i> kekal (I₁ω₁ = I₂ω₂).</p>
+  </div>
+  <div class="ex"><div class="q"><b class="n">Contoh 11</b> Dua silinder pejal berputar dengan kecepatan sudut sama. Silinder A bermassa 2m dan berjari-jari R. Silinder B bermassa m dan berjari-jari 2R. Tentukan perbandingan momentum sudut A dan B.</div>
+    <div class="a"><span class="m"><i>L</i><sub>A</sub> = ½ (2m) R² ω = m R² ω</span><br><span class="m"><i>L</i><sub>B</sub> = ½ (m) (2R)² ω = 2 m R² ω</span><br><span class="ans">L<sub>A</sub> : L<sub>B</sub> = 1 : 2</span> (jari-jari dikuadratkan, jadi pengaruhnya lebih kuat dari massa)</div></div>
+  <h3 id="s1-7"><span class="no">1.7</span> Kesetimbangan benda tegar</h3>
   <div class="grid2">
     <div class="rumus"><div class="big">Σ<i>F</i> = 0</div><div class="cap">tidak bergeser (cek arah x dan y)</div></div>
     <div class="rumus"><div class="big">Στ = 0</div><div class="cap">tidak berputar (terhadap titik mana pun)</div></div>
@@ -543,7 +593,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 1.4 · Batang homogen 4 m di atas dua penyangga. Berat batang bekerja tepat di tengah.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Batang homogen 4 m, berat 100 N, ditopang di ujung A dan B. Beban 200 N diletakkan 1 m dari A. Berapa gaya tumpu di A dan B?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 12</b> Batang homogen 4 m, berat 100 N, ditopang di ujung A dan B. Beban 200 N diletakkan 1 m dari A. Berapa gaya tumpu di A dan B?</div>
     <div class="a"><ol>
       <li>Poros di A (N<sub>A</sub> hilang): <span class="m"><i>N<sub>B</sub></i>·4 − 100·2 − 200·1 = 0 → <i>N<sub>B</sub></i> = 400/4 = 100 N</span></li>
       <li>ΣF = 0: <span class="m"><i>N<sub>A</sub></i> + <i>N<sub>B</sub></i> = 100 + 200 → <i>N<sub>A</sub></i> = 200 N</span></li></ol>
@@ -552,10 +602,35 @@ details[open] summary::before{content:"−"}
     <p>Beban lebih dekat ke A, jadi wajar kalau A menahan lebih berat. Kebiasaan cek logika ini sering menyelamatkan dari salah tanda.</p>
   </div>
 
-  <h3><span class="no">1.8</span> Titik berat</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 13</b> Jungkat-jungkit ditumpu tepat di tengah. Andi (30 kg) duduk 1,5 m dari titik tumpu. Di mana Budi (45 kg) harus duduk di sisi seberang supaya jungkat-jungkit setimbang?</div>
+    <div class="vis"><svg viewBox="0 0 520 165" class="fig" role="img" aria-label="Jungkat-jungkit dengan dua anak">
+<line x1="60" y1="84" x2="460" y2="84" class="s1 w4"/>
+<path d="M260,88 L240,122 L280,122 Z" class="fm"/>
+<rect x="94" y="48" width="32" height="32" rx="5" class="f3"/><text x="110" y="40" text-anchor="middle" class="sm bd">Andi 30 kg</text>
+<rect x="342" y="40" width="36" height="40" rx="5" class="f2"/><text x="360" y="32" text-anchor="middle" class="sm bd">Budi 45 kg</text>
+<line x1="110" y1="150" x2="260" y2="150" class="smu w1"/><text x="185" y="144" text-anchor="middle" class="sm">1,5 m</text>
+<line x1="260" y1="150" x2="360" y2="150" class="smu w1"/><text x="310" y="144" text-anchor="middle" class="sm bd c3">x = ?</text>
+<line x1="110" y1="140" x2="110" y2="158" class="smu w1"/><line x1="260" y1="128" x2="260" y2="158" class="smu w1"/><line x1="360" y1="140" x2="360" y2="158" class="smu w1"/></svg></div>
+    <div class="a"><span class="m">Στ terhadap tumpu = 0 → 30 × 10 × 1,5 = 45 × 10 × x</span><br><span class="m">450 = 450x → x = 1 m</span><br><span class="ans">Budi duduk 1 m dari titik tumpu</span> (lebih berat → lebih dekat ke tumpu)</div></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 14</b> Papan homogen AB panjang 4 m bermassa 20 kg ditumpu di titik yang berjarak 1 m dari A. Beban 60 kg diletakkan di antara A dan titik tumpu. Berapa jarak beban dari titik tumpu supaya papan setimbang mendatar?</div>
+    <div class="vis"><svg viewBox="0 0 520 175" class="fig" role="img" aria-label="Papan homogen dengan tumpuan tidak di tengah">
+<rect x="60" y="78" width="400" height="12" rx="3" class="f1s s1 w2"/>
+<path d="M160,92 L144,124 L176,124 Z" class="fm"/>
+<line x1="260" y1="92" x2="260" y2="140" class="s3 w3" marker-end="url(#ar)"/><text x="268" y="134" class="sm bd">berat papan 200 N</text>
+<rect x="112" y="46" width="30" height="30" rx="4" class="f3"/><text x="127" y="38" text-anchor="middle" class="sm bd">60 kg</text>
+<text x="60" y="66" text-anchor="middle" class="sm mu">A</text><text x="460" y="66" text-anchor="middle" class="sm mu">B</text>
+<line x1="60" y1="162" x2="160" y2="162" class="smu w1"/><text x="110" y="158" text-anchor="middle" class="sm mu">1 m</text>
+<line x1="160" y1="162" x2="260" y2="162" class="smu w1"/><text x="210" y="158" text-anchor="middle" class="sm mu">1 m</text>
+<line x1="260" y1="162" x2="460" y2="162" class="smu w1"/><text x="360" y="158" text-anchor="middle" class="sm mu">2 m</text>
+<text x="127" y="110" text-anchor="middle" class="sm bd c3">x?</text></svg></div>
+    <div class="a"><span class="m">Berat papan 200 N bekerja di tengah papan, yaitu 1 m di kanan tumpu → memutar searah jarum jam: 200 × 1 = 200 N·m</span><br><span class="m">Beban 600 N di kiri tumpu sejauh x → berlawanan jarum jam: 600x</span><br><span class="m">600x = 200 → x = ⅓ m ≈ 33 cm</span><br><span class="ans">33 cm dari titik tumpu (ke arah A)</span></div></div>
+  <div class="box step"><span class="lbl">Langkah soal "jarak agar setimbang"</span>
+    <ol><li>Jadikan <b>titik tumpu</b> sebagai poros (gaya tumpu langsung hilang).</li><li>Jangan lupa <b>berat papan</b> kalau papannya bermassa: bekerja di tengah papan, bukan di tumpu.</li><li>Jumlah momen yang memutar ke kiri = jumlah momen yang memutar ke kanan, lalu cari <i>x</i>.</li></ol>
+  </div>
+  <h3 id="s1-8"><span class="no">1.8</span> Titik berat</h3>
   <p>Titik berat adalah titik tempat seluruh berat benda <b>seolah-olah terkumpul</b>. Benda homogen yang bentuknya beraturan: titik beratnya di pusat geometri. Benda gabungan: pakai rata-rata berbobot.</p>
   <div class="rumus"><div class="big"><i>x</i>₀ = <span class="fr"><span><i>A</i>₁<i>x</i>₁ + <i>A</i>₂<i>x</i>₂ + …</span><span><i>A</i>₁ + <i>A</i>₂ + …</span></span> &nbsp;&nbsp; <i>y</i>₀ = <span class="fr"><span><i>A</i>₁<i>y</i>₁ + <i>A</i>₂<i>y</i>₂ + …</span><span><i>A</i>₁ + <i>A</i>₂ + …</span></span></div><div class="cap">bidang → luas <i>A</i> · garis → panjang <i>L</i> · ruang → volume <i>V</i></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Bidang huruf L tersusun dari persegi panjang I (0 ≤ x ≤ 4, 0 ≤ y ≤ 2) dan persegi panjang II (0 ≤ x ≤ 2, 2 ≤ y ≤ 6). Tentukan titik beratnya.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 15</b> Bidang huruf L tersusun dari persegi panjang I (0 ≤ x ≤ 4, 0 ≤ y ≤ 2) dan persegi panjang II (0 ≤ x ≤ 2, 2 ≤ y ≤ 6). Tentukan titik beratnya.</div>
     <div class="vis"><svg viewBox="0 0 520 195" class="fig" role="img" aria-label="Bidang huruf L dan titik beratnya">
 <rect x="60" y="120" width="100" height="50" class="f1s s1 w2"/><rect x="60" y="20" width="50" height="100" class="fws sw w2"/>
 <line x1="60" y1="170" x2="190" y2="170" class="si w2"/><line x1="60" y1="170" x2="60" y2="10" class="si w2"/><line x1="60" y1="170" x2="60" y2="175" class="si w1"/><text x="60" y="188" text-anchor="middle" class="sm mu">0</text><line x1="85" y1="170" x2="85" y2="175" class="si w1"/><text x="85" y="188" text-anchor="middle" class="sm mu">1</text><line x1="110" y1="170" x2="110" y2="175" class="si w1"/><text x="110" y="188" text-anchor="middle" class="sm mu">2</text><line x1="135" y1="170" x2="135" y2="175" class="si w1"/><text x="135" y="188" text-anchor="middle" class="sm mu">3</text><line x1="160" y1="170" x2="160" y2="175" class="si w1"/><text x="160" y="188" text-anchor="middle" class="sm mu">4</text><line x1="55" y1="145" x2="60" y2="145" class="si w1"/><text x="50" y="149" text-anchor="end" class="sm mu">1</text><line x1="55" y1="120" x2="60" y2="120" class="si w1"/><text x="50" y="124" text-anchor="end" class="sm mu">2</text><line x1="55" y1="95" x2="60" y2="95" class="si w1"/><text x="50" y="99" text-anchor="end" class="sm mu">3</text><line x1="55" y1="70" x2="60" y2="70" class="si w1"/><text x="50" y="74" text-anchor="end" class="sm mu">4</text><line x1="55" y1="45" x2="60" y2="45" class="si w1"/><text x="50" y="49" text-anchor="end" class="sm mu">5</text><line x1="55" y1="20" x2="60" y2="20" class="si w1"/><text x="50" y="24" text-anchor="end" class="sm mu">6</text>
@@ -575,17 +650,73 @@ details[open] summary::before{content:"−"}
       <li>Benda <b>berlubang</b>: luas lubang dihitung <b>negatif</b> (dikurangi).</li>
     </ul>
   </div>
+  <h3 id="s1-9"><span class="no">1.9</span> Jenis kesetimbangan &amp; pemain sirkus</h3>
+  <p>Benda yang setimbang bisa berbeda nasibnya kalau sedikit disenggol. Cara membedakannya: lihat apa yang terjadi pada <b>titik berat</b> saat benda diganggu.</p>
+  <figure>
+    <svg viewBox="0 0 520 192" class="fig" role="img" aria-label="Kesetimbangan stabil, labil, dan netral">
+<path d="M20,52 Q90,152 160,52" class="si w3 nf"/><circle cx="90" cy="89" r="13" class="f2"/>
+<path d="M52,80 Q48,98 62,108" class="smu w1 nf dash"/>
+<path d="M190,124 Q260,24 330,124" class="si w3 nf"/><circle cx="260" cy="61" r="13" class="f3"/>
+<path d="M276,66 Q296,80 300,100" class="s3 w2 nf" marker-end="url(#ar)"/>
+<line x1="360" y1="108" x2="500" y2="108" class="si w3"/><circle cx="430" cy="95" r="13" class="f1"/>
+<line x1="447" y1="95" x2="480" y2="95" class="s1 w2" marker-end="url(#ab)"/>
+<text x="90" y="138" text-anchor="middle" class="bd c2">STABIL</text><text x="90" y="156" text-anchor="middle">kembali sendiri</text><text x="90" y="174" text-anchor="middle" class="mu">titik berat naik</text>
+<text x="260" y="150" text-anchor="middle" class="bd c3">LABIL</text><text x="260" y="168" text-anchor="middle">makin menjauh</text><text x="260" y="186" text-anchor="middle" class="mu">titik berat turun</text>
+<text x="430" y="138" text-anchor="middle" class="bd c1">NETRAL</text><text x="430" y="156" text-anchor="middle">diam di posisi baru</text><text x="430" y="174" text-anchor="middle" class="mu">titik berat tetap</text></svg>
+    <figcaption>Gambar 1.5 · Tiga jenis kesetimbangan. Bola di dasar mangkuk (stabil), di puncak bukit (labil), di lantai datar (netral).</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th>Jenis</th><th>Saat diganggu</th><th>Titik berat</th><th>Contoh</th></tr>
+    <tr><td><b>Stabil</b></td><td>kembali ke posisi semula</td><td>naik</td><td>bola di mangkuk, kursi goyang, boneka "roly-poly"</td></tr>
+    <tr><td><b>Labil</b></td><td>tidak kembali, makin jauh</td><td>turun</td><td>pensil berdiri di ujungnya, bola di puncak bukit</td></tr>
+    <tr><td><b>Netral</b></td><td>diam di posisi baru</td><td>tetap</td><td>bola di lantai datar, silinder berbaring</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Kapan benda makin stabil?</span>
+    <ul>
+      <li><b>Titik berat makin rendah.</b> Mobil balap dibuat pendek, pegulat merendahkan badan.</li>
+      <li><b>Bidang tumpu makin lebar.</b> Kaki dibuka lebar saat berdiri di bus.</li>
+      <li>Benda tidak terguling selama <b>garis vertikal dari titik beratnya masih jatuh di dalam bidang tumpu</b>.</li>
+    </ul>
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 215" class="fig" role="img" aria-label="Pemain akrobat di atas tali membawa tongkat panjang">
+<line x1="10" y1="160" x2="510" y2="160" class="smu w3"/>
+<line x1="252" y1="160" x2="258" y2="128" class="si w3"/><line x1="268" y1="160" x2="262" y2="128" class="si w3"/>
+<line x1="260" y1="128" x2="260" y2="86" class="si w4"/><circle cx="260" cy="73" r="10" class="fi"/>
+<line x1="260" y1="96" x2="225" y2="112" class="si w2"/><line x1="260" y1="96" x2="295" y2="112" class="si w2"/>
+<path d="M90,150 Q260,74 430,150" class="s3 w3 nf"/>
+<circle cx="90" cy="152" r="8" class="f3"/><circle cx="430" cy="152" r="8" class="f3"/>
+<circle cx="260" cy="172" r="7" class="nf s2 w2"/><line x1="253" y1="172" x2="267" y2="172" class="s2 w2"/><line x1="260" y1="165" x2="260" y2="179" class="s2 w2"/>
+<text x="260" y="200" text-anchor="middle" class="bd c2">titik berat gabungan turun (dekat/di bawah tali)</text>
+<text x="14" y="24" class="bd">Tongkat panjang</text>
+<text x="14" y="42">→ momen inersia besar</text>
+<text x="14" y="60">→ miring pelan, sempat dikoreksi</text>
+<text x="506" y="24" text-anchor="end" class="bd">Ujung melengkung ke bawah</text>
+<text x="506" y="42" text-anchor="end">→ titik berat turun</text>
+<text x="506" y="60" text-anchor="end">→ lebih stabil</text>
+<text x="20" y="152" class="sm mu">tali</text></svg>
+    <figcaption>Gambar 1.6 · Pemain akrobat tali memakai tongkat panjang untuk dua hal: memperbesar momen inersia dan menurunkan titik berat.</figcaption>
+  </figure>
+  <div class="box tip"><span class="lbl">Analisis pemain sirkus (pasti ditanya!)</span>
+    <ol>
+      <li><b>Momen inersia.</b> Tongkat panjang membuat massa tersebar jauh dari sumbu (tali), jadi <i>I</i> besar. Kalau ada gangguan momen gaya τ, percepatan sudutnya <span class="m">α = τ/<i>I</i></span> kecil. Badan miring pelan, pemain sempat menggeser tongkat untuk mengoreksi.</li>
+      <li><b>Titik berat.</b> Tongkat yang ujungnya melengkung atau diberi beban menurunkan titik berat gabungan (pemain + tongkat). Makin rendah titik berat, makin <b>stabil</b>. Kalau titik beratnya sampai di bawah tali, saat miring berat justru menarik kembali ke posisi tegak.</li>
+      <li>Pemain juga merentangkan tangan dan menekuk lutut sedikit, dengan alasan yang sama.</li>
+    </ol>
+  </div>
+  <div class="ex"><div class="q"><b class="n">Contoh 16</b> Pemain akrobat punya momen inersia 15 kg·m² terhadap tali. Ia membawa tongkat homogen 12 m bermassa 10 kg, dipegang di tengahnya. Angin memberi momen gaya 27 N·m. Bandingkan percepatan sudut miringnya dengan dan tanpa tongkat.</div>
+    <div class="a"><span class="m">Tongkat: <i>I</i> = <sup>1</sup>/<sub>12</sub> × 10 × 12² = 120 kg·m²</span><br><span class="m">Tanpa tongkat: α = 27 / 15 = 1,8 rad/s²</span><br><span class="m">Dengan tongkat: α = 27 / (15 + 120) = 0,2 rad/s²</span><br><span class="ans">9 kali lebih pelan dengan tongkat</span>, jadi pemain punya waktu untuk menyeimbangkan badan.</div></div>
 </section>
 
 <!-- ===================== BAB 2 ===================== -->
 <section class="t2" id="bab2">
   <div class="bab x2">
     <div class="k">Bab 2</div>
-    <h2>Elastisitas &amp; Gerak Harmonik Sederhana</h2>
+    <h2>Elastisitas Bahan &amp; Getaran</h2>
     <p>Dua bagian yang nyambung. <b>Elastisitas</b>: benda yang bisa kembali ke bentuk semula setelah ditarik. <b>Gerak harmonik</b>: benda yang bergerak bolak-balik terus di sekitar titik setimbang, kayak pegas dan bandul.</p>
   </div>
 
-  <h3><span class="no">2.1</span> Tegangan, regangan, modulus Young</h3>
+  <h3 id="s2-1"><span class="no">2.1</span> Tegangan, regangan, modulus Young <span class="lk">di luar kisi-kisi</span></h3>
   <p><b>Elastis</b> = setelah gaya dihilangkan, benda kembali ke bentuk awal (karet, pegas, kawat baja). <b>Plastis</b> = tidak kembali (plastisin, tanah liat, permen karet).</p>
   <div class="grid3">
     <div class="rumus"><div class="big">σ = <span class="fr"><span><i>F</i></span><span><i>A</i></span></span></div><div class="cap">tegangan (N/m² = Pa)</div></div>
@@ -639,7 +770,7 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">2.2</span> Hukum Hooke &amp; energi pegas</h3>
+  <h3 id="s2-2"><span class="no">2.2</span> Hukum Hooke &amp; energi pegas</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>F</i> = <i>k</i> Δ<i>x</i></div><div class="cap"><i>k</i> = konstanta pegas (N/m), makin besar makin kaku</div></div>
     <div class="rumus"><div class="big"><i>E<sub>p</sub></i> = ½ <i>k</i> Δ<i>x</i>² = ½ <i>F</i> Δ<i>x</i></div><div class="cap">energi potensial pegas (J)</div></div>
@@ -661,7 +792,12 @@ details[open] summary::before{content:"−"}
     <p>Kawat juga bisa dianggap pegas: <span class="m"><i>k</i> = <span class="fr"><span><i>E A</i></span><span><i>L</i>₀</span></span></span>. Kawat makin panjang → makin gampang melar (k kecil).</p>
   </div>
 
-  <h3><span class="no">2.3</span> Susunan pegas</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Pegas dengan k = 400 N/m mula-mula bertambah panjang 5 cm. Bebannya ditambah sehingga pertambahan panjangnya menjadi 10 cm. Berapa tambahan energi potensial pegas?</div>
+    <div class="a"><span class="m">E<sub>p1</sub> = ½ × 400 × 0,05² = 0,5 J</span><br><span class="m">E<sub>p2</sub> = ½ × 400 × 0,1² = 2 J</span><br><span class="m">ΔE<sub>p</sub> = 2 − 0,5 = 1,5 J</span><br><span class="ans">1,5 J</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Jangan hitung ½ × 400 × (0,10 − 0,05)² = 0,5 J. Energi pegas sebanding dengan <b>kuadrat</b> pertambahan panjang, jadi hitung E<sub>p</sub> akhir dikurangi E<sub>p</sub> awal. Pertambahan 2 kali → energi 4 kali.</p>
+  </div>
+  <h3 id="s2-3"><span class="no">2.3</span> Susunan pegas</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><span class="fr"><span>1</span><span><i>k</i><sub>s</sub></span></span> = <span class="fr"><span>1</span><span><i>k</i>₁</span></span> + <span class="fr"><span>1</span><span><i>k</i>₂</span></span> + …</div><div class="cap">seri (disambung memanjang)</div></div>
     <div class="rumus"><div class="big"><i>k</i><sub>p</sub> = <i>k</i>₁ + <i>k</i>₂ + …</div><div class="cap">paralel (berdampingan)</div></div>
@@ -697,7 +833,7 @@ details[open] summary::before{content:"−"}
       <li>Dua pegas seri: <span class="m"><i>k</i><sub>s</sub> = <span class="fr"><span><i>k</i>₁ <i>k</i>₂</span><span><i>k</i>₁ + <i>k</i>₂</span></span></span> (kali per jumlah).</li>
     </ul>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Tiga pegas identik (k = 300 N/m). Dua disusun paralel, lalu disambung seri dengan pegas ketiga. Beban 2 kg digantung. Hitung pertambahan panjang total.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Tiga pegas identik (k = 300 N/m). Dua disusun paralel, lalu disambung seri dengan pegas ketiga. Beban 2 kg digantung. Hitung pertambahan panjang total.</div>
     <div class="vis"><svg viewBox="0 0 520 212" class="fig" role="img" aria-label="Susunan tiga pegas">
 <line x1="200" y1="15" x2="320" y2="15" class="si w3"/><path d="M230.0,15.0 L230.0,23.0 L240.0,25.2 L220.0,29.8 L240.0,34.2 L220.0,38.8 L240.0,43.2 L220.0,47.8 L240.0,52.2 L220.0,56.8 L240.0,61.2 L220.0,65.8 L240.0,70.2 L220.0,74.8 L230.0,77.0 L230.0,85.0" class="s2 w2 nf"/><path d="M290.0,15.0 L290.0,23.0 L300.0,25.2 L280.0,29.8 L300.0,34.2 L280.0,38.8 L300.0,43.2 L280.0,47.8 L300.0,52.2 L280.0,56.8 L300.0,61.2 L280.0,65.8 L300.0,70.2 L280.0,74.8 L290.0,77.0 L290.0,85.0" class="s2 w2 nf"/>
 <line x1="215" y1="85" x2="305" y2="85" class="si w4"/><path d="M260.0,85.0 L260.0,93.0 L270.0,95.7 L250.0,101.0 L270.0,106.3 L250.0,111.7 L270.0,117.0 L250.0,122.3 L270.0,127.7 L250.0,133.0 L270.0,138.3 L250.0,143.7 L270.0,149.0 L250.0,154.3 L260.0,157.0 L260.0,165.0" class="s2 w2 nf"/>
@@ -711,7 +847,12 @@ details[open] summary::before{content:"−"}
       <li><span class="m">Δ<i>x</i> = <i>F</i>/<i>k</i> = 20/200 = 0,1 m</span></li></ol>
       <span class="ans">Δx = 10 cm</span></div></div>
 
-  <h3><span class="no">2.4</span> Gerak harmonik sederhana (GHS)</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Pegas k₁ = 100 N/m dan k₂ = 200 N/m digantungi beban 3 kg. (a) Kalau disusun paralel, hitung konstanta pengganti, pertambahan panjang, dan energi potensialnya. (b) Bagaimana kalau disusun seri?</div>
+    <div class="a"><span class="m">(a) k<sub>p</sub> = 100 + 200 = 300 N/m → Δx = 30/300 = 0,1 m → E<sub>p</sub> = ½ × 300 × 0,1² = 1,5 J</span><br><span class="m">(b) k<sub>s</sub> = (100 × 200)/(100 + 200) = 66,7 N/m → Δx = 30/66,7 = 0,45 m → E<sub>p</sub> = ½ × F × Δx = ½ × 30 × 0,45 = 6,75 J</span><br><span class="ans">Paralel: 300 N/m, 10 cm, 1,5 J · Seri: 66,7 N/m, 45 cm, 6,75 J</span></div></div>
+  <div class="box tip"><span class="lbl">Cek logika</span>
+    <p>Seri lebih lembek, jadi lebih melar dan menyimpan energi lebih banyak untuk beban yang sama. Di susunan seri, <b>gaya di tiap pegas sama</b> (30 N), jadi Δx₁ = 30/100 = 0,3 m dan Δx₂ = 30/200 = 0,15 m, totalnya 0,45 m ✓. Di susunan paralel, <b>Δx tiap pegas sama</b> dan gayanya terbagi 10 N + 20 N.</p>
+  </div>
+  <h3 id="s2-4"><span class="no">2.4</span> Gerak harmonik sederhana (GHS) <span class="lk">di luar kisi-kisi</span></h3>
   <p>GHS adalah gerak bolak-balik melewati titik setimbang, dengan <b>gaya pemulih yang selalu mengarah ke titik setimbang</b>. Istilah penting:</p>
   <ul>
     <li><b>Amplitudo (A)</b>: simpangan terjauh dari titik setimbang.</li>
@@ -756,7 +897,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa a = −ω²y (ada minusnya)?</span>
     <p>Percepatan selalu <b>melawan arah simpangan</b>. Benda di atas titik setimbang ditarik ke bawah, benda di bawah ditarik ke atas. Makin jauh dari titik setimbang, makin kuat tarikannya. Inilah ciri khas GHS.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Persamaan simpangan sebuah benda: <span class="m"><i>y</i> = 0,04 sin(10π<i>t</i>)</span> (meter, sekon). Tentukan amplitudo, frekuensi, periode, kecepatan maksimum, dan simpangan saat t = 1/60 s.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Persamaan simpangan sebuah benda: <span class="m"><i>y</i> = 0,04 sin(10π<i>t</i>)</span> (meter, sekon). Tentukan amplitudo, frekuensi, periode, kecepatan maksimum, dan simpangan saat t = 1/60 s.</div>
     <div class="vis"><svg viewBox="0 0 520 152" class="fig" role="img" aria-label="Grafik simpangan y = 0,04 sin 10 pi t">
 <line x1="50" y1="75" x2="320" y2="75" class="si w2"/><line x1="60" y1="140" x2="60" y2="12" class="si w2"/>
 <text x="326" y="79" class="mt">t</text>
@@ -777,7 +918,7 @@ details[open] summary::before{content:"−"}
     <p>Sudut (ωt + θ₀) dalam <b>radian</b>. Kalau pakai kalkulator, set ke mode RAD, atau ubah dulu ke derajat: π rad = 180°, jadi π/6 = 30°.</p>
   </div>
 
-  <h3><span class="no">2.5</span> Periode pegas &amp; bandul</h3>
+  <h3 id="s2-5"><span class="no">2.5</span> Periode pegas &amp; bandul <span class="lk">di luar kisi-kisi</span></h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>T</i> = 2π<span class="sq"><span><span class="fr"><span><i>m</i></span><span><i>k</i></span></span></span></span></div><div class="cap">pegas (beban <i>m</i>, konstanta <i>k</i>)</div></div>
     <div class="rumus"><div class="big"><i>T</i> = 2π<span class="sq"><span><span class="fr"><span><i>L</i></span><span><i>g</i></span></span></span></span></div><div class="cap">bandul sederhana (panjang tali <i>L</i>)</div></div>
@@ -793,7 +934,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa massa bandul tidak berpengaruh?</span>
     <p>Bandul yang berat memang ditarik gravitasi lebih kuat, tapi juga lebih "malas" digerakkan (inersianya besar). Dua efek ini saling coret persis. Sama seperti batu berat dan ringan yang jatuh bersamaan.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Beban 0,5 kg digantung pada pegas 200 N/m, lalu digetarkan dengan amplitudo 5 cm. Hitung ω, periode, kecepatan maksimum, dan percepatan maksimum.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Beban 0,5 kg digantung pada pegas 200 N/m, lalu digetarkan dengan amplitudo 5 cm. Hitung ω, periode, kecepatan maksimum, dan percepatan maksimum.</div>
     <div class="vis"><svg viewBox="0 0 520 180" class="fig" role="img" aria-label="Beban pada pegas bergetar">
 <line x1="100" y1="15" x2="200" y2="15" class="si w3"/><path d="M150.0,15.0 L150.0,23.0 L160.0,25.5 L140.0,30.4 L160.0,35.3 L140.0,40.2 L160.0,45.1 L140.0,50.0 L160.0,55.0 L140.0,59.9 L160.0,64.8 L140.0,69.7 L160.0,74.6 L140.0,79.5 L150.0,82.0 L150.0,90.0" class="s2 w2 nf"/>
 <rect x="130" y="60" width="40" height="28" rx="4" class="nf s2 w1 dash"/>
@@ -810,7 +951,7 @@ details[open] summary::before{content:"−"}
       <li><span class="m"><i>v</i><sub>maks</sub> = <i>A</i>ω = 0,05 × 20 = 1 m/s</span></li>
       <li><span class="m"><i>a</i><sub>maks</sub> = ω²<i>A</i> = 400 × 0,05 = 20 m/s²</span></li></ol>
       <span class="ans">ω = 20 rad/s, T ≈ 0,314 s, vmaks = 1 m/s, amaks = 20 m/s²</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Sebuah bandul punya periode 2 s. Berapa periodenya kalau (a) panjang tali dijadikan 4 kali, (b) dibawa ke bulan (g bulan = ⅙ g bumi)?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Sebuah bandul punya periode 2 s. Berapa periodenya kalau (a) panjang tali dijadikan 4 kali, (b) dibawa ke bulan (g bulan = ⅙ g bumi)?</div>
     <div class="vis"><svg viewBox="0 0 520 192" class="fig" role="img" aria-label="Bandul pendek dan bandul empat kali lebih panjang">
 <line x1="80" y1="15" x2="160" y2="15" class="si w3"/><line x1="120" y1="15" x2="120" y2="60" class="smu w1 dash"/>
 <line x1="120" y1="15" x2="128" y2="54" class="si w2"/><circle cx="128" cy="56" r="8" class="f2"/>
@@ -829,7 +970,7 @@ details[open] summary::before{content:"−"}
     <p>Tulis <span class="m"><i>T</i>₁/<i>T</i>₂ = √(<i>L</i>₁/<i>L</i>₂)</span> atau <span class="m">√(<i>m</i>₁/<i>m</i>₂)</span>. Konstanta 2π langsung hilang, hitungan jadi pendek.</p>
   </div>
 
-  <h3><span class="no">2.6</span> Energi pada GHS</h3>
+  <h3 id="s2-6"><span class="no">2.6</span> Energi pada GHS <span class="lk">di luar kisi-kisi</span></h3>
   <div class="grid3">
     <div class="rumus"><div class="big"><i>E<sub>p</sub></i> = ½ <i>k y</i>²</div><div class="cap">energi potensial</div></div>
     <div class="rumus"><div class="big"><i>E<sub>k</sub></i> = ½ <i>k</i>(<i>A</i>² − <i>y</i>²)</div><div class="cap">energi kinetik</div></div>
@@ -860,7 +1001,7 @@ details[open] summary::before{content:"−"}
       <li>Untuk getaran apa saja (bukan cuma pegas), ganti <span class="m"><i>k</i> = <i>m</i>ω²</span>.</li>
     </ul>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Pegas dengan k = 100 N/m bergetar dengan amplitudo 10 cm. Hitung energi mekanik, serta Ep dan Ek saat simpangannya 6 cm.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Pegas dengan k = 100 N/m bergetar dengan amplitudo 10 cm. Hitung energi mekanik, serta Ep dan Ek saat simpangannya 6 cm.</div>
     <div class="vis"><svg viewBox="0 0 520 118" class="fig" role="img" aria-label="Pembagian energi saat simpangan 6 cm">
 <line x1="60" y1="40" x2="460" y2="40" class="si w2"/>
 <line x1="60" y1="34" x2="60" y2="46" class="si w1"/><line x1="260" y1="34" x2="260" y2="46" class="si w1"/><line x1="460" y1="34" x2="460" y2="46" class="si w1"/>
@@ -884,7 +1025,7 @@ details[open] summary::before{content:"−"}
     <p>Fluida = zat yang bisa mengalir (zat cair dan gas). Statis = diam. Isi bab ini: tekanan di dalam zat cair, hukum Pascal, hukum Archimedes, plus sifat permukaan dan kekentalan zat cair.</p>
   </div>
 
-  <h3><span class="no">3.1</span> Massa jenis &amp; tekanan</h3>
+  <h3 id="s3-1"><span class="no">3.1</span> Massa jenis &amp; tekanan</h3>
   <div class="grid2">
     <div class="rumus"><div class="big">ρ = <span class="fr"><span><i>m</i></span><span><i>V</i></span></span></div><div class="cap">massa jenis (kg/m³)</div></div>
     <div class="rumus"><div class="big"><i>P</i> = <span class="fr"><span><i>F</i></span><span><i>A</i></span></span></div><div class="cap">tekanan (N/m² = Pa)</div></div>
@@ -897,7 +1038,7 @@ details[open] summary::before{content:"−"}
   </table></div>
   <p>Tekanan besar kalau gayanya besar atau bidang sentuhnya kecil. Itulah kenapa pisau tajam gampang memotong, dan sepatu salju dibuat lebar supaya tidak amblas.</p>
 
-  <h3><span class="no">3.2</span> Tekanan hidrostatis</h3>
+  <h3 id="s3-2"><span class="no">3.2</span> Tekanan hidrostatis</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>P<sub>h</sub></i> = ρ <i>g h</i></div><div class="cap">tekanan oleh zat cair saja</div></div>
     <div class="rumus"><div class="big"><i>P</i><sub>mutlak</sub> = <i>P</i>₀ + ρ <i>g h</i></div><div class="cap">tekanan total (ditambah tekanan udara)</div></div>
@@ -950,7 +1091,28 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">3.3</span> Hukum Pascal</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b> (a) Bak berisi air setinggi 100 cm. Titik A berada 20 cm di bawah permukaan, titik B berada 30 cm di atas dasar bak. Tentukan perbandingan tekanan hidrostatis di A dan B. (b) Bejana berisi minyak (ρ = 800 kg/m³) setebal 20 cm di atas air. A berada 10 cm di bawah permukaan minyak, B berada di air 40 cm di bawah batas minyak–air. Tentukan P<sub>A</sub> : P<sub>B</sub>.</div>
+    <div class="vis"><svg viewBox="0 0 520 215" class="fig" role="img" aria-label="Titik A dan B di dalam zat cair">
+<rect x="50" y="30" width="170" height="160" class="f4s"/><path d="M50,20 V190 H220 V20" class="si w2 nf"/>
+<line x1="50" y1="30" x2="220" y2="30" class="s4 w2"/>
+<circle cx="110" cy="62" r="5" class="f3"/><text x="122" y="66" class="bd">A</text>
+<circle cx="160" cy="142" r="5" class="f3"/><text x="172" y="146" class="bd">B</text>
+<line x1="36" y1="30" x2="36" y2="62" class="s3 w1"/><text x="32" y="50" text-anchor="end" class="sm">20</text>
+<line x1="232" y1="142" x2="232" y2="190" class="smu w1"/><text x="236" y="170" class="sm mu">30</text>
+<text x="135" y="208" text-anchor="middle" class="sm bd">(a) air 100 cm</text>
+<rect x="310" y="30" width="170" height="40" class="f3s"/><rect x="310" y="70" width="170" height="120" class="f4s"/>
+<path d="M310,20 V190 H480 V20" class="si w2 nf"/><line x1="310" y1="70" x2="480" y2="70" class="smu w1 dash"/>
+<text x="470" y="56" text-anchor="end" class="sm">minyak 20 cm</text><text x="470" y="182" text-anchor="end" class="sm">air</text>
+<circle cx="350" cy="50" r="5" class="f3"/><text x="362" y="54" class="bd">A</text>
+<circle cx="380" cy="150" r="5" class="f3"/><text x="392" y="154" class="bd">B</text>
+<line x1="296" y1="30" x2="296" y2="50" class="s3 w1"/><text x="292" y="44" text-anchor="end" class="sm">10</text>
+<line x1="296" y1="70" x2="296" y2="150" class="s3 w1"/><text x="292" y="114" text-anchor="end" class="sm">40</text>
+<text x="395" y="208" text-anchor="middle" class="sm bd">(b) dua zat cair</text></svg></div>
+    <div class="a"><span class="m">(a) h<sub>A</sub> = 20 cm, h<sub>B</sub> = 100 − 30 = 70 cm (diukur dari permukaan!)</span><br><span class="m">P<sub>A</sub> : P<sub>B</sub> = ρgh<sub>A</sub> : ρgh<sub>B</sub> = 20 : 70 = 2 : 7</span><br><span class="m">(b) P<sub>A</sub> = 800 × 10 × 0,1 = 800 Pa</span><br><span class="m">P<sub>B</sub> = (800 × 10 × 0,2) + (1000 × 10 × 0,4) = 1.600 + 4.000 = 5.600 Pa</span><br><span class="ans">(a) 2 : 7 · (b) 800 : 5.600 = 1 : 7</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Kalau soal menyebut jarak <b>dari dasar</b>, ubah dulu jadi kedalaman dari permukaan. Kalau ada dua zat cair, tekanan di titik bawah = tekanan lapisan atas + tekanan lapisan bawah (dijumlah). Kalau yang diminta tekanan <b>total</b>, kedua nilai ditambah P₀ dulu baru dibandingkan, sehingga hasil perbandingannya berbeda.</p>
+  </div>
+  <h3 id="s3-3"><span class="no">3.3</span> Hukum Pascal</h3>
   <p>Tekanan yang diberikan pada zat cair dalam ruang tertutup <b>diteruskan ke segala arah sama besar</b>.</p>
   <div class="grid2">
     <div class="rumus"><div class="big"><span class="fr"><span><i>F</i>₁</span><span><i>A</i>₁</span></span> = <span class="fr"><span><i>F</i>₂</span><span><i>A</i>₂</span></span></div><div class="cap">kalau yang diketahui luas</div></div>
@@ -972,7 +1134,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 3.2 · Dongkrak hidrolik. Gaya kecil di penghisap kecil bisa mengangkat beban besar di penghisap besar.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Dongkrak hidrolik punya penghisap kecil berdiameter 4 cm dan penghisap besar berdiameter 40 cm. Berapa gaya minimal untuk mengangkat mobil seberat 12.000 N?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Dongkrak hidrolik punya penghisap kecil berdiameter 4 cm dan penghisap besar berdiameter 40 cm. Berapa gaya minimal untuk mengangkat mobil seberat 12.000 N?</div>
     <div class="a"><span class="m"><i>F</i>₁ = <i>F</i>₂ × (<i>d</i>₁/<i>d</i>₂)² = 12.000 × (4/40)² = 12.000 × <span class="fr"><span>1</span><span>100</span></span> = 120 N</span><br><span class="ans">F₁ = 120 N</span></div></div>
   <div class="box why"><span class="lbl">Dapat tenaga gratis?</span>
     <p>Nggak juga. <b>Usahanya tetap sama</b>: <span class="m"><i>F</i>₁·<i>s</i>₁ = <i>F</i>₂·<i>s</i>₂</span>. Untuk mengangkat mobil 1 cm, penghisap kecil harus ditekan sejauh 100 cm. Kamu menukar gaya kecil dengan jarak yang jauh.</p>
@@ -982,7 +1144,12 @@ details[open] summary::before{content:"−"}
     <p>Diketahui diameter atau jari-jari → <b>kuadratkan</b>! Rasio diameter 1 : 10 berarti rasio gaya 1 : 100.</p>
   </div>
 
-  <h3><span class="no">3.4</span> Hukum Archimedes</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Pada rem hidrolik mobil, kaki menekan pedal sehingga piston master (luas 2 cm²) mendapat gaya 40 N. (a) Berapa gaya yang menekan kampas rem kalau luas piston di roda 10 cm²? (b) Berapa luas piston roda yang dibutuhkan supaya gayanya 300 N?</div>
+    <div class="a"><span class="m">(a) F₂ = F₁ × A₂/A₁ = 40 × 10/2 = 200 N</span><br><span class="m">(b) A₂ = A₁ × F₂/F₁ = 2 × 300/40 = 15 cm²</span><br><span class="ans">(a) 200 N · (b) 15 cm²</span></div></div>
+  <div class="box why"><span class="lbl">Cara kerja rem hidrolik</span>
+    <p>Pedal mendorong piston kecil di silinder master. Tekanannya diteruskan minyak rem lewat pipa ke semua roda <b>sama besar</b> (Pascal). Piston di roda lebih besar, jadi gayanya berlipat dan menjepit kampas ke cakram. Minyak rem dipakai karena hampir tidak bisa dimampatkan. Kalau ada udara di pipa, rem terasa "blong" karena udara mudah dimampatkan.</p>
+  </div>
+  <h3 id="s3-4"><span class="no">3.4</span> Hukum Archimedes</h3>
   <p>Benda yang tercelup (sebagian atau seluruhnya) di dalam fluida mendapat <b>gaya ke atas sebesar berat fluida yang dipindahkan</b>.</p>
   <div class="rumus"><div class="big"><i>F<sub>A</sub></i> = ρ<sub><i>f</i></sub> · <i>g</i> · <i>V</i><sub>tercelup</sub></div><div class="cap">ρ<sub>f</sub> = massa jenis <b>fluida</b> (bukan benda!) · <i>V</i> = volume bagian benda yang tercelup</div></div>
   <figure>
@@ -1007,7 +1174,7 @@ details[open] summary::before{content:"−"}
     <div class="rumus"><div class="big"><span class="fr"><span><i>V</i><sub>tercelup</sub></span><span><i>V</i><sub>benda</sub></span></span> = <span class="fr"><span>ρ<sub>b</sub></span><span>ρ<sub>f</sub></span></span></div><div class="cap">khusus benda terapung</div></div>
     <div class="rumus"><div class="big"><i>W</i>' = <i>W</i> − <i>F<sub>A</sub></i></div><div class="cap">berat semu (berat di dalam zat cair)</div></div>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Balok kayu (ρ = 600 kg/m³) terapung di air. Berapa bagian yang tercelup?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Balok kayu (ρ = 600 kg/m³) terapung di air. Berapa bagian yang tercelup?</div>
     <div class="vis"><svg viewBox="0 0 520 150" class="fig" role="img" aria-label="Balok kayu terapung">
 <rect x="160" y="70" width="200" height="70" class="f4s"/>
 <rect x="220" y="54" width="80" height="40" rx="3" class="ft"/>
@@ -1016,7 +1183,7 @@ details[open] summary::before{content:"−"}
 <text x="372" y="66" class="sm cw bd">40% muncul</text><text x="372" y="90" class="sm c4 bd">60% tercelup</text>
 <text x="148" y="80" text-anchor="end" class="sm mu">ρ kayu = 600</text><text x="148" y="98" text-anchor="end" class="sm mu">ρ air = 1000</text></svg></div>
     <div class="a"><span class="m"><i>V</i><sub>tercelup</sub>/<i>V</i> = 600/1000 = 0,6</span><br><span class="ans">60% tercelup, 40% muncul</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Sebuah batu beratnya 50 N di udara dan 30 N di dalam air. Hitung volume dan massa jenis batu.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Sebuah batu beratnya 50 N di udara dan 30 N di dalam air. Hitung volume dan massa jenis batu.</div>
     <div class="vis"><svg viewBox="0 0 520 182" class="fig" role="img" aria-label="Batu ditimbang di udara dan di air">
 <rect x="90" y="12" width="40" height="40" rx="5" class="fp si w2"/><text x="110" y="37" text-anchor="middle" class="sm bd">50 N</text>
 <line x1="110" y1="52" x2="110" y2="88" class="si w1"/><ellipse cx="110" cy="100" rx="16" ry="12" class="fm"/>
@@ -1032,7 +1199,7 @@ details[open] summary::before{content:"−"}
       <li><span class="m"><i>m</i> = 50/10 = 5 kg → ρ = 5/(2×10⁻³) = 2500 kg/m³</span></li></ol>
       <span class="ans">V = 2×10⁻³ m³, ρ = 2500 kg/m³</span></div></div>
   <div class="box tip"><span class="lbl">Rumus cepat</span>
-    <p><span class="m">ρ<sub>benda</sub>/ρ<sub>fluida</sub> = <i>W</i>/<i>F<sub>A</sub></i></span>. Contoh 5: 50/20 = 2,5 → ρ = 2,5 × 1000 = 2500 kg/m³ ✓</p>
+    <p><span class="m">ρ<sub>benda</sub>/ρ<sub>fluida</sub> = <i>W</i>/<i>F<sub>A</sub></i></span>. Contoh 7: 50/20 = 2,5 → ρ = 2,5 × 1000 = 2500 kg/m³ ✓</p>
   </div>
   <div class="box why"><span class="lbl">Kenapa kapal baja bisa terapung?</span>
     <p>Yang dibandingkan adalah <b>massa jenis rata-rata</b> kapal (baja + udara di dalam lambung), bukan massa jenis baja. Rongga besar berisi udara membuat ρ rata-rata kapal lebih kecil dari ρ air. Kapal selam mengatur ini dengan mengisi atau mengosongkan tangki pemberat dengan air laut.</p>
@@ -1044,7 +1211,33 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">3.5</span> Tegangan permukaan &amp; kapilaritas</h3>
+  <div class="box why"><span class="lbl">Hubungan tekanan hidrostatis &amp; Archimedes</span>
+    <p>Gaya apung sebenarnya muncul dari tekanan hidrostatis. Sisi bawah benda lebih dalam daripada sisi atas, jadi tekanannya lebih besar. Selisih gaya tekan bawah dan atas inilah gaya ke atas: <span class="m">F<sub>A</sub> = ρg(h₂ − h₁)A = ρgV</span>.</p>
+  </div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Balok berluas alas 0,01 m² tercelup penuh di air. Sisi atasnya 10 cm dan sisi bawahnya 30 cm di bawah permukaan. Hitung gaya tekan air pada sisi atas dan bawah, lalu gaya apungnya.</div>
+    <div class="vis"><svg viewBox="0 0 520 170" class="fig" role="img" aria-label="Balok tercelup, gaya tekan atas dan bawah">
+<rect x="60" y="20" width="260" height="140" class="f4s"/><line x1="60" y1="20" x2="320" y2="20" class="s4 w2"/>
+<rect x="150" y="50" width="80" height="60" class="f1s s1 w2"/>
+<line x1="190" y1="22" x2="190" y2="46" class="s3 w2" marker-end="url(#ar)"/><text x="198" y="40" class="sm bd">F<tspan baseline-shift="sub" font-size="9">atas</tspan></text>
+<line x1="190" y1="140" x2="190" y2="114" class="s2 w3" marker-end="url(#ag)"/><text x="198" y="136" class="sm bd">F<tspan baseline-shift="sub" font-size="9">bawah</tspan></text>
+<line x1="245" y1="20" x2="245" y2="50" class="smu w1"/><text x="250" y="40" class="sm">h₁ = 10 cm</text>
+<line x1="120" y1="20" x2="120" y2="110" class="smu w1"/><text x="114" y="100" text-anchor="end" class="sm">h₂ = 30 cm</text>
+<text x="340" y="60" class="sm bd">F<tspan baseline-shift="sub" font-size="9">bawah</tspan> &gt; F<tspan baseline-shift="sub" font-size="9">atas</tspan></text>
+<text x="340" y="80" class="sm">karena bagian bawah</text><text x="340" y="96" class="sm">lebih dalam</text>
+<text x="340" y="122" class="sm bd c2">selisihnya = gaya apung</text></svg></div>
+    <div class="a"><span class="m">F<sub>atas</sub> = ρgh₁A = 1000 × 10 × 0,1 × 0,01 = 10 N</span><br><span class="m">F<sub>bawah</sub> = 1000 × 10 × 0,3 × 0,01 = 30 N</span><br><span class="m">F<sub>A</sub> = 30 − 10 = 20 N. Cek: ρgV = 1000 × 10 × (0,01 × 0,2) = 20 N ✓</span><br><span class="ans">F<sub>A</sub> = 20 N</span></div></div>
+  <div class="box tip"><span class="lbl">Cek konsep (sering jadi soal pernyataan benar/salah)</span>
+    <ul>
+      <li>Tekanan hidrostatis hanya bergantung pada <b>ρ, g, dan kedalaman h</b>. Bentuk dan luas wadah tidak berpengaruh.</li>
+      <li>Benda yang <b>sudah tercelup penuh</b> lalu diturunkan lebih dalam: tekanannya naik, tapi <b>gaya apungnya tetap</b> (V tercelup tidak berubah).</li>
+      <li>Gaya apung bergantung pada <b>ρ fluida dan V tercelup</b>, bukan massa jenis atau berat benda.</li>
+      <li>Benda terapung: F<sub>A</sub> = W di fluida apa pun. Di air laut (ρ lebih besar), bagian yang tercelup lebih sedikit, jadi kapal sedikit naik saat masuk laut dari sungai.</li>
+      <li>Benda yang sama bisa tenggelam di minyak tapi terapung di air. Yang menentukan perbandingan ρ benda dan ρ fluida.</li>
+      <li>Melayang dan terapung sama-sama F<sub>A</sub> = W. Bedanya, benda melayang tercelup seluruhnya.</li>
+      <li>Tenggelam: F<sub>A</sub> &lt; W, sisanya ditahan gaya normal dari dasar.</li>
+    </ul>
+  </div>
+  <h3 id="s3-5"><span class="no">3.5</span> Tegangan permukaan &amp; kapilaritas <span class="lk">di luar kisi-kisi</span></h3>
   <p>Permukaan zat cair berperilaku seperti <b>selaput tipis yang teregang</b>, karena molekul di permukaan ditarik ke dalam oleh molekul-molekul di bawahnya (kohesi). Contoh: serangga bisa berdiri di atas air, silet bisa terapung kalau diletakkan pelan-pelan, tetesan air berbentuk bulat.</p>
   <div class="grid2">
     <div class="rumus"><div class="big">γ = <span class="fr"><span><i>F</i></span><span><i>d</i></span></span></div><div class="cap">tegangan permukaan (N/m) · kawat bentuk U: <i>d</i> = 2<i>L</i> (dua permukaan)</div></div>
@@ -1080,19 +1273,19 @@ details[open] summary::before{content:"−"}
     <tr><td>Di pipa kapiler</td><td>naik</td><td>turun</td></tr>
     <tr><td>Membasahi dinding?</td><td>ya</td><td>tidak</td></tr>
   </table></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Pipa kapiler berjari-jari 0,5 mm dicelupkan ke air (γ = 0,075 N/m, sudut kontak 0°). Berapa kenaikan air di dalam pipa?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Pipa kapiler berjari-jari 0,5 mm dicelupkan ke air (γ = 0,075 N/m, sudut kontak 0°). Berapa kenaikan air di dalam pipa?</div>
     <div class="a"><span class="m"><i>h</i> = <span class="fr"><span>2 × 0,075 × cos 0°</span><span>1000 × 10 × 5×10⁻⁴</span></span> = <span class="fr"><span>0,15</span><span>5</span></span> = 0,03 m</span><br><span class="ans">h = 3 cm</span></div></div>
   <div class="box tip"><span class="lbl">Ingat</span>
     <p><span class="m"><i>h</i> ∝ 1/<i>r</i></span>: pipa makin kecil, air naik makin tinggi. Contoh sehari-hari: minyak naik di sumbu kompor, air naik dari akar ke daun, tisu menyerap air, dinding rumah lembap.</p>
   </div>
 
-  <h3><span class="no">3.6</span> Viskositas &amp; hukum Stokes</h3>
+  <h3 id="s3-6"><span class="no">3.6</span> Viskositas &amp; hukum Stokes <span class="lk">di luar kisi-kisi</span></h3>
   <p><b>Viskositas</b> (kekentalan, η) adalah gesekan di dalam fluida. Oli dan madu kental (η besar), air encer. Bola yang bergerak di fluida kental mendapat gaya hambat Stokes. Bola yang jatuh di fluida lama-lama bergerak dengan kecepatan konstan, disebut <b>kecepatan terminal</b>, saat <span class="m"><i>F<sub>A</sub></i> + <i>F<sub>s</sub></i> = <i>W</i></span>.</p>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>F<sub>s</sub></i> = 6π η <i>r v</i></div><div class="cap">gaya hambat Stokes</div></div>
     <div class="rumus"><div class="big"><i>v<sub>t</sub></i> = <span class="fr"><span>2<i>r</i>²<i>g</i>(ρ<sub>b</sub> − ρ<sub>f</sub>)</span><span>9η</span></span></div><div class="cap">kecepatan terminal</div></div>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Kelereng kecil berjari-jari 1 mm (ρ = 1800 kg/m³) dijatuhkan ke dalam oli (ρ = 900 kg/m³, η = 0,2 Pa·s). Berapa kecepatan terminalnya?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Kelereng kecil berjari-jari 1 mm (ρ = 1800 kg/m³) dijatuhkan ke dalam oli (ρ = 900 kg/m³, η = 0,2 Pa·s). Berapa kecepatan terminalnya?</div>
     <div class="vis"><svg viewBox="0 0 520 182" class="fig" role="img" aria-label="Gaya pada kelereng di dalam oli">
 <rect x="200" y="30" width="120" height="140" class="fts"/><path d="M200,15 V170 H320 V15" class="si w2 nf"/>
 <circle cx="260" cy="90" r="10" class="fm"/>
@@ -1114,7 +1307,7 @@ details[open] summary::before{content:"−"}
     <p>Sekarang fluidanya mengalir. Hukum utamanya cuma dua: <b>kontinuitas</b> (yang masuk = yang keluar) dan <b>Bernoulli</b> (kekekalan energi). Semua penerapannya (Torricelli, venturimeter, sayap pesawat) cuma turunan dari dua hukum itu.</p>
   </div>
 
-  <h3><span class="no">4.1</span> Fluida ideal &amp; debit</h3>
+  <h3 id="s4-1"><span class="no">4.1</span> Fluida ideal &amp; debit</h3>
   <p>Ciri <b>fluida ideal</b>: tidak bisa dimampatkan (inkompresibel), tidak kental, alirannya tunak/laminer (garis alirnya tidak saling bersilangan), dan tidak berputar.</p>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>Q</i> = <span class="fr"><span><i>V</i></span><span><i>t</i></span></span></div><div class="cap">debit = volume per waktu (m³/s)</div></div>
@@ -1131,7 +1324,12 @@ details[open] summary::before{content:"−"}
     <div class="a"><span class="m"><i>Q</i> = 2×10⁻⁴ × 5 = 10⁻³ m³/s = 1 L/s</span><br>
       <span class="m"><i>t</i> = <i>V</i>/<i>Q</i> = 20 L / (1 L/s) = 20 s</span><br><span class="ans">Q = 1 L/s, t = 20 s</span></div></div>
 
-  <h3><span class="no">4.2</span> Persamaan kontinuitas</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 2</b> Pipa berpenampang 5 cm² mengalirkan air dengan kecepatan 4 m/s. Berapa liter air yang keluar dalam 5 menit?</div>
+    <div class="a"><span class="m">Q = Av = 5×10⁻⁴ × 4 = 2×10⁻³ m³/s = 2 L/s</span><br><span class="m">V = Q × t = 2 × 300 = 600 L</span><br><span class="ans">600 liter</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Satuan waktu: menit → detik (× 60). Volume: 1 m³ = 1000 L. Luas: cm² → m² (× 10⁻⁴).</p>
+  </div>
+  <h3 id="s4-2"><span class="no">4.2</span> Persamaan kontinuitas</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>A</i>₁ <i>v</i>₁ = <i>A</i>₂ <i>v</i>₂</div><div class="cap">debit di mana-mana sama</div></div>
     <div class="rumus"><div class="big"><i>v</i>₁ <i>d</i>₁² = <i>v</i>₂ <i>d</i>₂²</div><div class="cap">kalau yang diketahui diameter</div></div>
@@ -1154,7 +1352,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa di pipa sempit aliran lebih cepat?</span>
     <p>Air tidak bisa dimampatkan dan tidak boleh "menumpuk". Volume yang masuk tiap detik harus sama dengan yang keluar. Kalau pipanya menyempit, satu-satunya cara supaya volume yang lewat tetap sama adalah air bergerak lebih cepat. Itulah kenapa air menyembur lebih jauh saat ujung selang dipencet.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 2</b> Air mengalir di selang berdiameter 2 cm dengan kecepatan 2 m/s. Ujung selang dipencet sampai diameternya 1 cm. Berapa kecepatan air yang keluar?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Air mengalir di selang berdiameter 2 cm dengan kecepatan 2 m/s. Ujung selang dipencet sampai diameternya 1 cm. Berapa kecepatan air yang keluar?</div>
     <div class="vis"><svg viewBox="0 0 520 118" class="fig" role="img" aria-label="Selang yang ujungnya dipencet">
 <polygon points="40,30 220,30 260,45 480,45 480,75 260,75 220,90 40,90" class="f4s"/>
 <path d="M40,30 H220 L260,45 H480 M40,90 H220 L260,75 H480" class="si w2 nf"/>
@@ -1167,7 +1365,7 @@ details[open] summary::before{content:"−"}
     <p>Rasio diameter 2 : 1 berarti rasio kecepatan 1 : <b>4</b>, bukan 1 : 2. Diameter selalu dikuadratkan.</p>
   </div>
 
-  <h3><span class="no">4.3</span> Hukum Bernoulli</h3>
+  <h3 id="s4-3"><span class="no">4.3</span> Hukum Bernoulli</h3>
   <div class="rumus"><div class="big"><i>P</i>₁ + ½ρ<i>v</i>₁² + ρ<i>gh</i>₁ = <i>P</i>₂ + ½ρ<i>v</i>₂² + ρ<i>gh</i>₂</div><div class="cap">berlaku di dua titik mana pun sepanjang satu aliran</div></div>
   <div class="box why"><span class="lbl">Kenapa bentuknya begitu?</span>
     <p>Ini <b>hukum kekekalan energi</b> untuk fluida, ditulis per satuan volume. <span class="m"><i>P</i></span> = "energi tekanan", <span class="m">½ρ<i>v</i>²</span> = energi kinetik, <span class="m">ρ<i>gh</i></span> = energi potensial. Jumlah ketiganya selalu sama. Akibat terpentingnya: <b>di tempat yang alirannya cepat, tekanannya kecil</b>.</p>
@@ -1179,7 +1377,7 @@ details[open] summary::before{content:"−"}
       <li>Coret yang sama: pipa mendatar → <i>h</i> sama; permukaan tangki besar → <i>v</i> ≈ 0; titik terbuka ke udara → <i>P</i> = <i>P</i>₀.</li>
     </ol>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Pipa mendatar, perbandingan diameter bagian besar dan kecil 2 : 1. Di bagian besar, v = 2 m/s dan P = 9×10⁴ Pa. Berapa tekanan di bagian kecil?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Pipa mendatar, perbandingan diameter bagian besar dan kecil 2 : 1. Di bagian besar, v = 2 m/s dan P = 9×10⁴ Pa. Berapa tekanan di bagian kecil?</div>
     <div class="vis"><svg viewBox="0 0 520 180" class="fig" role="img" aria-label="Pipa mendatar dengan dua tabung tekanan">
 <polygon points="40,90 220,90 260,105 480,105 480,135 260,135 220,150 40,150" class="f4s"/>
 <rect x="123" y="30" width="14" height="62" class="f4 op5"/><rect x="363" y="70" width="14" height="37" class="f4 op5"/>
@@ -1193,7 +1391,7 @@ details[open] summary::before{content:"−"}
       <li>Mendatar (h sama): <span class="m"><i>P</i>₁ − <i>P</i>₂ = ½ρ(<i>v</i>₂² − <i>v</i>₁²) = ½ × 1000 × (64 − 4) = 30.000 Pa</span></li>
       <li><span class="m"><i>P</i>₂ = 90.000 − 30.000 = 6×10⁴ Pa</span></li></ol>
       <span class="ans">P₂ = 6×10⁴ Pa</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Air mengalir dalam pipa yang naik. Di titik bawah: P = 1,5×10⁵ Pa, v = 2 m/s. Titik atas berada 2 m lebih tinggi dengan v = 4 m/s. Berapa tekanan di titik atas?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Air mengalir dalam pipa yang naik. Di titik bawah: P = 1,5×10⁵ Pa, v = 2 m/s. Titik atas berada 2 m lebih tinggi dengan v = 4 m/s. Berapa tekanan di titik atas?</div>
     <div class="vis"><svg viewBox="0 0 520 172" class="fig" role="img" aria-label="Pipa yang naik dua meter">
 <polygon points="30,120 200,120 260,40 450,40 450,62 260,62 200,150 30,150" class="f4s"/>
 <path d="M30,120 H200 L260,40 H450 M30,150 H200 L260,62 H450" class="si w2 nf"/>
@@ -1205,7 +1403,11 @@ details[open] summary::before{content:"−"}
     <div class="a"><span class="m"><i>P</i>₂ = <i>P</i>₁ + ½ρ(<i>v</i>₁² − <i>v</i>₂²) + ρ<i>g</i>(<i>h</i>₁ − <i>h</i>₂)</span><br>
       <span class="m"><i>P</i>₂ = 150.000 + ½·1000·(4 − 16) + 1000·10·(0 − 2) = 150.000 − 6.000 − 20.000</span><br><span class="ans">P₂ = 1,24×10⁵ Pa</span></div></div>
 
-  <h3><span class="no">4.4</span> Teorema Torricelli (tangki bocor)</h3>
+  <div class="rumus"><div class="big"><i>P</i> + ½ρ<i>v</i>² = konstan</div><div class="cap">Bernoulli kalau ketinggiannya sama (pipa mendatar, sayap, venturimeter)</div></div>
+  <div class="box why"><span class="lbl">Bernoulli pada ketinggian yang sama</span>
+    <p>Kalau dua titik sama tinggi, ρgh di kedua ruas sama dan dicoret. Sisanya: jumlah <b>tekanan statis</b> (P) dan <b>energi kinetik per satuan volume</b> (½ρv²) konstan. Satu naik, yang lain pasti turun. Jadi <b>aliran cepat ↔ tekanan kecil</b>, aliran lambat ↔ tekanan besar. Kalimat ini kunci semua soal sayap pesawat, burung, venturimeter, penyemprot, dan dua kapal yang berdekatan.</p>
+  </div>
+  <h3 id="s4-4"><span class="no">4.4</span> Teorema Torricelli (tangki bocor)</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>v</i> = <span class="sq"><span>2<i>gh</i></span></span></div><div class="cap"><i>h</i> = kedalaman lubang dari permukaan air</div></div>
     <div class="rumus"><div class="big"><i>x</i> = 2<span class="sq"><span><i>h</i> · <i>H</i></span></span></div><div class="cap">jarak pancar · <i>H</i> = tinggi lubang dari tanah</div></div>
@@ -1233,7 +1435,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa sama dengan rumus jatuh bebas?</span>
     <p>Pakai Bernoulli antara permukaan air dan lubang: keduanya terbuka ke udara (P = P₀, coret), dan permukaan tangki turun sangat lambat (v ≈ 0). Sisanya: <span class="m">ρ<i>gh</i> = ½ρ<i>v</i>²</span> → <span class="m"><i>v</i> = √(2<i>gh</i>)</span>. Air yang keluar dari lubang seolah-olah jatuh bebas setinggi <i>h</i>.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Tangki terbuka punya lubang kecil 0,8 m di bawah permukaan air. Lubang itu berada 0,45 m di atas tanah. Hitung kecepatan pancaran dan jarak jatuhnya air dari dinding tangki.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Tangki terbuka punya lubang kecil 0,8 m di bawah permukaan air. Lubang itu berada 0,45 m di atas tanah. Hitung kecepatan pancaran dan jarak jatuhnya air dari dinding tangki.</div>
     <div class="a"><ol>
       <li><span class="m"><i>v</i> = √(2 × 10 × 0,8) = √16 = 4 m/s</span></li>
       <li>Waktu jatuh: <span class="m"><i>t</i> = √(2<i>H</i>/<i>g</i>) = √(0,09) = 0,3 s</span></li>
@@ -1246,7 +1448,7 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">4.5</span> Venturimeter &amp; tabung pitot</h3>
+  <h3 id="s4-5"><span class="no">4.5</span> Venturimeter &amp; tabung pitot</h3>
   <p><b>Venturimeter</b> mengukur kecepatan zat cair dalam pipa dari beda tekanan di bagian besar dan sempit. <b>Tabung pitot</b> mengukur kecepatan gas (misalnya kecepatan pesawat).</p>
   <figure>
     <svg viewBox="0 0 520 232" class="fig" role="img" aria-label="Venturimeter tanpa manometer">
@@ -1270,11 +1472,11 @@ details[open] summary::before{content:"−"}
     <div class="rumus"><div class="big"><i>v</i>₁ = <i>A</i>₂<span class="sq"><span><span class="fr"><span>2(ρ' − ρ)<i>gh</i></span><span>ρ(<i>A</i>₁² − <i>A</i>₂²)</span></span></span></span></div><div class="cap">venturimeter dengan manometer (ρ' = raksa)</div></div>
     <div class="rumus"><div class="big"><i>v</i> = <span class="sq"><span><span class="fr"><span>2ρ'<i>gh</i></span><span>ρ</span></span></span></span></div><div class="cap">tabung pitot (ρ = gas, ρ' = zat cair manometer)</div></div>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 6</b> Venturimeter tanpa manometer, luas penampang besar 2 kali luas penampang kecil. Selisih tinggi air di kedua pipa vertikal 15 cm. Hitung kecepatan air di bagian besar dan kecil.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Venturimeter tanpa manometer, luas penampang besar 2 kali luas penampang kecil. Selisih tinggi air di kedua pipa vertikal 15 cm. Hitung kecepatan air di bagian besar dan kecil.</div>
     <div class="a"><span class="m"><i>v</i>₁ = √(2 × 10 × 0,15 / (2² − 1)) = √(3/3) = 1 m/s</span><br>
       <span class="m"><i>v</i>₂ = 2 × 1 = 2 m/s</span> (kontinuitas)<br><span class="ans">v₁ = 1 m/s, v₂ = 2 m/s</span></div></div>
 
-  <h3><span class="no">4.6</span> Gaya angkat sayap pesawat &amp; penerapan lain</h3>
+  <h3 id="s4-6"><span class="no">4.6</span> Gaya angkat sayap pesawat &amp; penerapan lain</h3>
   <figure>
     <svg viewBox="0 0 520 215" class="fig" role="img" aria-label="Aliran udara di sekitar sayap pesawat">
       <defs><marker id="k44" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker></defs>
@@ -1291,7 +1493,7 @@ details[open] summary::before{content:"−"}
     <figcaption>Gambar 4.4 · Udara di atas sayap mengalir lebih cepat, jadi tekanannya lebih kecil. Beda tekanan bawah–atas mendorong sayap ke atas.</figcaption>
   </figure>
   <div class="rumus"><div class="big"><i>F</i> = ½ ρ (<i>v</i><sub>atas</sub>² − <i>v</i><sub>bawah</sub>²) <i>A</i></div><div class="cap">ρ = massa jenis udara · <i>A</i> = luas sayap</div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Udara (ρ = 1,2 kg/m³) mengalir di atas sayap dengan kecepatan 60 m/s dan di bawah sayap 50 m/s. Luas sayap 20 m². Hitung gaya angkatnya.</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Udara (ρ = 1,2 kg/m³) mengalir di atas sayap dengan kecepatan 60 m/s dan di bawah sayap 50 m/s. Luas sayap 20 m². Hitung gaya angkatnya.</div>
     <div class="a"><span class="m">Δ<i>P</i> = ½ × 1,2 × (3600 − 2500) = 0,6 × 1100 = 660 Pa</span><br>
       <span class="m"><i>F</i> = 660 × 20 = 13.200 N</span><br><span class="ans">F = 13.200 N</span></div></div>
   <p>Pesawat naik kalau F angkat &gt; berat, terbang mendatar kalau F angkat = berat.</p>
@@ -1303,6 +1505,30 @@ details[open] summary::before{content:"−"}
       <li><b>Atap rumah terangkat</b> saat angin kencang (udara di atas atap cepat → tekanan di atas lebih kecil).</li>
     </ul>
   </div>
+  <figure>
+    <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Penampang sayap burung berbentuk airfoil dengan aliran udara">
+<text x="30" y="16" class="sm bd c4">udara atas: lebih cepat → tekanan kecil</text>
+<path d="M30,80 C150,46 330,44 470,92" class="s4 w2 nf" marker-end="url(#ac)"/>
+<path d="M30,104 C150,72 330,72 470,118" class="s4 w2 nf" marker-end="url(#ac)"/>
+<path d="M90,136 C130,94 260,90 430,134 C300,140 170,144 90,136 Z" class="f1s s1 w2"/>
+<path d="M140,124 q14,-10 30,-8 M190,116 q18,-6 36,-4 M250,114 q20,-2 40,2" class="s1 w1 nf"/>
+<line x1="250" y1="124" x2="250" y2="28" class="s2 w4" marker-end="url(#ag)"/><text x="260" y="36" class="bd c2">gaya angkat</text>
+<text x="92" y="162" class="sm">tepi depan tebal</text><text x="436" y="160" class="sm" text-anchor="end">tepi belakang tipis</text>
+<path d="M30,192 C160,188 330,182 470,172" class="smu w2 nf" marker-end="url(#am)"/>
+<path d="M30,216 C160,214 330,210 470,202" class="smu w2 nf" marker-end="url(#am)"/>
+<text x="30" y="244" class="sm bd mu">udara bawah: lebih lambat → tekanan besar</text></svg>
+    <figcaption>Gambar 4.5 · Penampang sayap burung: atasnya melengkung, bawahnya datar atau sedikit cekung. Bentuk ini disebut <b>airfoil</b>, dan sayap pesawat meniru bentuk ini.</figcaption>
+  </figure>
+  <div class="box tip"><span class="lbl">Cara burung terbang (aerodinamika)</span>
+    <ol>
+      <li><b>Bentuk airfoil.</b> Udara yang lewat di atas sayap menempuh lintasan melengkung dan bergerak lebih cepat daripada udara di bawah sayap.</li>
+      <li><b>Bernoulli.</b> Udara cepat → tekanan kecil. Tekanan di bawah sayap lebih besar daripada di atas, sehingga muncul <b>gaya angkat</b> ke atas.</li>
+      <li><b>Mengepakkan sayap</b> ke bawah dan ke belakang mendorong udara. Udara balas mendorong burung ke atas dan ke depan (Newton III), menghasilkan <b>gaya dorong</b>. Gaya dorong ini menjaga sayap tetap bergerak cepat relatif terhadap udara.</li>
+      <li><b>Sudut serang.</b> Saat lepas landas atau terbang lambat, burung memiringkan sayap sedikit ke atas supaya gaya angkat bertambah.</li>
+      <li><b>Melayang tanpa mengepak</b> (elang): sayap lebar memanfaatkan aliran udara naik (termal), dan bentuk airfoil tetap menghasilkan gaya angkat.</li>
+      <li>Burung naik kalau gaya angkat &gt; berat, mendatar kalau gaya angkat = berat.</li>
+    </ol>
+  </div>
 </section>
 
 <!-- ===================== BAB 5 ===================== -->
@@ -1313,7 +1539,7 @@ details[open] summary::before{content:"−"}
     <p><b>Suhu</b> = ukuran panas-dinginnya benda. <b>Kalor</b> = energi yang berpindah karena beda suhu, selalu dari yang panas ke yang dingin. Kalor bisa menaikkan suhu, mengubah wujud, dan memuaikan benda.</p>
   </div>
 
-  <h3><span class="no">5.1</span> Skala suhu &amp; termometer</h3>
+  <h3 id="s5-1"><span class="no">5.1</span> Skala suhu &amp; termometer</h3>
   <figure>
     <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Perbandingan skala Celsius, Reamur, Fahrenheit, Kelvin">
       <line x1="40" y1="50" x2="480" y2="50" class="smu w1 dash"/><line x1="40" y1="190" x2="480" y2="190" class="smu w1 dash"/>
@@ -1356,21 +1582,23 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">5.2</span> Pemuaian</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 2</b> (a) Nyatakan suhu 50°C dalam skala Reamur, Fahrenheit, dan Kelvin. (b) Pada suhu berapa angka di termometer Fahrenheit dua kali angka di termometer Celsius?</div>
+    <div class="a"><span class="m">(a) R = ⅘ × 50 = 40°R · F = <sup>9</sup>/<sub>5</sub> × 50 + 32 = 122°F · K = 50 + 273 = 323 K</span><br><span class="m">(b) F = 2C → <sup>9</sup>/<sub>5</sub>C + 32 = 2C → 32 = 0,2C → C = 160°C, F = 320°F</span><br><span class="ans">(a) 40°R, 122°F, 323 K · (b) 160°C = 320°F</span></div></div>
+  <h3 id="s5-2"><span class="no">5.2</span> Pemuaian</h3>
   <div class="grid3">
     <div class="rumus"><div class="big">Δ<i>L</i> = <i>L</i>₀ α Δ<i>T</i></div><div class="cap">panjang · α = koefisien muai panjang</div></div>
     <div class="rumus"><div class="big">Δ<i>A</i> = <i>A</i>₀ β Δ<i>T</i></div><div class="cap">luas · β = 2α</div></div>
     <div class="rumus"><div class="big">Δ<i>V</i> = <i>V</i>₀ γ Δ<i>T</i></div><div class="cap">volume · γ = 3α</div></div>
   </div>
   <p>Zat cair hanya memuai volume. Untuk gas (tekanan tetap), γ = 1/273 per °C.</p>
-  <div class="ex"><div class="q"><b class="n">Contoh 2</b> Rel baja panjang 10 m (α = 1,2×10⁻⁵ /°C). Suhu naik 30°C. Berapa pertambahan panjangnya?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Rel baja panjang 10 m (α = 1,2×10⁻⁵ /°C). Suhu naik 30°C. Berapa pertambahan panjangnya?</div>
     <div class="vis"><svg viewBox="0 0 520 112" class="fig" role="img" aria-label="Rel memuai mengisi celah">
 <rect x="30" y="50" width="220" height="16" rx="2" class="fm op5"/><rect x="250" y="50" width="10" height="16" class="f5"/>
 <rect x="266" y="50" width="220" height="16" rx="2" class="fm op5"/>
 <text x="258" y="34" text-anchor="middle" class="sm c5 bd">ΔL = 3,6 mm (makanya ada celah)</text>
 <line x1="30" y1="88" x2="250" y2="88" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="140.0" y="104" text-anchor="middle" class="sm mu">L₀ = 10 m, suhu naik 30°C</text></svg></div>
     <div class="a"><span class="m">Δ<i>L</i> = 10 × 1,2×10⁻⁵ × 30 = 3,6×10⁻³ m = 3,6 mm</span><br><span class="ans">ΔL = 3,6 mm</span> <span class="muted">(itulah kenapa sambungan rel kereta diberi celah)</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 3</b> Bejana (α = 1×10⁻⁵ /°C) diisi penuh 1000 cm³ cairan (γ = 5×10⁻⁴ /°C), lalu dipanaskan 40°C. Berapa cairan yang tumpah?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Bejana (α = 1×10⁻⁵ /°C) diisi penuh 1000 cm³ cairan (γ = 5×10⁻⁴ /°C), lalu dipanaskan 40°C. Berapa cairan yang tumpah?</div>
     <div class="vis"><svg viewBox="0 0 520 165" class="fig" role="img" aria-label="Bejana penuh yang dipanaskan sehingga tumpah">
 <rect x="60" y="30" width="120" height="110" class="f4s"/><path d="M60,30 V140 H180 V30" class="si w2 nf"/>
 <text x="120" y="158" text-anchor="middle" class="sm">penuh 1000 cm³</text>
@@ -1395,7 +1623,7 @@ details[open] summary::before{content:"−"}
   </div>
   <p><b>Penerapan pemuaian:</b> keping bimetal (termostat setrika, alarm kebakaran), pemasangan ban baja pada roda kereta, celah pada kaca jendela dan sambungan jembatan.</p>
 
-  <h3><span class="no">5.3</span> Kalor, kalor jenis &amp; perubahan wujud</h3>
+  <h3 id="s5-3"><span class="no">5.3</span> Kalor, kalor jenis &amp; perubahan wujud</h3>
   <div class="grid3">
     <div class="rumus"><div class="big"><i>Q</i> = <i>m c</i> Δ<i>T</i></div><div class="cap">menaikkan/menurunkan suhu</div></div>
     <div class="rumus"><div class="big"><i>Q</i> = <i>C</i> Δ<i>T</i></div><div class="cap"><i>C</i> = <i>mc</i> = kapasitas kalor (J/°C)</div></div>
@@ -1428,7 +1656,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa suhu diam saat melebur dan mendidih?</span>
     <p>Kalornya dipakai untuk <b>memutus ikatan antarmolekul</b> (mengubah wujud), bukan untuk mempercepat gerak molekul. Suhu adalah ukuran kecepatan gerak molekul, jadi suhunya tetap. Makanya di bagian datar pakai <span class="m"><i>Q</i> = <i>mL</i></span>, bukan <span class="m"><i>mc</i>Δ<i>T</i></span>.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 4</b> Berapa kalor yang dibutuhkan untuk mengubah 500 g es bersuhu −10°C menjadi air bersuhu 20°C? (c<sub>es</sub> = 0,5 kal/g°C, L = 80 kal/g, c<sub>air</sub> = 1 kal/g°C)</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 5</b> Berapa kalor yang dibutuhkan untuk mengubah 500 g es bersuhu −10°C menjadi air bersuhu 20°C? (c<sub>es</sub> = 0,5 kal/g°C, L = 80 kal/g, c<sub>air</sub> = 1 kal/g°C)</div>
     <div class="vis"><svg viewBox="0 0 520 100" class="fig" role="img" aria-label="Perbandingan kalor tiap tahap">
 <rect x="40" y="30" width="21" height="30" class="fw"/><rect x="61" y="30" width="335" height="30" class="f5"/><rect x="396" y="30" width="84" height="30" class="f4"/>
 <text x="40" y="22" class="sm cw bd">Q₁ = 2.500 (es naik suhu)</text>
@@ -1448,9 +1676,14 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">5.4</span> Asas Black</h3>
+  <div class="ex"><div class="q"><b class="n">Contoh 6</b> (a) Pemanas 210 W meleburkan seluruh 100 g es bersuhu 0°C dalam waktu 160 s. Berapa kalor lebur es? (b) Untuk menguapkan 0,5 kg air bersuhu 100°C dibutuhkan kalor 1.130 kJ. Berapa kalor uap air?</div>
+    <div class="a"><span class="m">(a) Q = P × t = 210 × 160 = 33.600 J → L = Q/m = 33.600 / 0,1 = 336.000 J/kg</span><br><span class="m">(b) U = Q/m = 1.130.000 / 0,5 = 2.260.000 J/kg</span><br><span class="ans">(a) L = 3,36×10⁵ J/kg · (b) U = 2,26×10⁶ J/kg</span></div></div>
+  <div class="box tip"><span class="lbl">Ingat</span>
+    <p>Selama melebur (padat → cair) atau menguap (cair → gas), <b>suhunya tetap</b>. Jadi tidak ada ΔT. Rumusnya cuma <span class="m">Q = mL</span> (lebur) atau <span class="m">Q = mU</span> (uap). Membeku melepas kalor sebesar kalor lebur, mengembun melepas kalor sebesar kalor uap.</p>
+  </div>
+  <h3 id="s5-4"><span class="no">5.4</span> Asas Black</h3>
   <div class="rumus"><div class="big"><i>Q</i><sub>lepas</sub> = <i>Q</i><sub>terima</sub></div><div class="cap">benda panas melepas kalor, benda dingin menerima, sampai suhunya sama</div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 5</b> 200 g air bersuhu 80°C dicampur dengan 300 g air bersuhu 30°C. Berapa suhu akhirnya?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 7</b> 200 g air bersuhu 80°C dicampur dengan 300 g air bersuhu 30°C. Berapa suhu akhirnya?</div>
     <div class="vis"><svg viewBox="0 0 520 152" class="fig" role="img" aria-label="Mencampur air panas dan air dingin">
 <rect x="40" y="70" width="100" height="60" class="f5s"/><path d="M40,40 V130 H140 V40" class="si w2 nf"/>
 <text x="90" y="146" text-anchor="middle" class="sm">200 g, 80°C</text>
@@ -1463,9 +1696,9 @@ details[open] summary::before{content:"−"}
     <div class="a"><span class="m">200 × 1 × (80 − <i>T</i>) = 300 × 1 × (<i>T</i> − 30)</span><br>
       <span class="m">16.000 − 200<i>T</i> = 300<i>T</i> − 9.000 → 500<i>T</i> = 25.000 → <i>T</i> = 50°C</span><br><span class="ans">T = 50°C</span></div></div>
   <div class="box tip"><span class="lbl">Rumus cepat (zat sejenis, tanpa perubahan wujud)</span>
-    <p><span class="m"><i>T</i> = <span class="fr"><span><i>m</i>₁<i>T</i>₁ + <i>m</i>₂<i>T</i>₂</span><span><i>m</i>₁ + <i>m</i>₂</span></span></span> (rata-rata berbobot). Contoh 5: (200·80 + 300·30)/500 = 50°C ✓</p>
+    <p><span class="m"><i>T</i> = <span class="fr"><span><i>m</i>₁<i>T</i>₁ + <i>m</i>₂<i>T</i>₂</span><span><i>m</i>₁ + <i>m</i>₂</span></span></span> (rata-rata berbobot). Contoh 7: (200·80 + 300·30)/500 = 50°C ✓</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 6</b> 100 g es bersuhu 0°C dimasukkan ke dalam 400 g air bersuhu 50°C. Berapa suhu akhir campuran?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 8</b> 100 g es bersuhu 0°C dimasukkan ke dalam 400 g air bersuhu 50°C. Berapa suhu akhir campuran?</div>
     <div class="vis"><svg viewBox="0 0 520 170" class="fig" role="img" aria-label="Es dimasukkan ke air hangat">
 <rect x="40" y="60" width="160" height="80" class="f4s"/><path d="M40,30 V140 H200 V30" class="si w2 nf"/>
 <rect x="70" y="50" width="22" height="22" rx="3" class="fp s4 w2"/><rect x="110" y="55" width="22" height="22" rx="3" class="fp s4 w2"/><rect x="150" y="49" width="22" height="22" rx="3" class="fp s4 w2"/>
@@ -1485,7 +1718,7 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
-  <h3><span class="no">5.5</span> Perpindahan kalor</h3>
+  <h3 id="s5-5"><span class="no">5.5</span> Perpindahan kalor</h3>
   <div class="tbl"><table>
     <tr><th>Cara</th><th>Perlu medium?</th><th>Bagaimana terjadi</th><th>Contoh</th></tr>
     <tr><td><b>Konduksi</b></td><td>ya (terutama zat padat)</td><td>getaran partikel diteruskan, partikelnya tidak pindah</td><td>sendok jadi panas di teh panas, setrika</td></tr>
@@ -1511,7 +1744,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 5.3 · Dua batang disambung. Kalor yang lewat A dan B sama besar, jadi batang dengan k kecil punya penurunan suhu lebih curam.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 7</b> Batang A dan B punya panjang dan luas sama, disambung. Konduktivitas A dua kali B. Ujung bebas A bersuhu 100°C, ujung bebas B 25°C. Berapa suhu sambungan?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Batang A dan B punya panjang dan luas sama, disambung. Konduktivitas A dua kali B. Ujung bebas A bersuhu 100°C, ujung bebas B 25°C. Berapa suhu sambungan?</div>
     <div class="a"><ol>
       <li>Laju kalor sama: <span class="m"><i>k<sub>A</sub></i>(100 − <i>T</i>) = <i>k<sub>B</sub></i>(<i>T</i> − 25)</span> (A dan L sama, dicoret)</li>
       <li><span class="m">2(100 − <i>T</i>) = <i>T</i> − 25 → 200 − 2<i>T</i> = <i>T</i> − 25 → 3<i>T</i> = 225</span></li></ol>
@@ -1519,7 +1752,7 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa laju kalornya sama?</span>
     <p>Kalor tidak boleh menumpuk di sambungan. Semua kalor yang masuk lewat A harus diteruskan lewat B. Batang yang konduktivitasnya kecil butuh beda suhu lebih besar untuk mengalirkan kalor yang sama.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 8</b> Suhu sebuah benda dinaikkan dari 27°C menjadi 327°C. Daya radiasinya menjadi berapa kali semula?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Suhu sebuah benda dinaikkan dari 27°C menjadi 327°C. Daya radiasinya menjadi berapa kali semula? <span class="lk">di luar kisi-kisi</span></div>
     <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Benda dipanaskan memancarkan radiasi 16 kali">
 <line x1="160.0" y1="64.0" x2="172.0" y2="64.0" class="s5 w2"/><line x1="151.2" y1="85.2" x2="159.7" y2="93.7" class="s5 w2"/><line x1="130.0" y1="94.0" x2="130.0" y2="106.0" class="s5 w2"/><line x1="108.8" y1="85.2" x2="100.3" y2="93.7" class="s5 w2"/><line x1="100.0" y1="64.0" x2="88.0" y2="64.0" class="s5 w2"/><line x1="108.8" y1="42.8" x2="100.3" y2="34.3" class="s5 w2"/><line x1="130.0" y1="34.0" x2="130.0" y2="22.0" class="s5 w2"/><line x1="151.2" y1="42.8" x2="159.7" y2="34.3" class="s5 w2"/><circle cx="130" cy="64" r="24" class="f5s s5 w2"/>
 <text x="130" y="128" text-anchor="middle" class="sm">27°C = 300 K → P</text>
@@ -1527,6 +1760,16 @@ details[open] summary::before{content:"−"}
 <line x1="420.0" y1="64.0" x2="446.0" y2="64.0" class="s5 w3"/><line x1="411.2" y1="85.2" x2="429.6" y2="103.6" class="s5 w3"/><line x1="390.0" y1="94.0" x2="390.0" y2="120.0" class="s5 w3"/><line x1="368.8" y1="85.2" x2="350.4" y2="103.6" class="s5 w3"/><line x1="360.0" y1="64.0" x2="334.0" y2="64.0" class="s5 w3"/><line x1="368.8" y1="42.8" x2="350.4" y2="24.4" class="s5 w3"/><line x1="390.0" y1="34.0" x2="390.0" y2="8.0" class="s5 w3"/><line x1="411.2" y1="42.8" x2="429.6" y2="24.4" class="s5 w3"/><circle cx="390" cy="64" r="24" class="f5"/>
 <text x="390" y="134" text-anchor="middle" class="sm bd">327°C = 600 K → 16P</text></svg></div>
     <div class="a"><span class="m"><i>T</i>₁ = 300 K, <i>T</i>₂ = 600 K → <i>P</i>₂/<i>P</i>₁ = (600/300)⁴ = 2⁴ = 16</span><br><span class="ans">16 kali</span></div></div>
+  <div class="box why"><span class="lbl">Faktor laju aliran kalor konduksi</span>
+    <p>Dari <span class="m"><i>H</i> = <i>kA</i>Δ<i>T</i>/<i>L</i></span>: laju kalor <b>sebanding</b> dengan konduktivitas (k), luas penampang (A), dan beda suhu ujung-ujung batang (ΔT), serta <b>berbanding terbalik</b> dengan panjang batang (L). Beda suhu dua kali → laju kalor dua kali.</p>
+  </div>
+  <div class="ex"><div class="q"><b class="n">Contoh 11</b> Laju kalor pada sebuah batang adalah H. Beda suhu kedua ujungnya dijadikan 3 kali semula, panjangnya 1,5 kali, luasnya tetap. Berapa laju kalornya sekarang?</div>
+    <div class="a"><span class="m">H₂/H₁ = (ΔT₂/ΔT₁) × (L₁/L₂) = 3 × 1/1,5 = 2</span><br><span class="ans">H₂ = 2H</span></div></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 12</b> Batang besi (α = 1,2×10⁻⁵ /°C) bervolume 500 cm³ dipanaskan sehingga suhunya naik 50°C. Berapa pertambahan volumenya? Apakah pemuaian ini berpengaruh besar pada laju kalornya?</div>
+    <div class="a"><span class="m">γ = 3α = 3,6×10⁻⁵ /°C</span><br><span class="m">ΔV = V₀ γ ΔT = 500 × 3,6×10⁻⁵ × 50 = 0,9 cm³</span><br>Volume hanya naik 0,18%, jadi perubahan A dan L sangat kecil. Yang mengubah laju kalor secara nyata adalah <b>beda suhu</b> (dan jenis bahan).<br><span class="ans">ΔV = 0,9 cm³</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Koefisien muai volume zat padat <span class="m">γ = 3α</span>, luas <span class="m">β = 2α</span>. Kalau yang diketahui α tapi ditanya volume, kalikan 3 dulu.</p>
+  </div>
   <div class="box trap"><span class="lbl">Jebakan</span>
     <p>Radiasi <b>wajib kelvin</b>. Kalau kamu hitung (327/27)⁴, hasilnya ngaco (sekitar 21.000 kali!).</p>
   </div>
@@ -1555,27 +1798,30 @@ details[open] summary::before{content:"−"}
     <tr><th>Konsep</th><th>Rumus</th></tr>
     <tr><td>Momen gaya</td><td class="m">τ = <i>rF</i> sin θ</td></tr>
     <tr><td>Momen inersia</td><td class="m"><i>I</i> = Σ<i>mr</i>² · <i>I</i> = <i>kmR</i>² · <i>I</i> = <i>I</i><sub>pm</sub> + <i>Md</i>²</td></tr>
-    <tr><td>Hukum II Newton rotasi</td><td class="m">Στ = <i>I</i>α · <i>a</i> = α<i>R</i> · <i>v</i> = ω<i>R</i></td></tr>
-    <tr><td>Katrol bermassa</td><td class="m"><i>a</i> = gaya penggerak / (Σ<i>m</i> + <i>kM</i>)</td></tr>
-    <tr><td>Energi kinetik</td><td class="m"><i>E<sub>k</sub></i><sub>rot</sub> = ½<i>I</i>ω² · <i>E<sub>k</sub></i><sub>gelinding</sub> = ½<i>mv</i>²(1 + <i>k</i>)</td></tr>
-    <tr><td>Menggelinding di bidang miring</td><td class="m"><i>v</i> = √(2<i>gh</i>/(1+<i>k</i>)) · <i>a</i> = <i>g</i> sin θ/(1+<i>k</i>)</td></tr>
+    <tr><td>Hukum II Newton rotasi <span class="lk">di luar kisi-kisi</span></td><td class="m">Στ = <i>I</i>α · <i>a</i> = α<i>R</i> · <i>v</i> = ω<i>R</i></td></tr>
+    <tr><td>Katrol bermassa <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>a</i> = gaya penggerak / (Σ<i>m</i> + <i>kM</i>)</td></tr>
+    <tr><td>Energi kinetik <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>E<sub>k</sub></i><sub>rot</sub> = ½<i>I</i>ω² · <i>E<sub>k</sub></i><sub>gelinding</sub> = ½<i>mv</i>²(1 + <i>k</i>)</td></tr>
+    <tr><td>Menggelinding di bidang miring <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>v</i> = √(2<i>gh</i>/(1+<i>k</i>)) · <i>a</i> = <i>g</i> sin θ/(1+<i>k</i>)</td></tr>
     <tr><td>Momentum sudut</td><td class="m"><i>L</i> = <i>I</i>ω = <i>mvr</i> · <i>I</i>₁ω₁ = <i>I</i>₂ω₂</td></tr>
+    <tr><td>Faktor momentum sudut</td><td class="m"><i>L</i> = <i>k m R</i>² ω → bergantung massa, jarak massa ke sumbu, ω</td></tr>
     <tr><td>Kesetimbangan</td><td class="m">Σ<i>F</i> = 0 dan Στ = 0</td></tr>
+    <tr><td>Jarak agar setimbang</td><td class="m">Στ<sub>tumpu</sub> = 0 → <i>m</i>₁<i>x</i>₁ = <i>m</i>₂<i>x</i>₂ (+ berat papan di tengah papan)</td></tr>
+    <tr><td>Jenis kesetimbangan</td><td>stabil (titik berat naik saat diganggu) · labil (turun) · netral (tetap)</td></tr>
     <tr><td>Titik berat</td><td class="m"><i>x</i>₀ = Σ<i>A x</i> / Σ<i>A</i></td></tr>
     <tr><td>Konversi</td><td class="m">ω = rpm × 2π/60</td></tr>
   </table></div>
 
-  <h4 style="color:var(--b2)">Bab 2 · Elastisitas &amp; GHS</h4>
+  <h4 style="color:var(--b2)">Bab 2 · Elastisitas &amp; Getaran</h4>
   <div class="tbl t2"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
-    <tr><td>Tegangan, regangan, modulus</td><td class="m">σ = <i>F</i>/<i>A</i> · <i>e</i> = Δ<i>L</i>/<i>L</i>₀ · <i>E</i> = <i>FL</i>₀/(<i>A</i>Δ<i>L</i>)</td></tr>
+    <tr><td>Tegangan, regangan, modulus <span class="lk">di luar kisi-kisi</span></td><td class="m">σ = <i>F</i>/<i>A</i> · <i>e</i> = Δ<i>L</i>/<i>L</i>₀ · <i>E</i> = <i>FL</i>₀/(<i>A</i>Δ<i>L</i>)</td></tr>
     <tr><td>Hooke &amp; energi pegas</td><td class="m"><i>F</i> = <i>k</i>Δ<i>x</i> · <i>E<sub>p</sub></i> = ½<i>k</i>Δ<i>x</i>²</td></tr>
     <tr><td>Susunan pegas</td><td class="m">seri: 1/<i>k<sub>s</sub></i> = Σ1/<i>k</i> · paralel: <i>k<sub>p</sub></i> = Σ<i>k</i></td></tr>
-    <tr><td>Besaran getaran</td><td class="m"><i>T</i> = 1/<i>f</i> · ω = 2π<i>f</i> = 2π/<i>T</i></td></tr>
-    <tr><td>Simpangan, kecepatan, percepatan</td><td class="m"><i>y</i> = <i>A</i> sin(ω<i>t</i> + θ₀) · <i>v</i> = <i>A</i>ω cos(ω<i>t</i> + θ₀) · <i>a</i> = −ω²<i>y</i></td></tr>
-    <tr><td>Nilai maksimum</td><td class="m"><i>v</i><sub>maks</sub> = <i>A</i>ω · <i>a</i><sub>maks</sub> = ω²<i>A</i> · <i>v</i> = ω√(<i>A</i>² − <i>y</i>²)</td></tr>
-    <tr><td>Periode</td><td class="m">pegas <i>T</i> = 2π√(<i>m</i>/<i>k</i>) · bandul <i>T</i> = 2π√(<i>L</i>/<i>g</i>)</td></tr>
-    <tr><td>Energi GHS</td><td class="m"><i>E<sub>p</sub></i> = ½<i>ky</i>² · <i>E<sub>k</sub></i> = ½<i>k</i>(<i>A</i>² − <i>y</i>²) · <i>EM</i> = ½<i>kA</i>²</td></tr>
+    <tr><td>Besaran getaran <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>T</i> = 1/<i>f</i> · ω = 2π<i>f</i> = 2π/<i>T</i></td></tr>
+    <tr><td>Simpangan, kecepatan, percepatan <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>y</i> = <i>A</i> sin(ω<i>t</i> + θ₀) · <i>v</i> = <i>A</i>ω cos(ω<i>t</i> + θ₀) · <i>a</i> = −ω²<i>y</i></td></tr>
+    <tr><td>Nilai maksimum <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>v</i><sub>maks</sub> = <i>A</i>ω · <i>a</i><sub>maks</sub> = ω²<i>A</i> · <i>v</i> = ω√(<i>A</i>² − <i>y</i>²)</td></tr>
+    <tr><td>Periode <span class="lk">di luar kisi-kisi</span></td><td class="m">pegas <i>T</i> = 2π√(<i>m</i>/<i>k</i>) · bandul <i>T</i> = 2π√(<i>L</i>/<i>g</i>)</td></tr>
+    <tr><td>Energi GHS <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>E<sub>p</sub></i> = ½<i>ky</i>² · <i>E<sub>k</sub></i> = ½<i>k</i>(<i>A</i>² − <i>y</i>²) · <i>EM</i> = ½<i>kA</i>²</td></tr>
   </table></div>
 
   <h4 style="color:var(--b3)">Bab 3 · Fluida Statis</h4>
@@ -1583,12 +1829,13 @@ details[open] summary::before{content:"−"}
     <tr><th>Konsep</th><th>Rumus</th></tr>
     <tr><td>Massa jenis, tekanan</td><td class="m">ρ = <i>m</i>/<i>V</i> · <i>P</i> = <i>F</i>/<i>A</i></td></tr>
     <tr><td>Hidrostatis</td><td class="m"><i>P<sub>h</sub></i> = ρ<i>gh</i> · <i>P</i><sub>mutlak</sub> = <i>P</i>₀ + ρ<i>gh</i></td></tr>
+    <tr><td>Perbandingan titik A, B</td><td class="m"><i>P</i><sub>A</sub> : <i>P</i><sub>B</sub> = <i>h</i><sub>A</sub> : <i>h</i><sub>B</sub> (h dari permukaan, zat cair sama)</td></tr>
     <tr><td>Pipa U</td><td class="m">ρ₁<i>h</i>₁ = ρ₂<i>h</i>₂</td></tr>
     <tr><td>Pascal</td><td class="m"><i>F</i>₁/<i>A</i>₁ = <i>F</i>₂/<i>A</i>₂ · <i>F</i>₁/<i>d</i>₁² = <i>F</i>₂/<i>d</i>₂²</td></tr>
     <tr><td>Archimedes</td><td class="m"><i>F<sub>A</sub></i> = ρ<i><sub>f</sub> g V</i><sub>tercelup</sub> · <i>W</i>' = <i>W</i> − <i>F<sub>A</sub></i></td></tr>
     <tr><td>Terapung</td><td class="m"><i>V</i><sub>tercelup</sub>/<i>V</i> = ρ<sub>b</sub>/ρ<sub>f</sub></td></tr>
-    <tr><td>Tegangan permukaan, kapilaritas</td><td class="m">γ = <i>F</i>/<i>d</i> · <i>h</i> = 2γ cos θ/(ρ<i>gr</i>)</td></tr>
-    <tr><td>Stokes, kecepatan terminal</td><td class="m"><i>F<sub>s</sub></i> = 6πη<i>rv</i> · <i>v<sub>t</sub></i> = 2<i>r</i>²<i>g</i>(ρ<sub>b</sub> − ρ<sub>f</sub>)/(9η)</td></tr>
+    <tr><td>Tegangan permukaan, kapilaritas <span class="lk">di luar kisi-kisi</span></td><td class="m">γ = <i>F</i>/<i>d</i> · <i>h</i> = 2γ cos θ/(ρ<i>gr</i>)</td></tr>
+    <tr><td>Stokes, kecepatan terminal <span class="lk">di luar kisi-kisi</span></td><td class="m"><i>F<sub>s</sub></i> = 6πη<i>rv</i> · <i>v<sub>t</sub></i> = 2<i>r</i>²<i>g</i>(ρ<sub>b</sub> − ρ<sub>f</sub>)/(9η)</td></tr>
   </table></div>
 
   <h4 style="color:var(--b4)">Bab 4 · Fluida Dinamis</h4>
@@ -1597,6 +1844,7 @@ details[open] summary::before{content:"−"}
     <tr><td>Debit</td><td class="m"><i>Q</i> = <i>V</i>/<i>t</i> = <i>Av</i></td></tr>
     <tr><td>Kontinuitas</td><td class="m"><i>A</i>₁<i>v</i>₁ = <i>A</i>₂<i>v</i>₂ · <i>v</i>₁<i>d</i>₁² = <i>v</i>₂<i>d</i>₂²</td></tr>
     <tr><td>Bernoulli</td><td class="m"><i>P</i> + ½ρ<i>v</i>² + ρ<i>gh</i> = konstan</td></tr>
+    <tr><td>Bernoulli, tinggi sama</td><td class="m"><i>P</i> + ½ρ<i>v</i>² = konstan → cepat ↔ tekanan kecil</td></tr>
     <tr><td>Torricelli</td><td class="m"><i>v</i> = √(2<i>gh</i>) · <i>x</i> = 2√(<i>hH</i>)</td></tr>
     <tr><td>Venturimeter (tanpa manometer)</td><td class="m"><i>v</i>₁ = √(2<i>gh</i> / ((<i>A</i>₁/<i>A</i>₂)² − 1))</td></tr>
     <tr><td>Tabung pitot</td><td class="m"><i>v</i> = √(2ρ'<i>gh</i>/ρ)</td></tr>
@@ -1607,10 +1855,12 @@ details[open] summary::before{content:"−"}
   <div class="tbl t5"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
     <tr><td>Skala suhu</td><td class="m"><i>C</i> : <i>R</i> : (<i>F</i> − 32) : (<i>K</i> − 273) = 5 : 4 : 9 : 5</td></tr>
+    <tr><td>Termometer X</td><td class="m">(<i>X</i> − <i>X</i><sub>b</sub>)/(<i>X</i><sub>d</sub> − <i>X</i><sub>b</sub>) = <i>C</i>/100</td></tr>
     <tr><td>Pemuaian</td><td class="m">Δ<i>L</i> = <i>L</i>₀αΔ<i>T</i> · β = 2α · γ = 3α</td></tr>
     <tr><td>Kalor</td><td class="m"><i>Q</i> = <i>mc</i>Δ<i>T</i> · <i>Q</i> = <i>C</i>Δ<i>T</i> · <i>Q</i> = <i>mL</i> · <i>Q</i> = <i>Pt</i></td></tr>
     <tr><td>Asas Black</td><td class="m"><i>Q</i><sub>lepas</sub> = <i>Q</i><sub>terima</sub></td></tr>
-    <tr><td>Konduksi, konveksi, radiasi</td><td class="m"><i>H</i> = <i>kA</i>Δ<i>T</i>/<i>L</i> · <i>H</i> = <i>hA</i>Δ<i>T</i> · <i>P</i> = <i>e</i>σ<i>AT</i>⁴</td></tr>
+    <tr><td>Konduksi, konveksi, radiasi <span class="lk">konveksi &amp; radiasi di luar kisi-kisi</span></td><td class="m"><i>H</i> = <i>kA</i>Δ<i>T</i>/<i>L</i> · <i>H</i> = <i>hA</i>Δ<i>T</i> · <i>P</i> = <i>e</i>σ<i>AT</i>⁴</td></tr>
+    <tr><td>Suhu sambungan</td><td class="m"><i>k</i><sub>1</sub>(<i>T</i><sub>1</sub> − <i>T</i>) = <i>k</i><sub>2</sub>(<i>T</i> − <i>T</i><sub>2</sub>) (A dan L sama)</td></tr>
     <tr><td>Konstanta air</td><td>c air 4200 J/kg°C (1 kal/g°C) · c es 2100 (0,5) · L lebur 336.000 J/kg (80 kal/g) · L uap 2,26×10⁶ J/kg (540 kal/g)</td></tr>
   </table></div>
 </section>
@@ -1620,61 +1870,77 @@ details[open] summary::before{content:"−"}
   <div class="bab xl">
     <div class="k">Uji diri</div>
     <h2>Latihan Campuran (gaya soal ujian)</h2>
-    <p>Kerjakan dulu, baru ketuk soalnya untuk membuka pembahasan. Kalau salah, catat nomornya dan baca lagi subbab yang ditandai.</p>
+    <p>28 soal, semuanya mengikuti poin kisi-kisi. Kerjakan dulu, baru ketuk soalnya untuk membuka pembahasan. Kalau salah, catat nomornya dan baca lagi subbab yang ditandai.</p>
   </div>
 
   <details><summary><span class="pill p1">Bab 1</span>1. <span class="qtext">Gaya 20 N bekerja di ujung batang sepanjang 50 cm dengan sudut 53° terhadap batang (sin 53° = 0,8). Berapa momen gayanya terhadap ujung yang lain?</span></summary>
     <div class="body"><span class="m">τ = 0,5 × 20 × 0,8 = 8 N·m</span> → <b>8 N·m</b> <span class="muted">(1.2)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>2. <span class="qtext">Silinder pejal bermassa 4 kg dan berjari-jari 10 cm berputar 600 rpm. Berapa energi kinetik rotasinya?</span></summary>
-    <div class="body"><span class="m"><i>I</i> = ½ × 4 × 0,1² = 0,02 kg·m²</span>; <span class="m">ω = 600 × 2π/60 = 20π rad/s</span><br><span class="m"><i>E<sub>k</sub></i> = ½ × 0,02 × (20π)² = 4π² ≈ 39,5 J</span> <span class="muted">(1.1, 1.5)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>3. <span class="qtext">Bola berongga tipis menggelinding dari ketinggian 3 m. Berapa kecepatannya di dasar?</span></summary>
-    <div class="body"><span class="m"><i>v</i> = √(2 × 10 × 3 / (1 + ⅔)) = √(60 × 3/5) = √36 = 6 m/s</span> <span class="muted">(1.5)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>4. <span class="qtext">Piringan (I = 0,5 kg·m²) berputar 4 rad/s. Gumpalan tanah liat 0,5 kg jatuh dan menempel 1 m dari poros. Kecepatan sudut akhir?</span></summary>
-    <div class="body"><span class="m"><i>I</i>₂ = 0,5 + 0,5 × 1² = 1 kg·m²</span> → <span class="m">0,5 × 4 = 1 × ω₂ → ω₂ = 2 rad/s</span> <span class="muted">(1.6)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>5. <span class="qtext">Papan homogen 6 m, berat 200 N, ditopang di kedua ujungnya (A dan B). Anak seberat 400 N berdiri 1,5 m dari A. Gaya tumpu di A dan B?</span></summary>
+  <details><summary><span class="pill p1">Bab 1</span>2. <span class="qtext">Batang ringan AB panjang 3 m diputar pada poros O yang berjarak 1 m dari A. Gaya 20 N ke bawah di A, 15 N ke atas di tengah batang, dan 10 N ke bawah di B. Berapa momen gaya total terhadap O?</span></summary>
+    <div class="body"><span class="m">A (1 m kiri O, ke bawah): +20 × 1 = +20 N·m</span><br><span class="m">Tengah batang (0,5 m kanan O, ke atas): +15 × 0,5 = +7,5 N·m</span><br><span class="m">B (2 m kanan O, ke bawah): −10 × 2 = −20 N·m</span><br><span class="m">Στ = 20 + 7,5 − 20 = 7,5 N·m</span> → <b>7,5 N·m berlawanan jarum jam</b> <span class="muted">(1.2)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>3. <span class="qtext">Partikel 1 kg, 2 kg, dan 3 kg terletak di sumbu x pada x = 0, x = 1 m, dan x = 2 m (dihubungkan batang ringan). Hitung momen inersia sistem jika diputar pada sumbu yang melalui (a) partikel 2 kg, (b) partikel 1 kg.</span></summary>
+    <div class="body"><span class="m">(a) I = 1 × 1² + 2 × 0² + 3 × 1² = 4 kg·m²</span><br><span class="m">(b) I = 1 × 0² + 2 × 1² + 3 × 2² = 14 kg·m²</span> → <b>4 kg·m² dan 14 kg·m²</b> <span class="muted">(1.3 · sumbu beda, I beda)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>4. <span class="qtext">Papan homogen 6 m bermassa 30 kg ditumpu 2 m dari ujung kiri. Anak 50 kg duduk di ujung kiri. Di mana anak 25 kg harus duduk supaya papan setimbang?</span></summary>
+    <div class="body"><span class="m">Kiri tumpu: 500 × 2 = 1000 N·m</span><br><span class="m">Kanan tumpu: berat papan 300 N di tengah papan (1 m kanan tumpu) → 300 N·m, ditambah anak 250x</span><br><span class="m">300 + 250x = 1000 → x = 2,8 m</span> → <b>2,8 m di kanan titik tumpu</b> <span class="muted">(1.7 · jangan lupa berat papan)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>5. <span class="qtext">Bola pejal A dan B berputar dengan kecepatan sudut sama. Massa A dua kali massa B, sedangkan jari-jari B dua kali jari-jari A. Berapa perbandingan momentum sudut A dan B?</span></summary>
+    <div class="body"><span class="m">L ∝ m R² (ω dan k sama)</span><br><span class="m">L<sub>A</sub> : L<sub>B</sub> = (2m × R²) : (m × 4R²) = 2 : 4</span> → <b>1 : 2</b> <span class="muted">(1.6)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>6. <span class="qtext">Penari balet berputar 3 putaran/s dengan tangan dilipat (I = 2 kg·m²). Ia lalu merentangkan tangannya sehingga I = 3 kg·m². Berapa putaran per detik sekarang, dan kenapa berubah?</span></summary>
+    <div class="body"><span class="m">I₁ω₁ = I₂ω₂ → 2 × 3 = 3 × f₂ → f₂ = 2 putaran/s</span><br>Tangan direntangkan → massa menjauh dari sumbu → I membesar. Momentum sudut kekal, jadi kecepatan putarnya mengecil. → <b>2 putaran/s</b> <span class="muted">(1.6)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>7. <span class="qtext">Kenapa pemain akrobat yang berjalan di atas tali membawa tongkat panjang yang ujungnya melengkung ke bawah?</span></summary>
+    <div class="body">(1) Tongkat panjang memperbesar <b>momen inersia</b>, sehingga saat ada gangguan percepatan sudut α = τ/I kecil. Badan miring pelan dan pemain sempat mengoreksi. (2) Ujung yang melengkung ke bawah <b>menurunkan titik berat</b> gabungan sampai dekat atau di bawah tali, sehingga kesetimbangannya <b>stabil</b>: saat miring, beratnya menarik kembali ke posisi tegak. <span class="muted">(1.9)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>8. <span class="qtext">Papan homogen 6 m, berat 200 N, ditopang di kedua ujungnya (A dan B). Anak seberat 400 N berdiri 1,5 m dari A. Gaya tumpu di A dan B?</span></summary>
     <div class="body">Poros di A: <span class="m"><i>N<sub>B</sub></i> · 6 = 200 · 3 + 400 · 1,5 = 1200 → <i>N<sub>B</sub></i> = 200 N</span><br><span class="m"><i>N<sub>A</sub></i> = 600 − 200 = 400 N</span> <span class="muted">(1.7)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>6. <span class="qtext">Kawat panjang 1 m, diameter 2 mm, ditarik gaya 314 N sehingga bertambah 0,5 mm. Hitung modulus Young-nya (π = 3,14).</span></summary>
-    <div class="body"><span class="m"><i>A</i> = π(10⁻³)² = 3,14×10⁻⁶ m²</span> → <span class="m">σ = 314/3,14×10⁻⁶ = 10⁸ Pa</span><br><span class="m"><i>e</i> = 0,5×10⁻³/1 = 5×10⁻⁴</span> → <span class="m"><i>E</i> = 10⁸/5×10⁻⁴ = 2×10¹¹ Pa</span> <span class="muted">(2.1)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>7. <span class="qtext">Dua pegas masing-masing 200 N/m disusun seri dan digantungi beban 1 kg. Berapa pertambahan panjang dan energi potensialnya?</span></summary>
+  <details><summary><span class="pill p2">Bab 2</span>9. <span class="qtext">Dua pegas masing-masing 200 N/m disusun seri dan digantungi beban 1 kg. Berapa pertambahan panjang dan energi potensialnya?</span></summary>
     <div class="body"><span class="m"><i>k<sub>s</sub></i> = 200/2 = 100 N/m</span> → <span class="m">Δ<i>x</i> = 10/100 = 0,1 m</span> → <span class="m"><i>E<sub>p</sub></i> = ½ × 100 × 0,1² = 0,5 J</span> <span class="muted">(2.2, 2.3)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>8. <span class="qtext">Benda bergetar harmonik dengan amplitudo 10 cm dan frekuensi 2 Hz. Berapa kecepatannya saat simpangan 6 cm?</span></summary>
-    <div class="body"><span class="m">ω = 2π × 2 = 4π rad/s</span> → <span class="m"><i>v</i> = 4π√(10² − 6²) = 4π × 8 = 32π cm/s ≈ 1 m/s</span> <span class="muted">(2.4)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>9. <span class="qtext">Bandul berperiode 2 s. Panjang talinya dijadikan ¼ semula, dan massa bebannya digandakan. Berapa periodenya sekarang?</span></summary>
-    <div class="body">Massa tidak berpengaruh. <span class="m"><i>T</i> = 2 × √(¼) = 1 s</span> <span class="muted">(2.5)</span></div></details>
-  <details><summary><span class="pill p3">Bab 3</span>10. <span class="qtext">Di kedalaman berapa di bawah permukaan laut tekanan mutlaknya 3×10⁵ Pa? (ρ = 1000 kg/m³, P₀ = 10⁵ Pa)</span></summary>
+  <details><summary><span class="pill p2">Bab 2</span>10. <span class="qtext">Tiga pegas identik (k = 200 N/m) disusun paralel lalu digantungi beban 6 kg. Hitung pertambahan panjang dan energi potensial susunan pegas.</span></summary>
+    <div class="body"><span class="m">k<sub>p</sub> = 3 × 200 = 600 N/m</span><br><span class="m">Δx = 60/600 = 0,1 m</span><br><span class="m">E<sub>p</sub> = ½ × 600 × 0,1² = 3 J</span> → <b>10 cm, 3 J</b> <span class="muted">(2.3)</span></div></details>
+  <details><summary><span class="pill p2">Bab 2</span>11. <span class="qtext">Pegas (k = 800 N/m) bertambah panjang 2 cm. Setelah beban ditambah, pertambahannya menjadi 5 cm. Berapa tambahan energi potensial pegas?</span></summary>
+    <div class="body"><span class="m">ΔE<sub>p</sub> = ½ × 800 × (0,05² − 0,02²) = 400 × 0,0021 = 0,84 J</span> → <b>0,84 J</b> <span class="muted">(2.2 · bukan ½k(0,03)²)</span></div></details>
+  <details><summary><span class="pill p3">Bab 3</span>12. <span class="qtext">Kolam sedalam 2 m penuh air. Titik A berada 0,5 m di atas dasar, titik B 1,5 m di atas dasar. Tentukan perbandingan tekanan hidrostatis di A dan B.</span></summary>
+    <div class="body"><span class="m">h<sub>A</sub> = 2 − 0,5 = 1,5 m; h<sub>B</sub> = 2 − 1,5 = 0,5 m</span><br><span class="m">P<sub>A</sub> : P<sub>B</sub> = 1,5 : 0,5</span> → <b>3 : 1</b> <span class="muted">(3.2 · h diukur dari permukaan)</span></div></details>
+  <details><summary><span class="pill p3">Bab 3</span>13. <span class="qtext">Pipa U berisi raksa (ρ = 13.600 kg/m³). Kaki kiri diisi air setinggi 27,2 cm. Berapa tinggi raksa di kaki kanan (diukur dari garis batas) dan selisih tinggi permukaan air dan raksa?</span></summary>
+    <div class="body"><span class="m">ρ<sub>air</sub>h<sub>air</sub> = ρ<sub>raksa</sub>h<sub>raksa</sub> → 1000 × 27,2 = 13.600 × h → h = 2 cm</span><br><span class="m">Selisih permukaan = 27,2 − 2 = 25,2 cm</span> → <b>2 cm; selisih 25,2 cm</b> <span class="muted">(3.2)</span></div></details>
+  <details><summary><span class="pill p3">Bab 3</span>14. <span class="qtext">Di kedalaman berapa di bawah permukaan laut tekanan mutlaknya 3×10⁵ Pa? (ρ = 1000 kg/m³, P₀ = 10⁵ Pa)</span></summary>
     <div class="body"><span class="m">ρ<i>gh</i> = 3×10⁵ − 10⁵ = 2×10⁵</span> → <span class="m"><i>h</i> = 2×10⁵/10⁴ = 20 m</span> <span class="muted">(3.2 · jebakan: jangan lupa kurangi P₀)</span></div></details>
-  <details><summary><span class="pill p3">Bab 3</span>11. <span class="qtext">Penghisap kecil dongkrak luasnya 10 cm², penghisap besar 1000 cm². Berapa gaya minimal untuk mengangkat mobil 15.000 N?</span></summary>
+  <details><summary><span class="pill p3">Bab 3</span>15. <span class="qtext">Penghisap kecil dongkrak luasnya 10 cm², penghisap besar 1000 cm². Berapa gaya minimal untuk mengangkat mobil 15.000 N?</span></summary>
     <div class="body"><span class="m"><i>F</i>₁ = 15.000 × 10/1000 = 150 N</span> <span class="muted">(3.3)</span></div></details>
-  <details><summary><span class="pill p3">Bab 3</span>12. <span class="qtext">Benda bervolume 0,002 m³ dan bermassa 1,5 kg dimasukkan ke air. Terapung, melayang, atau tenggelam? Berapa volume yang tercelup?</span></summary>
+  <details><summary><span class="pill p3">Bab 3</span>16. <span class="qtext">Rem hidrolik: gaya 50 N diberikan pada piston master seluas 2 cm². Supaya kampas rem ditekan dengan gaya 400 N, berapa luas piston di roda?</span></summary>
+    <div class="body"><span class="m">A₂ = A₁ × F₂/F₁ = 2 × 400/50 = 16 cm²</span> → <b>16 cm²</b> <span class="muted">(3.3)</span></div></details>
+  <details><summary><span class="pill p3">Bab 3</span>17. <span class="qtext">Benda bervolume 0,002 m³ dan bermassa 1,5 kg dimasukkan ke air. Terapung, melayang, atau tenggelam? Berapa volume yang tercelup?</span></summary>
     <div class="body"><span class="m">ρ = 1,5/0,002 = 750 kg/m³ &lt; 1000</span> → <b>terapung</b>. Bagian tercelup = 750/1000 = 75% → <span class="m"><i>V</i> = 1,5×10⁻³ m³</span> <span class="muted">(3.4)</span></div></details>
-  <details><summary><span class="pill p4">Bab 4</span>13. <span class="qtext">Pipa mendatar, luas penampang 10 cm² dan 5 cm². Kecepatan air di bagian besar 3 m/s. Berapa beda tekanan kedua bagian?</span></summary>
+  <details><summary><span class="pill p4">Bab 4</span>18. <span class="qtext">Keran berpenampang 2 cm² mengalirkan air dengan kecepatan 2,5 m/s. Berapa lama waktu untuk mengisi bak 200 liter?</span></summary>
+    <div class="body"><span class="m">Q = 2×10⁻⁴ × 2,5 = 5×10⁻⁴ m³/s = 0,5 L/s</span><br><span class="m">t = 200/0,5 = 400 s</span> → <b>6 menit 40 detik</b> <span class="muted">(4.1)</span></div></details>
+  <details><summary><span class="pill p4">Bab 4</span>19. <span class="qtext">Pipa mendatar, luas penampang 10 cm² dan 5 cm². Kecepatan air di bagian besar 3 m/s. Berapa beda tekanan kedua bagian?</span></summary>
     <div class="body"><span class="m"><i>v</i>₂ = 3 × 10/5 = 6 m/s</span> → <span class="m">Δ<i>P</i> = ½ × 1000 × (36 − 9) = 13.500 Pa</span> <span class="muted">(4.2, 4.3)</span></div></details>
-  <details><summary><span class="pill p4">Bab 4</span>14. <span class="qtext">Tangki terbuka punya lubang 5 m di bawah permukaan air dan 1,8 m di atas tanah. Hitung kecepatan pancaran dan jarak jatuhnya air.</span></summary>
+  <details><summary><span class="pill p4">Bab 4</span>20. <span class="qtext">Tangki terbuka punya lubang 5 m di bawah permukaan air dan 1,8 m di atas tanah. Hitung kecepatan pancaran dan jarak jatuhnya air.</span></summary>
     <div class="body"><span class="m"><i>v</i> = √(2 × 10 × 5) = 10 m/s</span>; <span class="m"><i>x</i> = 2√(5 × 1,8) = 2 × 3 = 6 m</span> <span class="muted">(4.4)</span></div></details>
-  <details><summary><span class="pill p4">Bab 4</span>15. <span class="qtext">Kenapa penyemprot nyamuk bisa menyedot cairan dari tabungnya?</span></summary>
+  <details><summary><span class="pill p4">Bab 4</span>21. <span class="qtext">Jelaskan kenapa burung bisa terangkat saat terbang, dihubungkan dengan prinsip Bernoulli.</span></summary>
+    <div class="body">Penampang sayap burung berbentuk <b>airfoil</b> (atas melengkung, bawah datar). Udara di atas sayap bergerak lebih cepat daripada di bawah. Menurut Bernoulli (ketinggian sama: P + ½ρv² konstan), kecepatan besar → tekanan kecil. Tekanan di bawah sayap lebih besar, sehingga ada <b>gaya angkat</b> ke atas. Kepakan sayap memberi gaya dorong supaya udara terus mengalir cepat melewati sayap. <span class="muted">(4.3, 4.6)</span></div></details>
+  <details><summary><span class="pill p4">Bab 4</span>22. <span class="qtext">Kenapa penyemprot nyamuk bisa menyedot cairan dari tabungnya?</span></summary>
     <div class="body">Saat dipompa, udara mengalir cepat melewati ujung atas pipa. Menurut Bernoulli, kecepatan besar → tekanan kecil. Tekanan di atas pipa jadi lebih kecil dari tekanan udara di permukaan cairan, sehingga cairan terdorong naik lalu tersembur. <span class="muted">(4.6)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>16. <span class="qtext">2 kg air dipanaskan dari 20°C sampai 70°C dengan pemanas 1000 W. Berapa lama waktunya? (c = 4200 J/kg°C)</span></summary>
-    <div class="body"><span class="m"><i>Q</i> = 2 × 4200 × 50 = 420.000 J</span> → <span class="m"><i>t</i> = <i>Q</i>/<i>P</i> = 420 s = 7 menit</span> <span class="muted">(5.3)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>17. <span class="qtext">50 g es 0°C dimasukkan ke 200 g air 30°C. Berapa suhu akhirnya? (L = 80 kal/g, c air = 1 kal/g°C)</span></summary>
+  <details><summary><span class="pill p5">Bab 5</span>23. <span class="qtext">Termometer X menunjukkan 20°X saat es mencair dan 220°X saat air mendidih. Berapa °X untuk suhu 30°C?</span></summary>
+    <div class="body"><span class="m">(X − 20)/(220 − 20) = 30/100 → X − 20 = 60 → X = 80</span> → <b>80°X</b> <span class="muted">(5.1)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>24. <span class="qtext">Pemanas 400 W meleburkan seluruh 200 g es bersuhu 0°C dalam 168 s. Berapa kalor lebur es?</span></summary>
+    <div class="body"><span class="m">Q = 400 × 168 = 67.200 J</span><br><span class="m">L = 67.200/0,2 = 336.000 J/kg</span> → <b>3,36×10⁵ J/kg</b> <span class="muted">(5.3)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>25. <span class="qtext">50 g es 0°C dimasukkan ke 200 g air 30°C. Berapa suhu akhirnya? (L = 80 kal/g, c air = 1 kal/g°C)</span></summary>
     <div class="body">Cek: lebur semua es butuh 50 × 80 = 4.000 kal; air bisa melepas 200 × 30 = 6.000 kal → es melebur semua.<br>
       <span class="m">4.000 + 50<i>T</i> = 200(30 − <i>T</i>) → 250<i>T</i> = 2.000 → <i>T</i> = 8°C</span> <span class="muted">(5.4)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>18. <span class="qtext">Batang P dan Q berukuran sama disambung. Konduktivitas P tiga kali Q. Ujung bebas P 90°C, ujung bebas Q 10°C. Suhu sambungan?</span></summary>
+  <details><summary><span class="pill p5">Bab 5</span>26. <span class="qtext">Batang P dan Q berukuran sama disambung. Konduktivitas P tiga kali Q. Ujung bebas P 90°C, ujung bebas Q 10°C. Suhu sambungan?</span></summary>
     <div class="body"><span class="m">3(90 − <i>T</i>) = <i>T</i> − 10 → 270 − 3<i>T</i> = <i>T</i> − 10 → 4<i>T</i> = 280 → <i>T</i> = 70°C</span> <span class="muted">(5.5)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>19. <span class="qtext">Suhu sebuah benda naik dari 127°C menjadi 527°C. Daya radiasinya jadi berapa kali?</span></summary>
-    <div class="body"><span class="m">400 K → 800 K → (800/400)⁴ = 16 kali</span> <span class="muted">(5.5 · wajib kelvin)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>20. <span class="qtext">Pelat logam seluas 100 cm² (α = 2×10⁻⁵ /°C) dipanaskan sehingga suhunya naik 50°C. Berapa pertambahan luasnya?</span></summary>
-    <div class="body"><span class="m">β = 2α = 4×10⁻⁵</span> → <span class="m">Δ<i>A</i> = 100 × 4×10⁻⁵ × 50 = 0,2 cm²</span> <span class="muted">(5.2)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>27. <span class="qtext">Pada sebuah batang logam, beda suhu kedua ujungnya dijadikan 2 kali, luas penampangnya 3 kali, dan panjangnya 4 kali semula. Laju kalornya menjadi berapa kali?</span></summary>
+    <div class="body"><span class="m">H ∝ A ΔT / L → (3 × 2)/4 = 1,5</span> → <b>1,5 kali</b> <span class="muted">(5.5)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>28. <span class="qtext">Kubus aluminium (α = 2,4×10⁻⁵ /°C) bervolume 1000 cm³ dipanaskan dari 20°C sampai 70°C. Berapa pertambahan volumenya?</span></summary>
+    <div class="body"><span class="m">γ = 3α = 7,2×10⁻⁵ /°C</span><br><span class="m">ΔV = 1000 × 7,2×10⁻⁵ × 50 = 3,6 cm³</span> → <b>3,6 cm³</b> <span class="muted">(5.2, 5.5)</span></div></details>
 
   <div class="box tip" style="margin-top:28px"><span class="lbl">Strategi di ruang ujian</span>
     <ul class="check">
-      <li>Tulis dulu semua yang diketahui <b>dalam satuan SI</b> (m, kg, s, K untuk radiasi).</li>
-      <li>Kenali kata kunci: "menggelinding" → (1+k), "diameter" → kuadratkan, "tekanan mutlak" → + P₀, "melewati 0°C" → pecah per tahap.</li>
-      <li>Soal perbandingan (bandul, pegas, radiasi, kapiler): tulis dalam bentuk rasio, konstanta langsung hilang.</li>
+      <li>Tulis dulu semua yang diketahui <b>dalam satuan SI</b> (m, kg, s, m², m³).</li>
+      <li>Kenali kata kunci: "jarak dari dasar" → ubah jadi kedalaman dari permukaan, "diameter" → kuadratkan, "tekanan mutlak" → + P₀, "melewati 0°C" → pecah per tahap.</li>
+      <li>Soal perbandingan (tekanan titik A–B, momentum sudut, laju kalor): tulis dalam bentuk rasio, konstanta langsung hilang.</li>
       <li>Selesai menghitung, <b>cek logika</b>: apakah arahnya masuk akal? Gaya tumpu yang dekat beban lebih besar? Air di pipa sempit lebih cepat?</li>
       <li>Kerjakan soal yang paling yakin dulu, tandai yang ragu, kembali di akhir.</li>
     </ul>
   </div>
-  <p class="foot">Rangkuman ini disusun untuk persiapan ujian akhir semester Fisika kelas 11. Kalau ada simbol atau istilah yang berbeda dari buku atau catatan gurumu, ikuti versi gurumu. Semangat, kejar 100!</p>
+  <p class="foot">Rangkuman ini disusun untuk persiapan ASAS Fisika kelas 11 sesuai kisi-kisi dari guru. Kalau ada simbol atau istilah yang berbeda dari buku atau catatan gurumu, ikuti versi gurumu. Semangat, kejar 100!</p>
 </section>
 </main>
 <script>
