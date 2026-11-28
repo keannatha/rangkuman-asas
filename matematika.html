@@ -93,7 +93,8 @@ li{margin:4px 0}
 .fr>span:last-child{padding:.05em .2em 0}
 .sq{white-space:nowrap}
 .sq::before{content:"√"; padding-right:.04em}
-.sq>span{border-top:1.3px solid currentColor; padding:0 .12em}
+.sq>span{display:inline-block; border-top:1.3px solid currentColor; padding:.12em .12em 0; line-height:1.15}
+.sq:has(.fr)::before{font-size:2em; line-height:0; vertical-align:-.28em; font-weight:300}
 sub,sup{font-size:.72em; line-height:0}
 
 /* boxes */

@@ -83,7 +83,8 @@ li{margin:4px 0}
 .fr>span:last-child{padding:.05em .2em 0}
 .sq{white-space:nowrap}
 .sq::before{content:"√"; padding-right:.04em}
-.sq>span{border-top:1.3px solid currentColor; padding:0 .12em}
+.sq>span{display:inline-block; border-top:1.3px solid currentColor; padding:.12em .12em 0; line-height:1.15}
+.sq:has(.fr)::before{font-size:2em; line-height:0; vertical-align:-.28em; font-weight:300}
 sub,sup{font-size:.72em; line-height:0}
 
 .rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
@@ -245,7 +246,7 @@ details[open] summary::before{content:"−"}
     <a class="m3" href="#bab3"><b>Bab 3 · Fluida Statis</b><span>Tekanan hidrostatis titik A–B, pipa U, Pascal (dongkrak &amp; rem), Archimedes.</span></a>
     <a class="m4" href="#bab4"><b>Bab 4 · Fluida Dinamis</b><span>Debit, kontinuitas, Bernoulli, Torricelli, venturimeter, sayap pesawat &amp; burung.</span></a>
     <a class="m5" href="#bab5"><b>Bab 5 · Kalor</b><span>Skala termometer, kalor lebur &amp; uap, Asas Black, konduksi (suhu sambungan), muai volume.</span></a>
-    <a class="m6" href="#rumus"><b>Rumus &amp; Latihan</b><span>Lembar rumus semua bab + 28 soal sesuai kisi-kisi, lengkap dengan pembahasan.</span></a>
+    <a class="m6" href="#rumus"><b>Rumus &amp; Latihan</b><span>Lembar rumus semua bab + 30 soal sesuai kisi-kisi, lengkap dengan pembahasan.</span></a>
   </div>
 
   <div class="box tip kisi" id="kisi"><span class="lbl">Kisi-kisi ASAS Fisika XI dari guru</span>
@@ -333,15 +334,19 @@ details[open] summary::before{content:"−"}
   </div>
 
   <div class="ex"><div class="q"><b class="n">Contoh 1</b> Kunci inggris panjang 25 cm. Gaya 40 N bekerja di ujungnya, membentuk sudut 30° terhadap gagang. Berapa momen gayanya?</div>
-    <div class="vis"><svg viewBox="0 0 520 130" class="fig" role="img" aria-label="Kunci inggris dengan gaya membentuk sudut 30 derajat">
-<polygon points="62,90 71,74 89,74 98,90 89,106 71,106" class="f1s s1 w2"/><circle cx="80" cy="90" r="4" class="fi"/>
-<text x="80" y="66" text-anchor="middle" class="sm mu">poros</text>
-<line x1="98" y1="90" x2="330" y2="90" class="si w4"/>
-<line x1="330" y1="90" x2="400" y2="90" class="smu w1 dash"/>
-<line x1="330" y1="90" x2="416" y2="40" class="s3 w3" marker-end="url(#ar)"/>
-<text x="424" y="42" class="sm c3 bd">F = 40 N</text>
-<path d="M370,90 A40,40 0 0 0 364.6,70" class="si w1 nf"/><text x="374" y="82" class="sm">30°</text>
-<line x1="80" y1="118" x2="330" y2="118" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="205.0" y="112" text-anchor="middle" class="sm mu">r = 25 cm = 0,25 m</text></svg></div>
+    <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Kunci inggris dengan gaya membentuk sudut 30 derajat">
+<circle cx="84" cy="90" r="27" class="f1s s1 w2"/>
+<rect x="104" y="81" width="232" height="18" rx="9" class="f1s s1 w2"/>
+<rect x="96" y="83" width="16" height="14" class="f1s"/>
+<rect x="150" y="86" width="150" height="8" rx="4" class="nf s1 w1"/>
+<rect x="50" y="79" width="34" height="22" class="fp"/>
+<polygon points="69,90 74.5,80.5 85.5,80.5 91,90 85.5,99.5 74.5,99.5" class="fm"/><circle cx="80" cy="90" r="4" class="fi"/>
+<text x="80" y="54" text-anchor="middle" class="sm mu">poros (baut)</text>
+<line x1="330" y1="90" x2="410" y2="90" class="smu w1 dash"/>
+<line x1="330" y1="90" x2="418" y2="39" class="s3 w3" marker-end="url(#ar)"/>
+<text x="426" y="42" class="sm c3 bd">F = 40 N</text>
+<path d="M372,90 A42,42 0 0 0 366.4,69" class="si w1 nf"/><text x="378" y="82" class="sm">30°</text>
+<line x1="80" y1="126" x2="330" y2="126" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="205" y="120" text-anchor="middle" class="sm mu">r = 25 cm = 0,25 m</text></svg></div>
     <div class="a"><span class="m">τ = <i>rF</i> sin θ = 0,25 × 40 × sin 30° = 0,25 × 40 × ½ = 5 N·m</span><br><span class="ans">τ = 5 N·m</span></div></div>
   <div class="ex"><div class="q"><b class="n">Contoh 2</b> Batang AB panjang 4 m (massa diabaikan), poros di A. Gaya 30 N ke atas bekerja di tengah batang, dan gaya 20 N ke bawah di ujung B. Hitung resultan momen gaya terhadap A.</div>
     <div class="vis"><svg viewBox="0 0 520 160" class="fig" role="img" aria-label="Batang dengan dua gaya">
@@ -520,16 +525,14 @@ details[open] summary::before{content:"−"}
   <div class="rumus"><div class="big"><i>I</i>₁ ω₁ = <i>I</i>₂ ω₂</div><div class="cap">berlaku kalau tidak ada torsi luar</div></div>
   <p>Penari balet berputar dengan tangan terentang, lalu menarik tangan ke dada → <i>I</i> mengecil → ω membesar (putarannya makin cepat). Sama dengan peloncat indah yang meringkukkan badan saat salto.</p>
   <div class="ex"><div class="q"><b class="n">Contoh 9</b> Penari berputar dengan momen inersia 4 kg·m² dan kecepatan sudut 2 rad/s. Saat tangannya dilipat, momen inersianya jadi 1,6 kg·m². Berapa kecepatan sudutnya sekarang?</div>
-    <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Penari memutar badan">
-<path d="M88,34 A46,30 0 0 1 172,34" class="s1 w2 nf" marker-end="url(#ab)"/>
-<line x1="60" y1="70" x2="200" y2="70" class="s1 w4"/><circle cx="60" cy="70" r="5" class="f1"/><circle cx="200" cy="70" r="5" class="f1"/>
-<circle cx="130" cy="70" r="14" class="f1"/>
-<text x="130" y="112" text-anchor="middle" class="sm bd">tangan terentang</text><text x="130" y="130" text-anchor="middle" class="sm">I = 4 kg·m², ω = 2 rad/s</text>
-<line x1="232" y1="70" x2="296" y2="70" class="si w2" marker-end="url(#ai)"/><text x="264" y="58" text-anchor="middle" class="sm mu">tarik tangan</text>
-<path d="M362,44 A30,24 0 0 1 418,44" class="s1 w2 nf" marker-end="url(#ab)"/>
-<line x1="364" y1="70" x2="416" y2="70" class="s1 w4"/><circle cx="364" cy="70" r="5" class="f1"/><circle cx="416" cy="70" r="5" class="f1"/>
-<circle cx="390" cy="70" r="14" class="f1"/>
-<text x="390" y="122" text-anchor="middle" class="sm bd">tangan dilipat: lebih cepat</text><text x="390" y="138" text-anchor="middle" class="sm">I = 1,6 kg·m², ω = ?</text></svg></div>
+    <div class="vis"><svg viewBox="0 0 520 178" class="fig" role="img" aria-label="Penari memutar badan">
+<line x1="130" y1="6" x2="130" y2="134" class="sw w1 dash"/><path d="M92,92 A38,9 0 0 0 168,92" class="s1 w2 nf" marker-end="url(#ab)"/><path d="M123,44 L74,42 M137,44 L186,42" class="si w3 nf" style="stroke-linecap:round"/><circle cx="72" cy="42" r="3.5" class="fi"/><circle cx="188" cy="42" r="3.5" class="fi"/><circle cx="130" cy="30" r="8" class="fi"/><path d="M123,40 L137,40 L135,70 L125,70 Z" class="fi"/><path d="M104,78 Q130,62 156,78 Q130,84 104,78 Z" class="f5s s5 w2"/><path d="M130,78 L130,124" class="si w3 nf" style="stroke-linecap:round"/><path d="M130,80 L144,96 L132,106" class="si w3 nf" style="stroke-linecap:round;stroke-linejoin:round"/>
+<text x="130" y="154" text-anchor="middle" class="sm bd">tangan terentang: I besar</text><text x="130" y="172" text-anchor="middle" class="sm">I = 4 kg·m², ω = 2 rad/s</text>
+<line x1="226" y1="70" x2="290" y2="70" class="si w2" marker-end="url(#ai)"/><text x="258" y="58" text-anchor="middle" class="sm mu">tarik tangan</text>
+<text x="258" y="90" text-anchor="middle" class="sm mu">L tetap</text>
+<line x1="390" y1="6" x2="390" y2="134" class="sw w1 dash"/><path d="M352,92 A38,9 0 0 0 428,92" class="s1 w2 nf" marker-end="url(#ab)"/><path d="M383,44 Q368,22 387,12 M397,44 Q412,22 393,12" class="si w3 nf" style="stroke-linecap:round"/><circle cx="390" cy="30" r="8" class="fi"/><path d="M383,40 L397,40 L395,70 L385,70 Z" class="fi"/><path d="M364,78 Q390,62 416,78 Q390,84 364,78 Z" class="f5s s5 w2"/><path d="M390,78 L390,124" class="si w3 nf" style="stroke-linecap:round"/><path d="M390,80 L404,96 L392,106" class="si w3 nf" style="stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M352,92 A38,9 0 0 0 428,92" class="s1 w3 nf" marker-end="url(#ab)"/>
+<text x="390" y="154" text-anchor="middle" class="sm bd">tangan dirapatkan: I kecil, lebih cepat</text><text x="390" y="172" text-anchor="middle" class="sm">I = 1,6 kg·m², ω = ?</text></svg></div>
     <div class="a"><span class="m">4 × 2 = 1,6 × ω₂ → ω₂ = 8 / 1,6 = 5 rad/s</span><br><span class="ans">ω₂ = 5 rad/s</span></div></div>
   <div class="box why"><span class="lbl">Kok energinya naik?</span>
     <p>E<sub>k</sub> awal = ½·4·2² = 8 J, E<sub>k</sub> akhir = ½·1,6·5² = 20 J. Tambahan 12 J itu berasal dari <b>usaha otot penari</b> saat menarik tangannya ke dalam. Jadi yang kekal adalah <b>momentum sudut</b>, bukan energi kinetik rotasi.</p>
@@ -679,15 +682,15 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
   <figure>
-    <svg viewBox="0 0 520 215" class="fig" role="img" aria-label="Pemain akrobat di atas tali membawa tongkat panjang">
+    <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Pemain akrobat di atas tali membawa tongkat panjang">
 <line x1="10" y1="160" x2="510" y2="160" class="smu w3"/>
 <line x1="252" y1="160" x2="258" y2="128" class="si w3"/><line x1="268" y1="160" x2="262" y2="128" class="si w3"/>
 <line x1="260" y1="128" x2="260" y2="86" class="si w4"/><circle cx="260" cy="73" r="10" class="fi"/>
 <line x1="260" y1="96" x2="225" y2="112" class="si w2"/><line x1="260" y1="96" x2="295" y2="112" class="si w2"/>
-<path d="M90,150 Q260,74 430,150" class="s3 w3 nf"/>
-<circle cx="90" cy="152" r="8" class="f3"/><circle cx="430" cy="152" r="8" class="f3"/>
-<circle cx="260" cy="172" r="7" class="nf s2 w2"/><line x1="253" y1="172" x2="267" y2="172" class="s2 w2"/><line x1="260" y1="165" x2="260" y2="179" class="s2 w2"/>
-<text x="260" y="200" text-anchor="middle" class="bd c2">titik berat gabungan turun (dekat/di bawah tali)</text>
+<path d="M70,206 Q260,18 450,206" class="s3 w3 nf"/>
+<circle cx="70" cy="210" r="10" class="f3"/><circle cx="450" cy="210" r="10" class="f3"/><text x="70" y="238" text-anchor="middle" class="sm mu">beban</text><text x="450" y="238" text-anchor="middle" class="sm mu">beban</text>
+<circle cx="260" cy="182" r="7" class="nf s2 w2"/><line x1="253" y1="182" x2="267" y2="182" class="s2 w2"/><line x1="260" y1="175" x2="260" y2="189" class="s2 w2"/>
+<text x="260" y="212" text-anchor="middle" class="bd c2">titik berat gabungan</text><text x="260" y="230" text-anchor="middle" class="sm c2">di bawah tali → stabil</text>
 <text x="14" y="24" class="bd">Tongkat panjang</text>
 <text x="14" y="42">→ momen inersia besar</text>
 <text x="14" y="60">→ miring pelan, sempat dikoreksi</text>
@@ -695,7 +698,7 @@ details[open] summary::before{content:"−"}
 <text x="506" y="42" text-anchor="end">→ titik berat turun</text>
 <text x="506" y="60" text-anchor="end">→ lebih stabil</text>
 <text x="20" y="152" class="sm mu">tali</text></svg>
-    <figcaption>Gambar 1.6 · Pemain akrobat tali memakai tongkat panjang untuk dua hal: memperbesar momen inersia dan menurunkan titik berat.</figcaption>
+    <figcaption>Gambar 1.6 · Pemain akrobat tali memakai tongkat panjang untuk dua hal: memperbesar momen inersia dan menurunkan titik berat. Ujung tongkat yang melengkung dan berbeban berada di bawah tali, sehingga titik berat gabungan bisa turun sampai di bawah tali.</figcaption>
   </figure>
   <div class="box tip"><span class="lbl">Analisis pemain sirkus (pasti ditanya!)</span>
     <ol>
@@ -793,6 +796,21 @@ details[open] summary::before{content:"−"}
   </div>
 
   <div class="ex"><div class="q"><b class="n">Contoh 3</b> Pegas dengan k = 400 N/m mula-mula bertambah panjang 5 cm. Bebannya ditambah sehingga pertambahan panjangnya menjadi 10 cm. Berapa tambahan energi potensial pegas?</div>
+    <div class="vis"><svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Grafik gaya pegas terhadap pertambahan panjang dan luas energi">
+<polygon points="60,190 210,190 210,115" class="f1s"/>
+<polygon points="210,190 360,190 360,40 210,115" class="f2s"/>
+<line x1="60" y1="190" x2="400" y2="190" class="si w2" marker-end="url(#ai)"/><line x1="60" y1="190" x2="60" y2="20" class="si w2" marker-end="url(#ai)"/>
+<line x1="60" y1="190" x2="390" y2="25" class="s1 w3"/>
+<line x1="210" y1="190" x2="210" y2="115" class="smu w1 dash"/><line x1="360" y1="190" x2="360" y2="40" class="smu w1 dash"/>
+<line x1="60" y1="115" x2="210" y2="115" class="smu w1 dash"/><line x1="60" y1="40" x2="360" y2="40" class="smu w1 dash"/>
+<text x="210" y="208" text-anchor="middle" class="sm">5 cm</text><text x="360" y="208" text-anchor="middle" class="sm">10 cm</text><text x="400" y="208" text-anchor="end" class="sm mu">Δx</text>
+<text x="54" y="119" text-anchor="end" class="sm">20 N</text><text x="54" y="44" text-anchor="end" class="sm">40 N</text><text x="66" y="24" class="sm mu">F</text>
+<text x="160" y="178" text-anchor="middle" class="sm bd c1">0,5 J</text>
+<text x="285" y="160" text-anchor="middle" class="bd c2">ΔE<tspan baseline-shift="sub" font-size="9">p</tspan> = 1,5 J</text>
+<text x="285" y="178" text-anchor="middle" class="sm c2">luas trapesium</text>
+<text x="408" y="64" class="sm bd">F = kΔx</text><text x="408" y="82" class="sm mu">(k = 400 N/m)</text>
+<text x="408" y="120" class="sm">luas di bawah grafik</text><text x="408" y="136" class="sm">= energi pegas</text>
+<text x="408" y="166" class="sm mu">½(20 + 40)(0,05)</text><text x="408" y="182" class="sm mu">= 1,5 J ✓</text></svg></div>
     <div class="a"><span class="m">E<sub>p1</sub> = ½ × 400 × 0,05² = 0,5 J</span><br><span class="m">E<sub>p2</sub> = ½ × 400 × 0,1² = 2 J</span><br><span class="m">ΔE<sub>p</sub> = 2 − 0,5 = 1,5 J</span><br><span class="ans">1,5 J</span></div></div>
   <div class="box trap"><span class="lbl">Jebakan</span>
     <p>Jangan hitung ½ × 400 × (0,10 − 0,05)² = 0,5 J. Energi pegas sebanding dengan <b>kuadrat</b> pertambahan panjang, jadi hitung E<sub>p</sub> akhir dikurangi E<sub>p</sub> awal. Pertambahan 2 kali → energi 4 kali.</p>
@@ -1046,6 +1064,18 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa makin dalam makin besar?</span>
     <p>Di kedalaman <i>h</i>, kamu "memikul" berat kolom air setinggi <i>h</i> di atasmu. Berat kolom = ρ·(A·h)·g, lalu dibagi luas A → ρgh. Jadi <b>bentuk wadah tidak berpengaruh</b>, yang penting cuma kedalaman.</p>
   </div>
+  <figure>
+    <svg viewBox="0 0 520 215" class="fig" role="img" aria-label="Tiga wadah berbeda bentuk dengan tinggi air sama">
+<rect x="24" y="60" width="130" height="110" class="f4s"/><path d="M24,36 V170 H154 V36" class="si w2 nf"/>
+<path d="M214,60 L304,60 L280,170 L238,170 Z" class="f4s"/><path d="M204,36 L238,170 L280,170 L314,36" class="si w2 nf"/>
+<path d="M390,60 L410,60 L410,110 L452,130 L452,170 L348,170 L348,130 L390,110 Z" class="f4s"/><path d="M390,36 L390,110 L348,130 L348,170 L452,170 L452,130 L410,110 L410,36" class="si w2 nf"/>
+<line x1="10" y1="60" x2="500" y2="60" class="s4 w1 dash"/>
+<line x1="476" y1="60" x2="476" y2="170" class="smu w1" marker-start="url(#am)" marker-end="url(#am)"/><text x="482" y="120" class="sm bd">h</text>
+<circle cx="89" cy="164" r="5" class="f3"/><circle cx="259" cy="164" r="5" class="f3"/><circle cx="400" cy="164" r="5" class="f3"/>
+<text x="89" y="190" text-anchor="middle" class="sm bd">P = ρgh</text><text x="259" y="190" text-anchor="middle" class="sm bd">P = ρgh</text><text x="400" y="190" text-anchor="middle" class="sm bd">P = ρgh</text>
+<text x="260" y="210" text-anchor="middle" class="sm c3 bd">tekanan di dasar ketiganya SAMA, walau jumlah airnya beda</text></svg>
+    <figcaption>Gambar 3.1 · Paradoks hidrostatis. Wadah lebar, menyempit, atau berleher: kalau tinggi airnya sama, tekanan di dasar sama besar.</figcaption>
+  </figure>
   <div class="box step"><span class="lbl">Aturan penting</span>
     <ul>
       <li><i>h</i> diukur <b>dari permukaan zat cair ke bawah</b>, bukan dari dasar.</li>
@@ -1078,7 +1108,7 @@ details[open] summary::before{content:"−"}
       <text x="250" y="215" text-anchor="middle" class="sm c4 bd">air</text>
       <text x="320" y="13" text-anchor="middle" class="sm ct bd">minyak</text>
     </svg>
-    <figcaption>Gambar 3.1 · Pipa U. Titik A dan B sejajar di garis batas, dalam zat cair yang sama (air) di bawahnya, jadi P<sub>A</sub> = P<sub>B</sub>.</figcaption>
+    <figcaption>Gambar 3.2 · Pipa U. Titik A dan B sejajar di garis batas, dalam zat cair yang sama (air) di bawahnya, jadi P<sub>A</sub> = P<sub>B</sub>.</figcaption>
   </figure>
   <div class="rumus"><div class="big">ρ₁ <i>h</i>₁ = ρ₂ <i>h</i>₂</div><div class="cap">pipa U · kedua <i>h</i> diukur dari garis batas dua zat cair</div></div>
   <div class="ex"><div class="q"><b class="n">Contoh 2</b> Pipa U berisi air. Di kaki kanan dituangkan minyak (ρ = 800 kg/m³) setinggi 10 cm. Berapa tinggi air di kaki kiri diukur dari garis batas, dan berapa selisih tinggi permukaan keduanya?</div>
@@ -1132,7 +1162,7 @@ details[open] summary::before{content:"−"}
       <text x="100" y="232" text-anchor="middle" class="sm">A₁ (kecil)</text>
       <text x="340" y="232" text-anchor="middle" class="sm">A₂ (besar)</text>
     </svg>
-    <figcaption>Gambar 3.2 · Dongkrak hidrolik. Gaya kecil di penghisap kecil bisa mengangkat beban besar di penghisap besar.</figcaption>
+    <figcaption>Gambar 3.3 · Dongkrak hidrolik. Gaya kecil di penghisap kecil bisa mengangkat beban besar di penghisap besar.</figcaption>
   </figure>
   <div class="ex"><div class="q"><b class="n">Contoh 4</b> Dongkrak hidrolik punya penghisap kecil berdiameter 4 cm dan penghisap besar berdiameter 40 cm. Berapa gaya minimal untuk mengangkat mobil seberat 12.000 N?</div>
     <div class="a"><span class="m"><i>F</i>₁ = <i>F</i>₂ × (<i>d</i>₁/<i>d</i>₂)² = 12.000 × (4/40)² = 12.000 × <span class="fr"><span>1</span><span>100</span></span> = 120 N</span><br><span class="ans">F₁ = 120 N</span></div></div>
@@ -1145,6 +1175,31 @@ details[open] summary::before{content:"−"}
   </div>
 
   <div class="ex"><div class="q"><b class="n">Contoh 5</b> Pada rem hidrolik mobil, kaki menekan pedal sehingga piston master (luas 2 cm²) mendapat gaya 40 N. (a) Berapa gaya yang menekan kampas rem kalau luas piston di roda 10 cm²? (b) Berapa luas piston roda yang dibutuhkan supaya gayanya 300 N?</div>
+    <div class="vis"><svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Sistem rem hidrolik dari pedal sampai cakram">
+<circle cx="40" cy="30" r="5" class="fi"/><line x1="40" y1="30" x2="54" y2="168" class="si w4" style="stroke-linecap:round"/>
+<rect x="38" y="166" width="34" height="10" rx="3" class="fi" transform="rotate(-8 55 171)"/>
+<line x1="6" y1="160" x2="40" y2="160" class="s3 w3" marker-end="url(#ar)"/><text x="6" y="150" class="sm bd c3">kaki</text>
+<line x1="48" y1="100" x2="122" y2="100" class="si w3"/>
+<rect x="110" y="86" width="96" height="28" class="nf si w2"/>
+<rect x="132" y="88" width="72" height="24" class="f4s"/>
+<rect x="122" y="88" width="10" height="24" class="fm"/>
+<text x="158" y="78" text-anchor="middle" class="sm bd">silinder master</text><text x="158" y="130" text-anchor="middle" class="sm">A₁ = 2 cm², F₁ = 40 N</text>
+<path d="M206,100 H318 V170 H340" class="s4 nf" style="stroke-width:9"/>
+<path d="M206,100 H318 V170 H340" class="nf" style="stroke:var(--b4s);stroke-width:5"/>
+<text x="262" y="92" text-anchor="middle" class="sm c4 bd">minyak rem</text>
+<text x="252" y="120" text-anchor="middle" class="sm mu">P = 2×10⁵ Pa</text>
+<rect x="340" y="136" width="48" height="68" class="nf si w2"/>
+<rect x="341" y="138" width="34" height="64" class="f4s"/>
+<rect x="375" y="138" width="12" height="64" class="fm"/>
+<rect x="390" y="142" width="8" height="56" class="f3"/>
+<rect x="400" y="96" width="12" height="118" rx="2" class="f1s s1 w2"/>
+<rect x="414" y="142" width="8" height="56" class="f3"/>
+<path d="M388,136 V124 H434 V216 H388 V204" class="nf si w2"/>
+<line x1="372" y1="170" x2="396" y2="170" class="s2 w3" marker-end="url(#ag)"/>
+<text x="364" y="122" text-anchor="middle" class="sm bd">piston roda</text>
+<text x="388" y="242" text-anchor="middle" class="sm bd">A₂ = 10 cm² → F₂ = 200 N</text>
+<text x="446" y="100" class="sm bd c1">cakram</text><text x="446" y="116" class="sm mu">ikut berputar</text><text x="446" y="132" class="sm mu">dengan roda</text>
+<text x="446" y="166" class="sm bd c3">kampas</text><text x="446" y="182" class="sm mu">menjepit</text><text x="446" y="198" class="sm mu">cakram</text></svg></div>
     <div class="a"><span class="m">(a) F₂ = F₁ × A₂/A₁ = 40 × 10/2 = 200 N</span><br><span class="m">(b) A₂ = A₁ × F₂/F₁ = 2 × 300/40 = 15 cm²</span><br><span class="ans">(a) 200 N · (b) 15 cm²</span></div></div>
   <div class="box why"><span class="lbl">Cara kerja rem hidrolik</span>
     <p>Pedal mendorong piston kecil di silinder master. Tekanannya diteruskan minyak rem lewat pipa ke semua roda <b>sama besar</b> (Pascal). Piston di roda lebih besar, jadi gayanya berlipat dan menjepit kampas ke cakram. Minyak rem dipakai karena hampir tidak bisa dimampatkan. Kalau ada udara di pipa, rem terasa "blong" karena udara mudah dimampatkan.</p>
@@ -1153,16 +1208,25 @@ details[open] summary::before{content:"−"}
   <p>Benda yang tercelup (sebagian atau seluruhnya) di dalam fluida mendapat <b>gaya ke atas sebesar berat fluida yang dipindahkan</b>.</p>
   <div class="rumus"><div class="big"><i>F<sub>A</sub></i> = ρ<sub><i>f</i></sub> · <i>g</i> · <i>V</i><sub>tercelup</sub></div><div class="cap">ρ<sub>f</sub> = massa jenis <b>fluida</b> (bukan benda!) · <i>V</i> = volume bagian benda yang tercelup</div></div>
   <figure>
-    <svg viewBox="0 0 520 235" class="fig" role="img" aria-label="Benda terapung, melayang, dan tenggelam">
-      <rect x="20" y="80" width="140" height="110" class="f4s"/><rect x="190" y="80" width="140" height="110" class="f4s"/><rect x="360" y="80" width="140" height="110" class="f4s"/>
-      <rect x="65" y="60" width="50" height="40" rx="3" class="ft"/>
-      <rect x="235" y="115" width="50" height="40" rx="3" class="ft"/>
-      <rect x="405" y="150" width="50" height="40" rx="3" class="ft"/>
-      <path d="M20,40 V190 H160 V40" class="si w2 nf"/><path d="M190,40 V190 H330 V40" class="si w2 nf"/><path d="M360,40 V190 H500 V40" class="si w2 nf"/>
-      <text x="90" y="210" text-anchor="middle" class="bd">Terapung</text><text x="260" y="210" text-anchor="middle" class="bd">Melayang</text><text x="430" y="210" text-anchor="middle" class="bd">Tenggelam</text>
-      <text x="90" y="228" text-anchor="middle" class="sm mu">ρ benda &lt; ρ fluida</text><text x="260" y="228" text-anchor="middle" class="sm mu">ρ benda = ρ fluida</text><text x="430" y="228" text-anchor="middle" class="sm mu">ρ benda &gt; ρ fluida</text>
+    <svg viewBox="0 0 520 262" class="fig" role="img" aria-label="Benda terapung, melayang, dan tenggelam">
+      <rect x="20" y="80" width="140" height="130" class="f4s"/><rect x="190" y="80" width="140" height="130" class="f4s"/><rect x="360" y="80" width="140" height="130" class="f4s"/>
+      <line x1="20" y1="80" x2="160" y2="80" class="s4 w2"/><line x1="190" y1="80" x2="330" y2="80" class="s4 w2"/><line x1="360" y1="80" x2="500" y2="80" class="s4 w2"/>
+      <rect x="65" y="56" width="50" height="40" rx="3" class="ft"/>
+      <rect x="235" y="120" width="50" height="40" rx="3" class="ft"/>
+      <rect x="405" y="170" width="50" height="40" rx="3" class="ft"/>
+      <path d="M20,40 V210 H160 V40" class="si w2 nf"/><path d="M190,40 V210 H330 V40" class="si w2 nf"/><path d="M360,40 V210 H500 V40" class="si w2 nf"/>
+      <line x1="82" y1="76" x2="82" y2="30" class="s2 w3" marker-end="url(#ag)"/><text x="76" y="30" text-anchor="end" class="sm bd c2">F<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+      <line x1="98" y1="76" x2="98" y2="122" class="s3 w3" marker-end="url(#ar)"/><text x="104" y="124" class="sm bd c3">W</text>
+      <line x1="252" y1="140" x2="252" y2="94" class="s2 w3" marker-end="url(#ag)"/><text x="246" y="98" text-anchor="end" class="sm bd c2">F<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+      <line x1="268" y1="140" x2="268" y2="186" class="s3 w3" marker-end="url(#ar)"/><text x="274" y="190" class="sm bd c3">W</text>
+      <line x1="422" y1="190" x2="422" y2="160" class="s2 w3" marker-end="url(#ag)"/><text x="416" y="164" text-anchor="end" class="sm bd c2">F<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+      <line x1="438" y1="186" x2="438" y2="140" class="nf"/>
+      <line x1="470" y1="150" x2="470" y2="200" class="s3 w3" marker-end="url(#ar)"/><text x="476" y="182" class="sm bd c3">W</text>
+      <text x="90" y="228" text-anchor="middle" class="bd">Terapung</text><text x="260" y="228" text-anchor="middle" class="bd">Melayang</text><text x="430" y="228" text-anchor="middle" class="bd">Tenggelam</text>
+      <text x="90" y="245" text-anchor="middle" class="sm mu">ρ benda &lt; ρ fluida</text><text x="260" y="245" text-anchor="middle" class="sm mu">ρ benda = ρ fluida</text><text x="430" y="245" text-anchor="middle" class="sm mu">ρ benda &gt; ρ fluida</text>
+      <text x="90" y="260" text-anchor="middle" class="sm bd">F<tspan baseline-shift="sub" font-size="9">A</tspan> = W</text><text x="260" y="260" text-anchor="middle" class="sm bd">F<tspan baseline-shift="sub" font-size="9">A</tspan> = W</text><text x="430" y="260" text-anchor="middle" class="sm bd">F<tspan baseline-shift="sub" font-size="9">A</tspan> &lt; W (+ gaya normal dasar)</text>
     </svg>
-    <figcaption>Gambar 3.3 · Nasib benda di dalam zat cair ditentukan oleh perbandingan massa jenis benda dan fluida.</figcaption>
+    <figcaption>Gambar 3.4 · Nasib benda di dalam zat cair ditentukan oleh perbandingan massa jenis benda dan fluida.</figcaption>
   </figure>
   <div class="tbl"><table>
     <tr><th>Kondisi</th><th>Syarat</th><th>Keterangan</th></tr>
@@ -1263,7 +1327,7 @@ details[open] summary::before{content:"−"}
       <text x="426" y="134" class="mt cw">h</text>
       <text x="390" y="222" text-anchor="middle" class="sm bd">Raksa: turun, meniskus cembung</text>
     </svg>
-    <figcaption>Gambar 3.4 · Kapilaritas. Air membasahi kaca sehingga naik di pipa kecil. Raksa tidak membasahi kaca sehingga turun.</figcaption>
+    <figcaption>Gambar 3.5 · Kapilaritas. Air membasahi kaca sehingga naik di pipa kecil. Raksa tidak membasahi kaca sehingga turun.</figcaption>
   </figure>
   <div class="tbl"><table>
     <tr><th></th><th>Air dalam pipa kaca</th><th>Raksa dalam pipa kaca</th></tr>
@@ -1638,20 +1702,28 @@ details[open] summary::before{content:"−"}
     <tr><td colspan="3">1 kalori = 4,2 J · Daya pemanas: <span class="m"><i>Q</i> = <i>P</i> · <i>t</i></span> (W = J/s)</td></tr>
   </table></div>
   <figure>
-    <svg viewBox="0 0 520 260" class="fig" role="img" aria-label="Grafik suhu terhadap kalor dari es sampai uap">
-      <line x1="60" y1="230" x2="495" y2="230" class="si w2"/><line x1="60" y1="230" x2="60" y2="20" class="si w2"/>
-      <text x="495" y="250" text-anchor="end" class="sm mu">Q (kalor yang diberikan)</text><text x="68" y="24" class="sm mu">T (°C)</text>
-      <line x1="60" y1="190" x2="200" y2="190" class="smu w1 dash"/><line x1="60" y1="70" x2="450" y2="70" class="smu w1 dash"/>
-      <text x="54" y="214" text-anchor="end" class="sm">−10</text><text x="54" y="194" text-anchor="end" class="sm">0</text><text x="54" y="74" text-anchor="end" class="sm">100</text>
-      <polyline points="60,210 100,190 200,190 280,70 450,70 480,52" class="s5 w3 nf"/>
-      <text x="72" y="190" class="bd c5">1</text><text x="150" y="182" class="bd c5">2</text><text x="252" y="130" class="bd c5">3</text><text x="365" y="62" class="bd c5">4</text><text x="486" y="56" class="bd c5">5</text>
-      <text x="295" y="110" class="sm"><tspan class="bd c5">1</tspan> es naik suhu: Q = m·c·ΔT</text>
-      <text x="295" y="130" class="sm"><tspan class="bd c5">2</tspan> melebur, tetap 0°C: Q = m·L</text>
-      <text x="295" y="150" class="sm"><tspan class="bd c5">3</tspan> air naik suhu: Q = m·c·ΔT</text>
-      <text x="295" y="170" class="sm"><tspan class="bd c5">4</tspan> menguap, tetap 100°C: Q = m·L</text>
-      <text x="295" y="190" class="sm"><tspan class="bd c5">5</tspan> uap naik suhu</text>
+    <svg viewBox="0 0 520 280" class="fig" role="img" aria-label="Grafik suhu terhadap kalor dari es sampai uap">
+      <line x1="56" y1="236" x2="500" y2="236" class="si w2"/><line x1="56" y1="236" x2="56" y2="20" class="si w2"/>
+      <text x="500" y="256" text-anchor="end" class="sm mu">Q (kalor per gram yang diberikan)</text><text x="64" y="24" class="sm mu">T (°C)</text>
+      <line x1="56" y1="200" x2="164" y2="200" class="smu w1 dash"/><line x1="56" y1="70" x2="454" y2="70" class="smu w1 dash"/>
+      <text x="50" y="230" text-anchor="end" class="sm">−20</text><text x="50" y="204" text-anchor="end" class="sm">0</text><text x="50" y="74" text-anchor="end" class="sm">100</text>
+      <polyline points="56,226 68,200 164,200 284,70 362,70" class="s5 w3 nf"/>
+      <polyline points="376,70 454,70 466,44" class="s5 w3 nf"/>
+      <line x1="360" y1="80" x2="366" y2="60" class="si w2"/><line x1="372" y1="80" x2="378" y2="60" class="si w2"/>
+      <text x="369" y="52" text-anchor="middle" class="sm mu">dipotong</text>
+      <text x="74" y="222" class="bd c5">1</text><text x="116" y="192" class="bd c5">2</text><text x="236" y="134" class="bd c5">3</text><text x="314" y="62" class="bd c5">4</text><text x="472" y="48" class="bd c5">5</text>
+      <text x="116" y="216" text-anchor="middle" class="sm mu">80 kal/g</text>
+      <text x="408" y="88" text-anchor="middle" class="sm mu">540 kal/g</text>
+      <text x="224" y="228" text-anchor="middle" class="sm mu">100 kal/g</text>
+      <text x="300" y="118" class="sm"><tspan class="bd c5">1</tspan> es naik suhu: Q = m·c·ΔT</text>
+      <text x="300" y="136" class="sm"><tspan class="bd c5">2</tspan> melebur, tetap 0°C: Q = m·L</text>
+      <text x="300" y="154" class="sm"><tspan class="bd c5">3</tspan> air naik suhu: Q = m·c·ΔT</text>
+      <text x="300" y="172" class="sm"><tspan class="bd c5">4</tspan> menguap, tetap 100°C: Q = m·U</text>
+      <text x="300" y="190" class="sm"><tspan class="bd c5">5</tspan> uap naik suhu</text>
+      <text x="300" y="212" class="sm bd">c es ≈ c uap ≈ ½ c air →</text>
+      <text x="300" y="228" class="sm bd">garis 1 &amp; 5 dua kali lebih curam</text>
     </svg>
-    <figcaption>Gambar 5.2 · Es −10°C dipanaskan sampai jadi uap. Di bagian datar, kalor masuk tapi suhu tidak naik.</figcaption>
+    <figcaption>Gambar 5.2 · Es dipanaskan sampai jadi uap (lebar tiap bagian sebanding kalornya). Di bagian datar, kalor masuk tapi suhu tidak naik. Menguap butuh kalor 6,75 kali melebur, jadi bagian 4 paling panjang.</figcaption>
   </figure>
   <div class="box why"><span class="lbl">Kenapa suhu diam saat melebur dan mendidih?</span>
     <p>Kalornya dipakai untuk <b>memutus ikatan antarmolekul</b> (mengubah wujud), bukan untuk mempercepat gerak molekul. Suhu adalah ukuran kecepatan gerak molekul, jadi suhunya tetap. Makanya di bagian datar pakai <span class="m"><i>Q</i> = <i>mL</i></span>, bukan <span class="m"><i>mc</i>Δ<i>T</i></span>.</p>
@@ -1718,6 +1790,29 @@ details[open] summary::before{content:"−"}
     </ul>
   </div>
 
+  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Bola aluminium 300 g (c = 0,2 kal/g°C) bersuhu 100°C dimasukkan ke dalam 100 g air bersuhu 20°C. Berapa suhu akhir campuran? (anggap tidak ada kalor yang hilang)</div>
+    <div class="vis"><svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Bola logam panas dimasukkan ke air dingin">
+<defs><radialGradient id="bk-hot" cx=".35" cy=".35" r=".8"><stop offset="0" style="stop-color:var(--b3)"/><stop offset="1" style="stop-color:var(--b5)"/></radialGradient></defs>
+<circle cx="70" cy="62" r="24" style="fill:url(#bk-hot)"/>
+<text x="70" y="104" text-anchor="middle" class="sm bd">logam 300 g, 100°C</text><text x="70" y="120" text-anchor="middle" class="sm mu">c = 0,2 kal/g°C</text>
+<path d="M150,124 V196 H250 V124" class="si w2 nf"/><rect x="151" y="144" width="98" height="51" class="f4s"/>
+<text x="200" y="214" text-anchor="middle" class="sm bd">air 100 g, 20°C</text><text x="200" y="228" text-anchor="middle" class="sm mu">c = 1 kal/g°C</text>
+<line x1="96" y1="50" x2="170" y2="126" class="si w2" marker-end="url(#ai)"/><text x="140" y="70" class="sm mu">dicelup</text>
+<path d="M330,124 V196 H430 V124" class="si w2 nf"/><rect x="331" y="144" width="98" height="51" class="f4s"/>
+<circle cx="380" cy="176" r="16" class="f5s s5 w2"/>
+<path d="M366,168 q-12,-8 -22,-4 M394,168 q12,-8 22,-4 M380,158 q0,-12 -6,-20" class="s5 w2 nf" marker-end="url(#ak)"/>
+<text x="380" y="214" text-anchor="middle" class="sm bd c2">suhu akhir sama: 50°C</text>
+<line x1="262" y1="164" x2="318" y2="164" class="si w2" marker-end="url(#ai)"/>
+<text x="290" y="40" text-anchor="middle" class="sm bd">kalor mengalir dari logam ke air</text>
+<rect x="250" y="56" width="240" height="14" rx="7" class="f5s"/><rect x="250" y="56" width="120" height="14" rx="7" class="f5"/>
+<text x="496" y="67" text-anchor="end" class="sm">logam turun 50°C</text>
+<rect x="250" y="80" width="240" height="14" rx="7" class="f4s"/><rect x="250" y="80" width="72" height="14" rx="7" class="f4"/>
+<text x="496" y="91" text-anchor="end" class="sm">air naik 30°C</text>
+<text x="370" y="114" text-anchor="middle" class="sm mu">mc logam kecil → suhunya berubah lebih banyak</text></svg></div>
+    <div class="a"><span class="m">Q<sub>lepas logam</sub> = Q<sub>terima air</sub></span><br><span class="m">300 × 0,2 × (100 − T) = 100 × 1 × (T − 20)</span><br><span class="m">60(100 − T) = 100(T − 20) → 6.000 − 60T = 100T − 2.000</span><br><span class="m">160T = 8.000 → T = 50°C</span><br>Cek: logam melepas 60 × 50 = 3.000 kal, air menerima 100 × 30 = 3.000 kal ✓<br><span class="ans">T = 50°C</span></div></div>
+  <div class="box trap"><span class="lbl">Jebakan "dua zat berbeda"</span>
+    <p>Rumus cepat rata-rata berbobot massa <b>hanya untuk zat sejenis</b>. Kalau zatnya beda, bobotnya pakai <span class="m"><i>m</i>·<i>c</i></span>: <span class="m"><i>T</i> = (<i>m</i>₁<i>c</i>₁<i>T</i>₁ + <i>m</i>₂<i>c</i>₂<i>T</i>₂)/(<i>m</i>₁<i>c</i>₁ + <i>m</i>₂<i>c</i>₂)</span>. Cek: (60·100 + 100·20)/160 = 50°C ✓. Suhu akhir selalu di antara dua suhu awal, lebih dekat ke zat yang <i>m·c</i>-nya besar.</p>
+  </div>
   <h3 id="s5-5"><span class="no">5.5</span> Perpindahan kalor</h3>
   <div class="tbl"><table>
     <tr><th>Cara</th><th>Perlu medium?</th><th>Bagaimana terjadi</th><th>Contoh</th></tr>
@@ -1744,7 +1839,7 @@ details[open] summary::before{content:"−"}
     </svg>
     <figcaption>Gambar 5.3 · Dua batang disambung. Kalor yang lewat A dan B sama besar, jadi batang dengan k kecil punya penurunan suhu lebih curam.</figcaption>
   </figure>
-  <div class="ex"><div class="q"><b class="n">Contoh 9</b> Batang A dan B punya panjang dan luas sama, disambung. Konduktivitas A dua kali B. Ujung bebas A bersuhu 100°C, ujung bebas B 25°C. Berapa suhu sambungan?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Batang A dan B punya panjang dan luas sama, disambung. Konduktivitas A dua kali B. Ujung bebas A bersuhu 100°C, ujung bebas B 25°C. Berapa suhu sambungan?</div>
     <div class="a"><ol>
       <li>Laju kalor sama: <span class="m"><i>k<sub>A</sub></i>(100 − <i>T</i>) = <i>k<sub>B</sub></i>(<i>T</i> − 25)</span> (A dan L sama, dicoret)</li>
       <li><span class="m">2(100 − <i>T</i>) = <i>T</i> − 25 → 200 − 2<i>T</i> = <i>T</i> − 25 → 3<i>T</i> = 225</span></li></ol>
@@ -1752,7 +1847,27 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Kenapa laju kalornya sama?</span>
     <p>Kalor tidak boleh menumpuk di sambungan. Semua kalor yang masuk lewat A harus diteruskan lewat B. Batang yang konduktivitasnya kecil butuh beda suhu lebih besar untuk mengalirkan kalor yang sama.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 10</b> Suhu sebuah benda dinaikkan dari 27°C menjadi 327°C. Daya radiasinya menjadi berapa kali semula? <span class="lk">di luar kisi-kisi</span></div>
+  <div class="rumus"><div class="big"><span class="fr"><span><i>k</i>₁<i>A</i>₁(<i>T</i>₁ − <i>T</i>)</span><span><i>L</i>₁</span></span> = <span class="fr"><span><i>k</i>₂<i>A</i>₂(<i>T</i> − <i>T</i>₂)</span><span><i>L</i>₂</span></span></div><div class="cap">suhu sambungan, rumus lengkap (kalau luas atau panjang batang berbeda)</div></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 11</b> Batang P (konduktivitas 2k₀, panjang 1 m, luas A₀) disambung dengan batang Q (konduktivitas k₀, panjang 0,5 m, luas 2A₀). Ujung bebas P bersuhu 100°C, ujung bebas Q 10°C. Berapa suhu sambungan?</div>
+    <div class="vis"><svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Dua batang beda panjang dan luas disambung">
+<defs><linearGradient id="cd-p" x1="0" x2="1"><stop offset="0" style="stop-color:var(--b5)"/><stop offset="1" style="stop-color:var(--b3)"/></linearGradient>
+<linearGradient id="cd-q" x1="0" x2="1"><stop offset="0" style="stop-color:var(--b3)"/><stop offset="1" style="stop-color:var(--b4)"/></linearGradient></defs>
+<rect x="60" y="62" width="240" height="20" rx="2" style="fill:url(#cd-p)"/>
+<rect x="300" y="52" width="120" height="40" rx="2" style="fill:url(#cd-q)"/>
+<text x="180" y="54" text-anchor="middle" class="sm bd">P: k = 2k₀, L = 1 m, A = A₀</text>
+<text x="360" y="44" text-anchor="middle" class="sm bd">Q: k₀, L = 0,5 m, A = 2A₀</text>
+<text x="56" y="77" text-anchor="end" class="sm bd c5">100°C</text><text x="426" y="77" class="sm bd c4">10°C</text>
+<line x1="300" y1="100" x2="300" y2="226" class="smu w1 dash"/>
+<line x1="60" y1="226" x2="440" y2="226" class="si w2"/><line x1="60" y1="226" x2="60" y2="110" class="si w2"/>
+<text x="66" y="118" class="sm mu">T</text>
+<polyline points="60,124 300,190 420,217" class="s5 w3 nf"/>
+<circle cx="60" cy="124" r="4" class="f5"/><circle cx="300" cy="190" r="5" class="f3"/><circle cx="420" cy="217" r="4" class="f4"/>
+<text x="310" y="184" class="sm bd c3">T = 40°C</text>
+<text x="200" y="126" text-anchor="middle" class="sm">turun 60°C sepanjang 1 m</text>
+<text x="374" y="244" text-anchor="middle" class="sm">turun 30°C sepanjang 0,5 m</text>
+<text x="180" y="244" text-anchor="middle" class="sm mu">laju kalor di P = laju kalor di Q</text></svg></div>
+    <div class="a"><span class="m">P: kA/L = 2k₀ × A₀ / 1 = 2 · (k₀A₀)</span><br><span class="m">Q: kA/L = k₀ × 2A₀ / 0,5 = 4 · (k₀A₀)</span><br><span class="m">2(100 − T) = 4(T − 10) → 200 − 2T = 4T − 40 → 6T = 240</span><br><span class="ans">T = 40°C</span> (batang Q lebih "lancar" mengalirkan kalor, jadi suhu sambungan lebih dekat ke suhu ujung Q)</div></div>
+  <div class="ex"><div class="q"><b class="n">Contoh 12</b> Suhu sebuah benda dinaikkan dari 27°C menjadi 327°C. Daya radiasinya menjadi berapa kali semula? <span class="lk">di luar kisi-kisi</span></div>
     <div class="vis"><svg viewBox="0 0 520 140" class="fig" role="img" aria-label="Benda dipanaskan memancarkan radiasi 16 kali">
 <line x1="160.0" y1="64.0" x2="172.0" y2="64.0" class="s5 w2"/><line x1="151.2" y1="85.2" x2="159.7" y2="93.7" class="s5 w2"/><line x1="130.0" y1="94.0" x2="130.0" y2="106.0" class="s5 w2"/><line x1="108.8" y1="85.2" x2="100.3" y2="93.7" class="s5 w2"/><line x1="100.0" y1="64.0" x2="88.0" y2="64.0" class="s5 w2"/><line x1="108.8" y1="42.8" x2="100.3" y2="34.3" class="s5 w2"/><line x1="130.0" y1="34.0" x2="130.0" y2="22.0" class="s5 w2"/><line x1="151.2" y1="42.8" x2="159.7" y2="34.3" class="s5 w2"/><circle cx="130" cy="64" r="24" class="f5s s5 w2"/>
 <text x="130" y="128" text-anchor="middle" class="sm">27°C = 300 K → P</text>
@@ -1763,9 +1878,9 @@ details[open] summary::before{content:"−"}
   <div class="box why"><span class="lbl">Faktor laju aliran kalor konduksi</span>
     <p>Dari <span class="m"><i>H</i> = <i>kA</i>Δ<i>T</i>/<i>L</i></span>: laju kalor <b>sebanding</b> dengan konduktivitas (k), luas penampang (A), dan beda suhu ujung-ujung batang (ΔT), serta <b>berbanding terbalik</b> dengan panjang batang (L). Beda suhu dua kali → laju kalor dua kali.</p>
   </div>
-  <div class="ex"><div class="q"><b class="n">Contoh 11</b> Laju kalor pada sebuah batang adalah H. Beda suhu kedua ujungnya dijadikan 3 kali semula, panjangnya 1,5 kali, luasnya tetap. Berapa laju kalornya sekarang?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 13</b> Laju kalor pada sebuah batang adalah H. Beda suhu kedua ujungnya dijadikan 3 kali semula, panjangnya 1,5 kali, luasnya tetap. Berapa laju kalornya sekarang?</div>
     <div class="a"><span class="m">H₂/H₁ = (ΔT₂/ΔT₁) × (L₁/L₂) = 3 × 1/1,5 = 2</span><br><span class="ans">H₂ = 2H</span></div></div>
-  <div class="ex"><div class="q"><b class="n">Contoh 12</b> Batang besi (α = 1,2×10⁻⁵ /°C) bervolume 500 cm³ dipanaskan sehingga suhunya naik 50°C. Berapa pertambahan volumenya? Apakah pemuaian ini berpengaruh besar pada laju kalornya?</div>
+  <div class="ex"><div class="q"><b class="n">Contoh 14</b> Batang besi (α = 1,2×10⁻⁵ /°C) bervolume 500 cm³ dipanaskan sehingga suhunya naik 50°C. Berapa pertambahan volumenya? Apakah pemuaian ini berpengaruh besar pada laju kalornya?</div>
     <div class="a"><span class="m">γ = 3α = 3,6×10⁻⁵ /°C</span><br><span class="m">ΔV = V₀ γ ΔT = 500 × 3,6×10⁻⁵ × 50 = 0,9 cm³</span><br>Volume hanya naik 0,18%, jadi perubahan A dan L sangat kecil. Yang mengubah laju kalor secara nyata adalah <b>beda suhu</b> (dan jenis bahan).<br><span class="ans">ΔV = 0,9 cm³</span></div></div>
   <div class="box trap"><span class="lbl">Jebakan</span>
     <p>Koefisien muai volume zat padat <span class="m">γ = 3α</span>, luas <span class="m">β = 2α</span>. Kalau yang diketahui α tapi ditanya volume, kalikan 3 dulu.</p>
@@ -1858,9 +1973,9 @@ details[open] summary::before{content:"−"}
     <tr><td>Termometer X</td><td class="m">(<i>X</i> − <i>X</i><sub>b</sub>)/(<i>X</i><sub>d</sub> − <i>X</i><sub>b</sub>) = <i>C</i>/100</td></tr>
     <tr><td>Pemuaian</td><td class="m">Δ<i>L</i> = <i>L</i>₀αΔ<i>T</i> · β = 2α · γ = 3α</td></tr>
     <tr><td>Kalor</td><td class="m"><i>Q</i> = <i>mc</i>Δ<i>T</i> · <i>Q</i> = <i>C</i>Δ<i>T</i> · <i>Q</i> = <i>mL</i> · <i>Q</i> = <i>Pt</i></td></tr>
-    <tr><td>Asas Black</td><td class="m"><i>Q</i><sub>lepas</sub> = <i>Q</i><sub>terima</sub></td></tr>
+    <tr><td>Asas Black</td><td class="m"><i>Q</i><sub>lepas</sub> = <i>Q</i><sub>terima</sub> · zat beda: <i>T</i> = Σ<i>mcT</i> / Σ<i>mc</i></td></tr>
     <tr><td>Konduksi, konveksi, radiasi <span class="lk">konveksi &amp; radiasi di luar kisi-kisi</span></td><td class="m"><i>H</i> = <i>kA</i>Δ<i>T</i>/<i>L</i> · <i>H</i> = <i>hA</i>Δ<i>T</i> · <i>P</i> = <i>e</i>σ<i>AT</i>⁴</td></tr>
-    <tr><td>Suhu sambungan</td><td class="m"><i>k</i><sub>1</sub>(<i>T</i><sub>1</sub> − <i>T</i>) = <i>k</i><sub>2</sub>(<i>T</i> − <i>T</i><sub>2</sub>) (A dan L sama)</td></tr>
+    <tr><td>Suhu sambungan</td><td class="m"><i>k</i>₁<i>A</i>₁(<i>T</i>₁ − <i>T</i>)/<i>L</i>₁ = <i>k</i>₂<i>A</i>₂(<i>T</i> − <i>T</i>₂)/<i>L</i>₂ · kalau A, L sama: <i>k</i>₁(<i>T</i>₁ − <i>T</i>) = <i>k</i>₂(<i>T</i> − <i>T</i>₂)</td></tr>
     <tr><td>Konstanta air</td><td>c air 4200 J/kg°C (1 kal/g°C) · c es 2100 (0,5) · L lebur 336.000 J/kg (80 kal/g) · L uap 2,26×10⁶ J/kg (540 kal/g)</td></tr>
   </table></div>
 </section>
@@ -1870,7 +1985,7 @@ details[open] summary::before{content:"−"}
   <div class="bab xl">
     <div class="k">Uji diri</div>
     <h2>Latihan Campuran (gaya soal ujian)</h2>
-    <p>28 soal, semuanya mengikuti poin kisi-kisi. Kerjakan dulu, baru ketuk soalnya untuk membuka pembahasan. Kalau salah, catat nomornya dan baca lagi subbab yang ditandai.</p>
+    <p>30 soal, semuanya mengikuti poin kisi-kisi. Kerjakan dulu, baru ketuk soalnya untuk membuka pembahasan. Kalau salah, catat nomornya dan baca lagi subbab yang ditandai.</p>
   </div>
 
   <details><summary><span class="pill p1">Bab 1</span>1. <span class="qtext">Gaya 20 N bekerja di ujung batang sepanjang 50 cm dengan sudut 53° terhadap batang (sin 53° = 0,8). Berapa momen gayanya terhadap ujung yang lain?</span></summary>
@@ -1930,6 +2045,10 @@ details[open] summary::before{content:"−"}
     <div class="body"><span class="m">H ∝ A ΔT / L → (3 × 2)/4 = 1,5</span> → <b>1,5 kali</b> <span class="muted">(5.5)</span></div></details>
   <details><summary><span class="pill p5">Bab 5</span>28. <span class="qtext">Kubus aluminium (α = 2,4×10⁻⁵ /°C) bervolume 1000 cm³ dipanaskan dari 20°C sampai 70°C. Berapa pertambahan volumenya?</span></summary>
     <div class="body"><span class="m">γ = 3α = 7,2×10⁻⁵ /°C</span><br><span class="m">ΔV = 1000 × 7,2×10⁻⁵ × 50 = 3,6 cm³</span> → <b>3,6 cm³</b> <span class="muted">(5.2, 5.5)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>29. <span class="qtext">Bola tembaga 200 g (c = 0,1 kal/g°C) bersuhu 150°C dimasukkan ke 80 g air bersuhu 30°C. Berapa suhu akhirnya?</span></summary>
+    <div class="body"><span class="m">200 × 0,1 × (150 − T) = 80 × 1 × (T − 30)</span><br><span class="m">20(150 − T) = 80(T − 30) → 3.000 + 2.400 = 100T</span> → <b>T = 54°C</b> <span class="muted">(5.4 · zat beda: bobotnya m·c)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>30. <span class="qtext">Batang A (k = 3k₀, panjang 60 cm) dan batang B (k = k₀, panjang 20 cm) luasnya sama, disambung. Ujung bebas A 80°C, ujung bebas B 0°C. Berapa suhu sambungan?</span></summary>
+    <div class="body"><span class="m">A: k/L = 3k₀/0,6 = 5k₀ · B: k/L = k₀/0,2 = 5k₀</span><br><span class="m">5(80 − T) = 5(T − 0) → T = 40°C</span> → <b>40°C</b> <span class="muted">(5.5 · k besar tapi panjang juga besar, jadi impas)</span></div></details>
 
   <div class="box tip" style="margin-top:28px"><span class="lbl">Strategi di ruang ujian</span>
     <ul class="check">
