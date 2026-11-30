@@ -285,6 +285,47 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
 .titik i.on{background:var(--b2)}
 @media (prefers-reduced-motion:reduce){.kertas [data-s]{transition:none}}
 @media print{.kertas [data-s]{opacity:1}.kontrol{display:none}}
+
+/* latihan: kartu soal + kertas coretan per langkah, warna ikut bab */
+.sb1{--bc:var(--b1);--bcs:var(--b1s)}
+.sb2{--bc:var(--b2);--bcs:var(--b2s)}
+.sb3{--bc:var(--b3);--bcs:var(--b3s)}
+.sb4{--bc:var(--b4);--bcs:var(--b4s)}
+.sb5{--bc:var(--b5);--bcs:var(--b5s)}
+.sb6{--bc:var(--b6);--bcs:var(--b6s)}
+.kertas.sb2{border-top:6px solid var(--bc)}
+.soal{margin:16px 0 24px;border:1.5px solid var(--line);border-top:6px solid var(--bc);border-radius:14px;background:var(--paper);padding:12px 14px 14px}
+.stab{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sbab{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bcs);color:var(--bc)}
+.stab a{font-weight:700;font-size:14px;color:var(--bc);text-decoration:none}
+.soalq{margin:4px 0 12px;font-size:16.5px}
+.soalq .qtext{font-weight:400}
+.kertas2{position:relative;border-radius:10px;border:1px solid var(--line);background-color:var(--kertas);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--garis) 33px,var(--garis) 34px);padding:0 12px 8px 46px;font-family:'Caveat','Comic Sans MS',cursive;font-size:22px;line-height:34px;color:var(--pena);min-height:104px;overflow-x:auto}
+.kertas2::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--bc);opacity:.45}
+.kertas2 [data-s]{display:none}
+.kertas2 [data-s].on{display:block;animation:muncul .35s ease-out}
+.kertas2 tr[data-s].on{display:table-row}
+@keyframes muncul{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.blk{position:relative}
+.no2{position:absolute;left:-40px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--bc);color:var(--paper);font:700 12px/22px var(--font-b);text-align:center}
+.ln{min-height:34px}
+.lk{border:2.5px solid var(--bc);border-radius:999px;padding:0 6px;white-space:nowrap}
+.st{background:linear-gradient(transparent 38%,var(--stab) 38%,var(--stab) 86%,transparent 86%);padding:0 3px;white-space:nowrap}
+.rz{font-family:var(--font-b);font-size:15px;font-weight:700;color:var(--bc);background:var(--bcs);border:1.5px solid var(--bc);border-radius:8px;padding:1px 8px;white-space:nowrap;line-height:1.5}
+.mk{color:var(--bc);font-weight:700}
+.cat{font-size:18px;color:var(--why);white-space:nowrap}
+.jawab2{border:2.5px dashed var(--bc);border-radius:10px;padding:0 10px;margin:6px 0 2px;color:var(--bc);font-weight:700}
+.hint{font-family:var(--font-b);font-size:15px;line-height:1.5;color:var(--muted);padding:12px 0}
+.ktw{overflow-x:auto;margin:4px 0 6px}
+table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21px;border-radius:0}
+.kt th,.kt td{border:1.5px solid var(--pena);padding:0 10px;text-align:center;background:transparent!important;font-weight:700;line-height:32px;white-space:nowrap}
+.kelatihan{display:inline-block;margin:26px 0 0;padding:10px 16px;border-radius:12px;border:2px solid var(--bc);color:var(--bc);background:var(--bcs);font-weight:700;text-decoration:none}
+.lhs{font-size:14px;font-weight:600;color:var(--muted)}
+:root{--stab:#ffe45c}
+:root[data-theme="dark"]{--stab:#7a6c10}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stab:#7a6c10}}
+@media print{.kertas2 [data-s]{display:block}.kertas2 tr[data-s]{display:table-row}.kertas2 [data-only]{display:none}}
+@media (prefers-reduced-motion:reduce){.kertas2 [data-s].on{animation:none}}
 </style>
 </head>
 <body>
@@ -338,7 +379,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Atom itu kecil banget, nggak mungkin dihitung satu-satu. Jadi kimiawan bikin "paket hitungan" namanya <b>mol</b>. Semua hitungan Kimia (bab 1, 2, 3, bahkan termokimia) jalannya lewat mol.</p>
   </div>
 
-  <h3><span class="no">1.1</span> Mol itu "lusin"-nya kimia</h3>
+  <h3 id="s1-1"><span class="no">1.1</span> Mol itu "lusin"-nya kimia</h3>
   <figure>
     <svg viewBox="0 0 520 160" class="fig" role="img" aria-label="Lusin, rim, dan mol sebagai satuan paket">
       <rect x="6" y="6" width="160" height="148" rx="12" class="fp sl w2"/>
@@ -372,7 +413,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Angka itu sengaja dipilih supaya <b>1 mol atom beratnya sama dengan Ar-nya dalam gram</b>. 1 mol karbon = 12 gram, 1 mol oksigen = 16 gram. Jadi tabel periodik langsung jadi "daftar berat per paket". Atomnya nggak perlu dihitung, cukup <b>ditimbang</b>.</p>
   </div>
 
-  <h3><span class="no">1.2</span> Ar dan Mr</h3>
+  <h3 id="s1-2"><span class="no">1.2</span> Ar dan Mr</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>A</i><sub>r</sub></div><div class="cap">massa atom relatif · lihat tabel periodik · satu atom</div></div>
     <div class="rumus"><div class="big"><i>M</i><sub>r</sub> = Σ <i>A</i><sub>r</sub></div><div class="cap">massa molekul relatif · jumlahkan Ar semua atom dalam rumus</div></div>
@@ -385,7 +426,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ul>
   </div>
 
-  <h3><span class="no">1.3</span> Jembatan mol: semua jalan lewat mol</h3>
+  <h3 id="s1-3"><span class="no">1.3</span> Jembatan mol: semua jalan lewat mol</h3>
   <p>Ini gambar paling penting di bab 1. Mau dari gram ke liter, dari partikel ke gram, atau apa pun, <b>ubah ke mol dulu</b>, baru ke tujuan.</p>
   <figure>
     <svg viewBox="0 0 520 330" class="fig" role="img" aria-label="Jembatan mol dengan empat jalur">
@@ -438,7 +479,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p><b>"Mol dulu, baru yang lain."</b> Apa pun yang diketahui, ubah ke mol. Apa pun yang ditanya, dari mol. Soal yang kelihatan ribet biasanya cuma dua langkah: ke tengah, lalu keluar.</p>
   </div>
 
-  <h3><span class="no">1.4</span> Kadar, rumus empiris, rumus molekul</h3>
+  <h3 id="s1-4"><span class="no">1.4</span> Kadar, rumus empiris, rumus molekul</h3>
   <div class="rumus"><div class="big">% unsur = <span class="fr"><span>jumlah atom × <i>A</i><sub>r</sub></span><span><i>M</i><sub>r</sub> senyawa</span></span> × 100%</div><div class="cap">kadar (persen massa) suatu unsur dalam senyawa</div></div>
   <p><b>Rumus empiris (RE)</b> = perbandingan jumlah atom yang <b>paling sederhana</b>. <b>Rumus molekul (RM)</b> = jumlah atom yang <b>sebenarnya</b>. RM itu kelipatan RE.</p>
   <figure>
@@ -476,6 +517,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   <div class="box tip"><span class="lbl">Bonus: air kristal (hidrat)</span>
     <p>Rumus kayak CuSO₄·<i>x</i>H₂O artinya tiap 1 CuSO₄ ngikat <i>x</i> molekul air. Cara cari <i>x</i>: <span class="m"><i>x</i> = mol H₂O ÷ mol garam</span>. Massa air = massa sebelum dipanaskan − massa sesudah dipanaskan.</p>
   </div>
+  <a class="kelatihan sb1" href="#lat-b1">✍ Latihan bab ini: soal 1–4, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== BAB 2 ===================== -->
@@ -486,7 +528,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Persamaan reaksi itu kayak <b>resep masakan</b>. Koefisiennya nunjukin perbandingan bahan. Dan kayak masak beneran, ada bahan yang habis duluan.</p>
   </div>
 
-  <h3><span class="no">2.1</span> Koefisien = perbandingan mol</h3>
+  <h3 id="s2-1"><span class="no">2.1</span> Koefisien = perbandingan mol</h3>
   <div class="rumus"><div class="big">2H₂ + O₂ → 2H₂O</div><div class="cap">dibaca: 2 mol H₂ bereaksi dengan 1 mol O₂ menghasilkan 2 mol H₂O</div></div>
   <div class="rumus"><div class="big">mol dicari = <span class="fr"><span>koefisien dicari</span><span>koefisien diketahui</span></span> × mol diketahui</div><div class="cap">dipakai di semua soal stoikiometri</div></div>
   <div class="box why"><span class="lbl">Kenapa koefisien = perbandingan mol, bukan gram?</span>
@@ -496,7 +538,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Persamaannya <b>wajib setara</b> dulu (jumlah tiap atom di kiri = kanan). Kalau koefisien belum setara, semua hitungan setelahnya salah.</p>
   </div>
 
-  <h3><span class="no">2.2</span> Pereaksi pembatas: yang habis duluan</h3>
+  <h3 id="s2-2"><span class="no">2.2</span> Pereaksi pembatas: yang habis duluan</h3>
   <figure>
     <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Analogi roti dan keju untuk pereaksi pembatas">
       <text x="260" y="20" text-anchor="middle" class="bd">Resep: 2 roti + 1 keju → 1 sandwich</text>
@@ -545,7 +587,8 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   </table></div>
   <h4>Contoh di kertas, langkah demi langkah</h4>
   <p class="muted" style="margin-top:4px">Soal: 2 mol N₂ direaksikan dengan 3 mol H₂. Ketuk "Langkah berikutnya" buat lihat coretannya satu-satu.</p>
-  <div class="kertas" id="kertasMRS">
+  <div class="kertas sb2" id="kertasMRS">
+    <div class="stab"><span class="sbab">✍ Contoh di kertas · 2.2 Pereaksi pembatas</span></div>
     <svg viewBox="0 0 520 300" role="img" aria-label="Pengerjaan tabel M-R-S langkah demi langkah">
       <g class="garis"><line x1="0" y1="48" x2="520" y2="48"/><line x1="0" y1="93" x2="520" y2="93"/><line x1="0" y1="138" x2="520" y2="138"/><line x1="0" y1="183" x2="520" y2="183"/><line x1="0" y1="228" x2="520" y2="228"/><line x1="0" y1="273" x2="520" y2="273"/></g>
       <g data-s="0">
@@ -603,6 +646,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
       <li>Produk biasanya mulai dari 0 di baris M.</li>
     </ul>
   </div>
+  <a class="kelatihan sb2" href="#lat-b2">✍ Latihan bab ini: soal 5–7, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== BAB 3 ===================== -->
@@ -613,7 +657,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Konsentrasi = <b>seberapa "pekat"</b> larutan. Kayak sirup: sendok sirupnya sama, tapi kalau airnya sedikit rasanya kental, kalau airnya banyak jadi encer. Ada beberapa cara ngukurnya, tergantung kebutuhan.</p>
   </div>
 
-  <h3><span class="no">3.1</span> Molaritas (M)</h3>
+  <h3 id="s3-1"><span class="no">3.1</span> Molaritas (M)</h3>
   <figure>
     <svg viewBox="0 0 520 210" class="fig" role="img" aria-label="Larutan pekat dan encer dengan volume sama">
       <path d="M60,40 L60,168 Q60,180 72,180 L188,180 Q200,180 200,168 L200,40" class="nf si w3"/>
@@ -644,7 +688,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Rumus aslinya butuh volume dalam <b>liter</b>. Kalau volume dalam mL, dibagi 1000 dulu. Membagi dengan (mL ÷ 1000) sama aja dengan dikali 1000/mL. Cuma jalan pintas.</p>
   </div>
 
-  <h3><span class="no">3.2</span> Pengenceran</h3>
+  <h3 id="s3-2"><span class="no">3.2</span> Pengenceran</h3>
   <figure>
     <svg viewBox="0 0 520 220" class="fig" role="img" aria-label="Pengenceran menambah air tanpa menambah zat">
       <path d="M40,80 L40,180 Q40,190 50,190 L140,190 Q150,190 150,180 L150,80" class="nf si w3"/>
@@ -671,13 +715,13 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p><b>V₂ = volume akhir total</b>, bukan air yang ditambahkan. Kalau ditanya "berapa air yang ditambahkan", jawabannya <span class="m"><i>V</i>₂ − <i>V</i>₁</span>.</p>
   </div>
 
-  <h3><span class="no">3.3</span> Pencampuran</h3>
+  <h3 id="s3-3"><span class="no">3.3</span> Pencampuran</h3>
   <div class="rumus"><div class="big"><i>M</i><sub>campuran</sub> = <span class="fr"><span><i>M</i>₁<i>V</i>₁ + <i>M</i>₂<i>V</i>₂</span><span><i>V</i>₁ + <i>V</i>₂</span></span></div><div class="cap">dua larutan zat yang sama dicampur</div></div>
   <div class="box why"><span class="lbl">Kenapa begitu?</span>
     <p>Atasnya = mol dari gelas 1 + mol dari gelas 2 (total mol). Bawahnya = volume total. Total mol ÷ total volume = molaritas baru. Hasilnya <b>pasti di antara M₁ dan M₂</b>, jadi bisa dipakai buat cek jawaban.</p>
   </div>
 
-  <h3><span class="no">3.4</span> Molalitas (m)</h3>
+  <h3 id="s3-4"><span class="no">3.4</span> Molalitas (m)</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>m</i> = <span class="fr"><span><i>n</i></span><span>kg pelarut</span></span></div><div class="cap">mol zat terlarut per kg <b>pelarut</b></div></div>
     <div class="rumus"><div class="big"><i>m</i> = <span class="fr"><span>gram</span><span><i>M</i><sub>r</sub></span></span> × <span class="fr"><span>1000</span><span><i>p</i> (gram)</span></span></div><div class="cap">p = massa pelarut dalam gram</div></div>
@@ -692,14 +736,14 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p><b>M besar = volume</b> (liter larutan, wadahnya besar). <b>m kecil = massa</b> (kg pelarutnya, ditimbang).</p>
   </div>
 
-  <h3><span class="no">3.5</span> Fraksi mol (X)</h3>
+  <h3 id="s3-5"><span class="no">3.5</span> Fraksi mol (X)</h3>
   <div class="grid2">
     <div class="rumus"><div class="big"><i>X</i><sub>t</sub> = <span class="fr"><span><i>n</i><sub>t</sub></span><span><i>n</i><sub>t</sub> + <i>n</i><sub>p</sub></span></span></div><div class="cap">t = zat terlarut, p = pelarut</div></div>
     <div class="rumus"><div class="big"><i>X</i><sub>t</sub> + <i>X</i><sub>p</sub> = 1</div><div class="cap">fraksi mol itu "bagian dari keseluruhan"</div></div>
   </div>
   <p>Fraksi mol itu kayak <b>persen tapi dalam bentuk desimal</b>, dihitung dari mol. Nilainya selalu antara 0 dan 1, tanpa satuan.</p>
 
-  <h3><span class="no">3.6</span> Persen dan ppm</h3>
+  <h3 id="s3-6"><span class="no">3.6</span> Persen dan ppm</h3>
   <div class="grid3">
     <div class="rumus"><div class="big">% massa</div><div class="cap">massa zat ÷ massa larutan × 100%</div></div>
     <div class="rumus"><div class="big">% volume</div><div class="cap">volume zat ÷ volume larutan × 100%</div></div>
@@ -710,11 +754,12 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Pembaginya <b>massa larutan</b> (zat + pelarut), bukan massa pelarut aja. 10 gram gula + 90 gram air = larutan 100 gram, jadi kadarnya 10%, bukan 10/90.</p>
   </div>
 
-  <h3><span class="no">3.7</span> Ubah persen ke molaritas</h3>
+  <h3 id="s3-7"><span class="no">3.7</span> Ubah persen ke molaritas</h3>
   <div class="rumus"><div class="big"><i>M</i> = <span class="fr"><span>10 × % × ρ</span><span><i>M</i><sub>r</sub></span></span></div><div class="cap">% = kadar (angkanya saja) · ρ = massa jenis larutan (g/mL)</div></div>
   <div class="box why"><span class="lbl">Dari mana angka 10?</span>
     <p>Anggap ada <b>1 liter larutan</b> = 1000 mL. Massanya = 1000 × ρ gram. Zatnya = % dari itu = 1000 × ρ × %/100 = <b>10 × % × ρ</b> gram. Dibagi Mr → jadi mol dalam 1 liter = molaritas.</p>
   </div>
+  <a class="kelatihan sb3" href="#lat-b3">✍ Latihan bab ini: soal 8–12, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== BAB 4 ===================== -->
@@ -725,7 +770,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Hidrokarbon = senyawa yang isinya <b>cuma C dan H</b>. Contohnya gas LPG, bensin, lilin. Bab ini isinya: kenal atom C, tiga keluarga (alkana, alkena, alkuna), cara kasih nama, isomer, sifat, dan reaksinya.</p>
   </div>
 
-  <h3><span class="no">4.1</span> Atom C punya 4 tangan</h3>
+  <h3 id="s4-1"><span class="no">4.1</span> Atom C punya 4 tangan</h3>
   <p>Atom karbon punya <b>4 elektron valensi</b>, artinya dia selalu bikin <b>4 ikatan</b>. Bayangin 4 tangan yang harus selalu pegangan. Karbon juga bisa pegangan sama sesama karbon, jadi bisa bikin <b>rantai panjang, bercabang, bahkan melingkar</b>. Itu sebabnya senyawa karbon jumlahnya jutaan.</p>
   <h4>C primer, sekunder, tersier, kuartener</h4>
   <p>Caranya: hitung <b>berapa atom C lain</b> yang nempel langsung ke atom C itu.</p>
@@ -762,7 +807,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Yang dihitung cuma tetangga <b>C</b>, bukan H. Gugus CH₃ di ujung cabang itu <b>primer</b> semua, walaupun letaknya "di cabang".</p>
   </div>
 
-  <h3><span class="no">4.2</span> Tiga keluarga: alkana, alkena, alkuna</h3>
+  <h3 id="s4-2"><span class="no">4.2</span> Tiga keluarga: alkana, alkena, alkuna</h3>
   <figure>
     <svg viewBox="0 0 520 180" class="fig" role="img" aria-label="Struktur etana, etena, dan etuna">
       <g class="si w2">
@@ -826,7 +871,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <tr><td class="m">–CH(CH₃)₂</td><td>isopropil (nempel lewat C tengah)</td></tr>
   </table></div>
 
-  <h3><span class="no">4.3</span> Tata nama alkana</h3>
+  <h3 id="s4-3"><span class="no">4.3</span> Tata nama alkana</h3>
   <div class="box step"><span class="lbl">Langkah kasih nama</span>
     <ol>
       <li>Cari <b>rantai C terpanjang</b> → itu rantai utama (namanya dari jumlah C-nya). Rantainya <b>boleh belok</b>.</li>
@@ -864,7 +909,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ul>
   </div>
 
-  <h3><span class="no">4.4</span> Tata nama alkena dan alkuna</h3>
+  <h3 id="s4-4"><span class="no">4.4</span> Tata nama alkena dan alkuna</h3>
   <p>Aturannya sama kayak alkana, plus 2 aturan tambahan:</p>
   <ol>
     <li>Rantai utama <b>wajib memuat ikatan rangkap</b>.</li>
@@ -894,7 +939,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <figcaption>Gambar 4.4 · Rangkap ada di antara C2 dan C3, jadi ditulis "2-pentena" (atau pent-2-ena). Nomor rangkap = nomor C pertama yang kena rangkap.</figcaption>
   </figure>
 
-  <h3><span class="no">4.5</span> Isomer</h3>
+  <h3 id="s4-5"><span class="no">4.5</span> Isomer</h3>
   <p><b>Isomer</b> = rumus molekulnya <b>sama</b>, tapi strukturnya <b>beda</b>. Kayak susunan LEGO: kepingnya sama persis, bentuk jadinya beda.</p>
   <div class="tbl"><table>
     <tr><th>Jenis isomer</th><th>Yang beda</th><th>Contoh</th><th>Ada di</th></tr>
@@ -932,7 +977,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>C₄H₁₀ = <b>2</b> · C₅H₁₂ = <b>3</b> · C₆H₁₄ = <b>5</b> · C₇H₁₆ = <b>9</b>. Pola gampangnya: 2, 3, 5, 9.</p>
   </div>
 
-  <h3><span class="no">4.6</span> Sifat fisika</h3>
+  <h3 id="s4-6"><span class="no">4.6</span> Sifat fisika</h3>
   <figure>
     <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Titik didih alkana C1 sampai C8">
       <line x1="40" y1="210" x2="500" y2="210" class="si w2"/>
@@ -973,7 +1018,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <tr><td>Massa jenis</td><td>lebih kecil dari air → <b>mengapung</b> (minyak di atas air)</td></tr>
   </table></div>
 
-  <h3><span class="no">4.7</span> Sifat kimia (reaksi)</h3>
+  <h3 id="s4-7"><span class="no">4.7</span> Sifat kimia (reaksi)</h3>
   <div class="tbl"><table>
     <tr><th>Reaksi</th><th>Siapa</th><th>Intinya</th></tr>
     <tr><td><b>Pembakaran</b></td><td>semua</td><td>sempurna → CO₂ + H₂O · tak sempurna → CO (racun) atau C (jelaga)</td></tr>
@@ -1013,6 +1058,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   <div class="box tip"><span class="lbl">Uji ikatan rangkap</span>
     <p><b>Air brom</b> (warna cokelat) ditetesin ke alkena atau alkuna → warnanya <b>hilang</b>, karena Br₂ masuk lewat adisi. Ke alkana → warnanya tetap. Ini cara bedain jenuh dan tak jenuh.</p>
   </div>
+  <a class="kelatihan sb4" href="#lat-b4">✍ Latihan bab ini: soal 13–17, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== BAB 5 ===================== -->
@@ -1023,7 +1069,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Termokimia = ngitung <b>panas (kalor)</b> yang keluar atau masuk waktu reaksi terjadi. Kenapa kompor gas bisa panas? Kenapa kompres instan bisa dingin? Jawabannya di sini.</p>
   </div>
 
-  <h3><span class="no">5.1</span> Sistem dan lingkungan</h3>
+  <h3 id="s5-1"><span class="no">5.1</span> Sistem dan lingkungan</h3>
   <p><b>Sistem</b> = yang lagi kita amati (zat-zat yang bereaksi). <b>Lingkungan</b> = semua yang ada di luarnya (gelas, air, udara, tangan kamu).</p>
   <figure>
     <svg viewBox="0 0 520 216" class="fig" role="img" aria-label="Sistem terbuka, tertutup, dan terisolasi">
@@ -1047,7 +1093,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <figcaption>Gambar 5.1 · Gelas terbuka: uap (materi) dan panas bisa keluar. Toples tertutup: cuma panas yang tembus. Termos: idealnya nggak ada yang keluar-masuk.</figcaption>
   </figure>
 
-  <h3><span class="no">5.2</span> Eksoterm dan endoterm</h3>
+  <h3 id="s5-2"><span class="no">5.2</span> Eksoterm dan endoterm</h3>
   <figure>
     <svg viewBox="0 0 520 220" class="fig" role="img" aria-label="Arah kalor pada reaksi eksoterm dan endoterm">
       <rect x="6" y="30" width="242" height="160" rx="14" class="nf smu w1 dash"/>
@@ -1109,7 +1155,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p><b>Eks</b>oterm = <b>Exit</b> (kalor keluar, sekitar panas, ΔH −). <b>En</b>doterm = <b>Enter</b> (kalor masuk, sekitar dingin, ΔH +).</p>
   </div>
 
-  <h3><span class="no">5.3</span> Persamaan termokimia</h3>
+  <h3 id="s5-3"><span class="no">5.3</span> Persamaan termokimia</h3>
   <div class="rumus"><div class="big">H₂(g) + ½O₂(g) → H₂O(l) &nbsp; ΔH = −286 kJ</div><div class="cap">persamaan reaksi + nilai ΔH + wujud zat (s, l, g, aq)</div></div>
   <div class="tbl"><table>
     <tr><th>Kalau persamaannya…</th><th>ΔH-nya…</th></tr>
@@ -1122,7 +1168,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Kalau bikin air melepas 286 kJ, maka <b>memecah</b> air lagi pasti butuh 286 kJ. Naik tangga dan turun tangga beda tingginya sama, cuma arahnya kebalik.</p>
   </div>
 
-  <h3><span class="no">5.4</span> Jenis ΔH standar</h3>
+  <h3 id="s5-4"><span class="no">5.4</span> Jenis ΔH standar</h3>
   <p>"Standar" (tanda °) artinya diukur pada <b>25 °C (298 K) dan 1 atm</b>, dan nilainya <b>per 1 mol</b> zat yang dibahas.</p>
   <div class="tbl"><table>
     <tr><th>Jenis</th><th>Artinya</th><th>Ciri persamaannya</th></tr>
@@ -1138,7 +1184,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ul>
   </div>
 
-  <h3><span class="no">5.5</span> Kalorimeter: ngukur ΔH di lab</h3>
+  <h3 id="s5-5"><span class="no">5.5</span> Kalorimeter: ngukur ΔH di lab</h3>
   <figure>
     <svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Kalorimeter sederhana">
       <path d="M58,62 L74,204 L206,204 L222,62 Z" class="fp sl w3"/>
@@ -1178,7 +1224,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ul>
   </div>
 
-  <h3><span class="no">5.6</span> Hukum Hess</h3>
+  <h3 id="s5-6"><span class="no">5.6</span> Hukum Hess</h3>
   <p><b>ΔH cuma tergantung keadaan awal dan akhir, nggak peduli lewat jalan mana.</b></p>
   <figure>
     <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Diagram Hukum Hess pembentukan CO2">
@@ -1209,13 +1255,13 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ol>
   </div>
 
-  <h3><span class="no">5.7</span> ΔH reaksi dari data ΔH<sub>f</sub>°</h3>
+  <h3 id="s5-7"><span class="no">5.7</span> ΔH reaksi dari data ΔH<sub>f</sub>°</h3>
   <div class="rumus"><div class="big">ΔH = Σ ΔH<sub>f</sub>° produk − Σ ΔH<sub>f</sub>° pereaksi</div><div class="cap">"kanan dikurang kiri" · tiap ΔH<sub>f</sub>° dikali koefisiennya · unsur bebas = 0</div></div>
   <div class="box why"><span class="lbl">Kenapa produk dikurang pereaksi?</span>
     <p>Pakai Hukum Hess: reaksi apa pun bisa dianggap dua langkah. Pereaksi diurai dulu jadi unsur (−ΔH<sub>f</sub> pereaksi), lalu unsurnya dirakit jadi produk (+ΔH<sub>f</sub> produk). Jumlahnya = produk − pereaksi.</p>
   </div>
 
-  <h3><span class="no">5.8</span> ΔH dari energi ikatan</h3>
+  <h3 id="s5-8"><span class="no">5.8</span> ΔH dari energi ikatan</h3>
   <figure>
     <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Diagram energi ikatan putus dan bentuk">
       <line x1="160" y1="36" x2="360" y2="36" class="sw w4"/>
@@ -1255,6 +1301,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
       <li><b>Energi ikatan rata-rata</b> = total energi pemutusan ÷ jumlah ikatan. Contoh: H₂O punya 2 ikatan O–H, jadi energi totalnya dibagi 2.</li>
     </ul>
   </div>
+  <a class="kelatihan sb5" href="#lat-b5">✍ Latihan bab ini: soal 18–23, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== BAB 6 ===================== -->
@@ -1265,7 +1312,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Ada reaksi yang secepat kilat (petasan meledak), ada yang lambat banget (besi berkarat). Bab ini bahas <b>seberapa cepat</b> reaksi terjadi dan <b>apa yang bisa bikin lebih cepat</b>.</p>
   </div>
 
-  <h3><span class="no">6.1</span> Apa itu laju reaksi</h3>
+  <h3 id="s6-1"><span class="no">6.1</span> Apa itu laju reaksi</h3>
   <figure>
     <svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Grafik konsentrasi pereaksi dan produk terhadap waktu">
       <line x1="50" y1="200" x2="496" y2="200" class="si w2" marker-end="url(#ai)"/>
@@ -1287,7 +1334,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <p>Perbandingan laju = <b>perbandingan koefisien</b>. Pada N₂ + 3H₂ → 2NH₃, kalau N₂ berkurang 1 M/s, H₂ berkurang 3 M/s dan NH₃ bertambah 2 M/s.</p>
   </div>
 
-  <h3><span class="no">6.2</span> Teori tumbukan dan energi aktivasi</h3>
+  <h3 id="s6-2"><span class="no">6.2</span> Teori tumbukan dan energi aktivasi</h3>
   <p>Reaksi baru terjadi kalau partikel-partikelnya <b>bertumbukan</b>. Tapi nggak semua tumbukan berhasil. Tumbukan yang berhasil (<b>tumbukan efektif</b>) butuh 2 syarat: <b>energinya cukup</b> dan <b>arahnya pas</b>.</p>
   <figure>
     <svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Tiga jenis tumbukan partikel">
@@ -1318,7 +1365,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   </figure>
   <p><b>Energi aktivasi (Ea)</b> = energi minimum yang dibutuhkan supaya tumbukan bisa jadi reaksi. Anggap aja <b>bukit</b> yang harus dilewati: kalau tenaganya kurang, partikelnya balik lagi.</p>
 
-  <h3><span class="no">6.3</span> Empat faktor yang bikin reaksi lebih cepat</h3>
+  <h3 id="s6-3"><span class="no">6.3</span> Empat faktor yang bikin reaksi lebih cepat</h3>
   <div class="tbl"><table>
     <tr><th>Faktor</th><th>Bikin cepat kalau…</th><th>Kenapa (pakai teori tumbukan)</th></tr>
     <tr><td><b>Konsentrasi</b></td><td>makin pekat</td><td>partikel makin padat → makin <b>sering</b> tumbukan</td></tr>
@@ -1354,7 +1401,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ul>
   </div>
 
-  <h3><span class="no">6.4</span> Katalis</h3>
+  <h3 id="s6-4"><span class="no">6.4</span> Katalis</h3>
   <figure>
     <svg viewBox="0 0 520 210" class="fig" role="img" aria-label="Energi aktivasi tanpa dan dengan katalis">
       <line x1="70" y1="130" x2="235" y2="130" class="smu w1 dash"/>
@@ -1387,7 +1434,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     </ol>
   </div>
 
-  <h3><span class="no">6.5</span> Persamaan laju dan orde reaksi</h3>
+  <h3 id="s6-5"><span class="no">6.5</span> Persamaan laju dan orde reaksi</h3>
   <div class="rumus"><div class="big"><i>v</i> = <i>k</i> [A]<sup><i>x</i></sup> [B]<sup><i>y</i></sup></div><div class="cap">k = tetapan laju · x = orde terhadap A · y = orde terhadap B · orde total = x + y</div></div>
   <p><b>Orde</b> = seberapa besar pengaruh konsentrasi suatu zat ke laju.</p>
   <figure>
@@ -1428,6 +1475,7 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   <div class="box why"><span class="lbl">Kenapa orde nggak bisa dilihat dari koefisien?</span>
     <p>Banyak reaksi sebenarnya terjadi <b>bertahap</b>, kayak antre di beberapa loket. Kecepatan totalnya ditentukan oleh <b>tahap yang paling lambat</b>, dan tahap itu belum tentu melibatkan semua zat sesuai koefisien di persamaan akhir.</p>
   </div>
+  <a class="kelatihan sb6" href="#lat-b6">✍ Latihan bab ini: soal 24–27, dikerjain di kertas ↓</a>
 </section>
 
 <!-- ===================== LEMBAR RUMUS ===================== -->
@@ -1509,70 +1557,316 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
   <div class="bab xl">
     <div class="k">Halaman latihan</div>
     <h2>Latihan Soal per Bab</h2>
-    <p>Kerjakan dulu di kertas, baru ketuk soalnya buat buka pembahasan. Kalau salah, lihat nomor subbab di akhir pembahasan, terus baca lagi bagian itu.</p>
+    <p>Tiap soal punya <b>kertas coretan</b> sendiri. Kerjain dulu, terus ketuk <b>Mulai</b> buat lihat pengerjaannya langkah demi langkah. Warna kartu = warna bab, dan link "baca materi" bawa kamu balik ke subbab yang dipakai.</p>
   </div>
 
-  <h4 class="lh" style="color:var(--b1)">Bab 1 · Konsep Mol</h4>
-  <details><summary><span class="pill p1">Bab 1</span>1. <span class="qtext">Berapa mol dan berapa jumlah molekul dalam 8,8 gram CO₂?</span></summary>
-    <div class="body">Mr CO₂ = 12 + 2(16) = 44 → <span class="m"><i>n</i> = 8,8 ÷ 44 = 0,2 mol</span><br>Molekul = 0,2 × 6,02×10²³ = <b>1,204 × 10²³ molekul</b> <span class="muted">(1.3)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>2. <span class="qtext">Berapa liter volume 3,4 gram gas NH₃ pada keadaan STP?</span></summary>
-    <div class="body">Mr NH₃ = 14 + 3 = 17 → n = 3,4 ÷ 17 = 0,2 mol → <span class="m"><i>V</i> = 0,2 × 22,4 = <b>4,48 L</b></span> <span class="muted">(1.3)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>3. <span class="qtext">Berapa persen kadar nitrogen dalam urea, CO(NH₂)₂?</span></summary>
-    <div class="body">Mr = 12 + 16 + 2(14 + 2) = 60. Ada 2 atom N → 2 × 14 = 28.<br>Kadar N = 28 ÷ 60 × 100% = <b>46,67%</b> <span class="muted">(1.4)</span></div></details>
-  <details><summary><span class="pill p1">Bab 1</span>4. <span class="qtext">Senyawa mengandung 40% C, 6,67% H, dan 53,33% O. Mr senyawa = 180. Tentukan rumus empiris dan rumus molekulnya.</span></summary>
-    <div class="body">Anggap 100 gram. C: 40 ÷ 12 = 3,33 · H: 6,67 ÷ 1 = 6,67 · O: 53,33 ÷ 16 = 3,33<br>Bagi yang terkecil (3,33) → C : H : O = 1 : 2 : 1 → RE = <b>CH₂O</b> (Mr 30)<br>n = 180 ÷ 30 = 6 → RM = <b>C₆H₁₂O₆</b> <span class="muted">(1.4)</span></div></details>
-
-  <h4 class="lh" style="color:var(--b2)">Bab 2 · Pereaksi Pembatas</h4>
-  <details><summary><span class="pill p2">Bab 2</span>5. <span class="qtext">4 gram H₂ direaksikan dengan 48 gram O₂: 2H₂ + O₂ → 2H₂O. Tentukan pereaksi pembatas, massa air yang terbentuk, dan massa zat yang bersisa.</span></summary>
-    <div class="body">mol H₂ = 4 ÷ 2 = 2 · mol O₂ = 48 ÷ 32 = 1,5<br>Bagi koefisien: H₂ 2 ÷ 2 = <b>1</b> · O₂ 1,5 ÷ 1 = 1,5 → <b>H₂ pembatas</b>
-      <div class="tbl"><table><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr><tr><td>M</td><td>2</td><td>1,5</td><td>0</td></tr><tr><td>R</td><td>−2</td><td>−1</td><td>+2</td></tr><tr><td>S</td><td>0</td><td>0,5</td><td>2</td></tr></table></div>
-      Air = 2 × 18 = <b>36 gram</b> · Sisa O₂ = 0,5 × 32 = <b>16 gram</b> <span class="muted">(2.2)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>6. <span class="qtext">4,8 gram Mg dimasukkan ke 100 mL HCl 2 M: Mg + 2HCl → MgCl₂ + H₂. Berapa liter gas H₂ (STP) yang terbentuk, dan berapa gram Mg yang tersisa?</span></summary>
-    <div class="body">mol Mg = 4,8 ÷ 24 = 0,2 · mol HCl = 2 × 0,1 = 0,2<br>Bagi koefisien: Mg 0,2 ÷ 1 = 0,2 · HCl 0,2 ÷ 2 = <b>0,1</b> → <b>HCl pembatas</b> (padahal mol-nya sama!)<br>H₂ = ½ × 0,2 = 0,1 mol → <b>2,24 L</b> · Mg bereaksi 0,1 mol, sisa 0,1 mol = <b>2,4 gram</b> <span class="muted">(2.2)</span></div></details>
-  <details><summary><span class="pill p2">Bab 2</span>7. <span class="qtext">10 gram CaCO₃ dipanaskan: CaCO₃ → CaO + CO₂. Berapa gram CaO yang terbentuk?</span></summary>
-    <div class="body">Mr CaCO₃ = 40 + 12 + 48 = 100 → n = 0,1 mol. Koefisien 1 : 1 → CaO 0,1 mol.<br>Mr CaO = 56 → <b>5,6 gram</b> <span class="muted">(2.1)</span></div></details>
-
-  <h4 class="lh" style="color:var(--b4)">Bab 3 · Konsentrasi</h4>
-  <details><summary><span class="pill p4">Bab 3</span>8. <span class="qtext">4 gram NaOH dilarutkan dalam air sampai volumenya 250 mL. Berapa molaritasnya?</span></summary>
-    <div class="body"><span class="m"><i>M</i> = (4 ÷ 40) × (1000 ÷ 250) = 0,1 × 4 = <b>0,4 M</b></span> <span class="muted">(3.1)</span></div></details>
-  <details><summary><span class="pill p4">Bab 3</span>9. <span class="qtext">Berapa mL air yang harus ditambahkan ke 50 mL HCl 2 M supaya konsentrasinya jadi 0,5 M?</span></summary>
-    <div class="body">2 × 50 = 0,5 × V₂ → V₂ = 200 mL<br>Air ditambahkan = 200 − 50 = <b>150 mL</b> (bukan 200!) <span class="muted">(3.2)</span></div></details>
-  <details><summary><span class="pill p4">Bab 3</span>10. <span class="qtext">100 mL larutan urea 0,2 M dicampur dengan 300 mL larutan urea 0,6 M. Berapa molaritas campurannya?</span></summary>
-    <div class="body"><span class="m">(0,2 × 100 + 0,6 × 300) ÷ (100 + 300) = (20 + 180) ÷ 400 = <b>0,5 M</b></span><br>Cek: 0,5 ada di antara 0,2 dan 0,6 ✓ <span class="muted">(3.3)</span></div></details>
-  <details><summary><span class="pill p4">Bab 3</span>11. <span class="qtext">9 gram glukosa (Mr 180) dilarutkan dalam 250 gram air. Berapa molalitasnya?</span></summary>
-    <div class="body"><span class="m"><i>m</i> = (9 ÷ 180) × (1000 ÷ 250) = 0,05 × 4 = <b>0,2 m</b></span> <span class="muted">(3.4)</span></div></details>
-  <details><summary><span class="pill p4">Bab 3</span>12. <span class="qtext">HCl pekat berkadar 36,5% dengan massa jenis 1,2 g/mL. Berapa molaritasnya? (Mr HCl = 36,5)</span></summary>
-    <div class="body"><span class="m"><i>M</i> = (10 × 36,5 × 1,2) ÷ 36,5 = <b>12 M</b></span> <span class="muted">(3.7)</span></div></details>
-
-  <h4 class="lh" style="color:var(--b3)">Bab 4 · Hidrokarbon</h4>
-  <details><summary><span class="pill p3">Bab 4</span>13. <span class="qtext">Beri nama senyawa berikut sesuai IUPAC.</span>
+  <h4 class="lh" id="lat-b1" style="color:var(--b1)">Bab 1 · Konsep Mol <span class="lhs">soal 1–4</span></h4>
+  <div class="soal sb1" id="soal1" data-max="5" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Cari Mr dulu&quot;, &quot;Gram → mol (bagi Mr)&quot;, &quot;Mol → molekul (kali 6,02×10²³)&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 1 · 1.3 Jembatan mol</span><a href="#s1-3">↑ baca materi 1.3</a></div>
+    <div class="soalq"><b>1.</b> <span class="qtext">Berapa mol dan berapa jumlah molekul dalam 8,8 gram CO₂?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Diketahui: massa CO₂ = 8,8 g</div><div class="ln">Ditanya: mol dan jumlah molekul</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">Mr CO₂ = 12 + 2(16) = <span class="lk">44</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="rz">n = massa ÷ Mr</span></div><div class="ln">n = 8,8 ÷ 44 = <span class="lk">0,2 mol</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln"><span class="rz">partikel = n × 6,02×10²³</span></div><div class="ln">= 0,2 × 6,02×10²³ = 1,204 × 10²³</div></div>
+      <div class="jawab2" data-s="5">Jawab: 0,2 mol · 1,204 × 10²³ molekul</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb1" id="soal2" data-max="5" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Cari Mr&quot;, &quot;Gram → mol&quot;, &quot;Mol → liter (STP = 22,4)&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 1 · 1.3 Jembatan mol</span><a href="#s1-3">↑ baca materi 1.3</a></div>
+    <div class="soalq"><b>2.</b> <span class="qtext">Berapa liter volume 3,4 gram gas NH₃ pada keadaan STP?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Diketahui: 3,4 g NH₃, keadaan <span class="st">STP</span></div><div class="ln">Ditanya: volume (liter)</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">Mr NH₃ = 14 + 3(1) = <span class="lk">17</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">n = 3,4 ÷ 17 = <span class="lk">0,2 mol</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln"><span class="rz">V = n × 22,4</span></div><div class="ln">V = 0,2 × 22,4</div></div>
+      <div class="jawab2" data-s="5">Jawab: 4,48 liter</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb1" id="soal3" data-max="4" data-k="[&quot;&quot;, &quot;Cari Mr urea&quot;, &quot;Hitung massa N&quot;, &quot;Masukkan ke rumus kadar&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 1 · 1.4 Kadar unsur</span><a href="#s1-4">↑ baca materi 1.4</a></div>
+    <div class="soalq"><b>3.</b> <span class="qtext">Berapa persen kadar nitrogen dalam urea, CO(NH₂)₂?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Mr CO(NH₂)₂ = 12 + 16 + 2 × (14 + 2)</div><div class="ln">= <span class="lk">60</span> <span class="cat">kurung dikali 2!</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">jumlah atom N = <span class="st">2</span> → 2 × 14 = 28</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="rz">% N = (jumlah atom × Ar) ÷ Mr × 100%</span></div><div class="ln">= 28 ÷ 60 × 100%</div></div>
+      <div class="jawab2" data-s="4">Jawab: kadar N = 46,67%</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb1" id="soal4" data-max="5" data-k="[&quot;&quot;, &quot;Anggap totalnya 100 gram&quot;, &quot;Bagi Ar masing-masing (gram → mol)&quot;, &quot;Bagi semua dengan yang terkecil&quot;, &quot;Cari n pakai Mr&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 1 · 1.4 Rumus empiris</span><a href="#s1-4">↑ baca materi 1.4</a></div>
+    <div class="soalq"><b>4.</b> <span class="qtext">Senyawa mengandung 40% C, 6,67% H, dan 53,33% O. Mr senyawa = 180. Tentukan rumus empiris dan rumus molekulnya.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">C = 40 g · H = 6,67 g · O = 53,33 g</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">C: 40 ÷ 12 = 3,33</div><div class="ln">H: 6,67 ÷ 1 = 6,67</div><div class="ln">O: 53,33 ÷ 16 = 3,33</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">terkecil = <span class="st">3,33</span></div><div class="ln">C : H : O = 1 : 2 : 1 → RE = <span class="lk">CH₂O</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">Mr RE = 12 + 2 + 16 = 30</div><div class="ln"><span class="rz">n = Mr ÷ Mr RE</span> = 180 ÷ 30 = <span class="lk">6</span></div></div>
+      <div class="jawab2" data-s="5">Jawab: RE = CH₂O · RM = (CH₂O)₆ = C₆H₁₂O₆</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <h4 class="lh" id="lat-b2" style="color:var(--b2)">Bab 2 · Pereaksi Pembatas <span class="lhs">soal 5–7</span></h4>
+  <div class="soal sb2" id="soal5" data-max="5" data-k="[&quot;&quot;, &quot;Ubah semua ke mol&quot;, &quot;Bagi koefisien, cari yang terkecil&quot;, &quot;Isi M dan R (ikut koefisien 2 : 1 : 2)&quot;, &quot;Baris S = M − R, lalu ubah ke gram&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 2 · 2.2 Pereaksi pembatas</span><a href="#s2-2">↑ baca materi 2.2</a></div>
+    <div class="soalq"><b>5.</b> <span class="qtext">4 gram H₂ direaksikan dengan 48 gram O₂: 2H₂ + O₂ → 2H₂O. Tentukan pereaksi pembatas, massa air yang terbentuk, dan massa zat yang bersisa.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">H₂ = 4 ÷ 2 = 2 mol</div><div class="ln">O₂ = 48 ÷ 32 = 1,5 mol</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">H₂: 2 ÷ <span class="lk">2</span> = <span class="st">1</span> <span class="cat">terkecil!</span></div><div class="ln">O₂: 1,5 ÷ <span class="lk">1</span> = 1,5</div><div class="ln">→ <span class="mk">H₂ = pembatas</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ktw"><table class="kt"><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr><tr data-s="3"><th>M</th><td>2</td><td>1,5</td><td>0</td></tr><tr data-s="3"><th>R</th><td>−2</td><td>−1</td><td>+2</td></tr><tr data-s="4"><th>S</th><td>0</td><td>0,5</td><td>2</td></tr></table></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">H₂O = 2 × 18 = 36 g</div><div class="ln">sisa O₂ = 0,5 × 32 = 16 g</div></div>
+      <div class="jawab2" data-s="5">Jawab: H₂ pembatas · air 36 g · sisa O₂ 16 g</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb2" id="soal6" data-max="5" data-k="[&quot;&quot;, &quot;Ubah semua ke mol&quot;, &quot;Bagi koefisien&quot;, &quot;Isi tabel M–R (ikut koefisien 1 : 2 : 1 : 1)&quot;, &quot;Baris S, lalu ubah satuan&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 2 · 2.2 Pereaksi pembatas</span><a href="#s2-2">↑ baca materi 2.2</a></div>
+    <div class="soalq"><b>6.</b> <span class="qtext">4,8 gram Mg dimasukkan ke 100 mL HCl 2 M: Mg + 2HCl → MgCl₂ + H₂. Berapa liter gas H₂ (STP) yang terbentuk, dan berapa gram Mg yang tersisa?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Mg = 4,8 ÷ 24 = 0,2 mol</div><div class="ln">HCl = <span class="rz">M × V</span> = 2 × 0,1 L = 0,2 mol</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">Mg: 0,2 ÷ <span class="lk">1</span> = 0,2</div><div class="ln">HCl: 0,2 ÷ <span class="lk">2</span> = <span class="st">0,1</span> → <span class="mk">HCl pembatas</span></div><div class="ln"><span class="cat">mol-nya sama, tapi koefisien beda!</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ktw"><table class="kt"><tr><th></th><th>Mg</th><th>2HCl</th><th>MgCl₂</th><th>H₂</th></tr><tr data-s="3"><th>M</th><td>0,2</td><td>0,2</td><td>0</td><td>0</td></tr><tr data-s="3"><th>R</th><td>−0,1</td><td>−0,2</td><td>+0,1</td><td>+0,1</td></tr><tr data-s="4"><th>S</th><td>0,1</td><td>0</td><td>0,1</td><td>0,1</td></tr></table></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">H₂ = 0,1 × 22,4 = 2,24 L</div><div class="ln">sisa Mg = 0,1 × 24 = 2,4 g</div></div>
+      <div class="jawab2" data-s="5">Jawab: H₂ = 2,24 L · sisa Mg 2,4 g</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb2" id="soal7" data-max="4" data-k="[&quot;&quot;, &quot;Gram → mol&quot;, &quot;Pakai perbandingan koefisien&quot;, &quot;Mol → gram&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 2 · 2.1 Perbandingan koefisien</span><a href="#s2-1">↑ baca materi 2.1</a></div>
+    <div class="soalq"><b>7.</b> <span class="qtext">10 gram CaCO₃ dipanaskan: CaCO₃ → CaO + CO₂. Berapa gram CaO yang terbentuk?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Mr CaCO₃ = 40 + 12 + 3(16) = 100</div><div class="ln">n = 10 ÷ 100 = <span class="lk">0,1 mol</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">CaCO₃ : CaO = <span class="lk">1</span> : <span class="lk">1</span></div><div class="ln">→ CaO = 0,1 mol</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">Mr CaO = 40 + 16 = 56</div><div class="ln">massa = 0,1 × 56</div></div>
+      <div class="jawab2" data-s="4">Jawab: CaO = 5,6 gram</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <h4 class="lh" id="lat-b3" style="color:var(--b3)">Bab 3 · Konsentrasi <span class="lhs">soal 8–12</span></h4>
+  <div class="soal sb3" id="soal8" data-max="4" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Pilih rumus&quot;, &quot;Masukkan angka&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 3 · 3.1 Molaritas</span><a href="#s3-1">↑ baca materi 3.1</a></div>
+    <div class="soalq"><b>8.</b> <span class="qtext">4 gram NaOH dilarutkan dalam air sampai volumenya 250 mL. Berapa molaritasnya?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">gram = 4 · Mr NaOH = 23 + 16 + 1 = 40</div><div class="ln">V = 250 mL</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">M = (gram ÷ Mr) × (1000 ÷ mL)</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">M = (4 ÷ 40) × (1000 ÷ 250)</div><div class="ln">= 0,1 × 4</div></div>
+      <div class="jawab2" data-s="4">Jawab: 0,4 M</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb3" id="soal9" data-max="4" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Pakai rumus pengenceran&quot;, &quot;Yang ditanya air yang DITAMBAH&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 3 · 3.2 Pengenceran</span><a href="#s3-2">↑ baca materi 3.2</a></div>
+    <div class="soalq"><b>9.</b> <span class="qtext">Berapa mL air yang harus ditambahkan ke 50 mL HCl 2 M supaya konsentrasinya jadi 0,5 M?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">M₁ = 2 · V₁ = 50 mL</div><div class="ln">M₂ = 0,5 · V₂ = ?</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">M₁V₁ = M₂V₂</span></div><div class="ln">2 × 50 = 0,5 × V₂ → V₂ = <span class="lk">200 mL</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">air = V₂ − V₁ = 200 − 50 <span class="cat">jebakan: bukan 200!</span></div></div>
+      <div class="jawab2" data-s="4">Jawab: air yang ditambahkan = 150 mL</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb3" id="soal10" data-max="4" data-k="[&quot;&quot;, &quot;Hitung mol tiap larutan (M × V)&quot;, &quot;Jumlahkan&quot;, &quot;Bagi&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 3 · 3.3 Pencampuran</span><a href="#s3-3">↑ baca materi 3.3</a></div>
+    <div class="soalq"><b>10.</b> <span class="qtext">100 mL larutan urea 0,2 M dicampur dengan 300 mL larutan urea 0,6 M. Berapa molaritas campurannya?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">larutan 1: 0,2 × 100 = 20 mmol</div><div class="ln">larutan 2: 0,6 × 300 = 180 mmol</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">total mol = 200 mmol</div><div class="ln">total volume = 400 mL</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="rz">M = total mol ÷ total V</span> = 200 ÷ 400</div></div>
+      <div class="jawab2" data-s="4">Jawab: 0,5 M <span class="cat">cek: di antara 0,2 dan 0,6 ✓</span></div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb3" id="soal11" data-max="4" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Pilih rumus molalitas&quot;, &quot;Masukkan angka&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 3 · 3.4 Molalitas</span><a href="#s3-4">↑ baca materi 3.4</a></div>
+    <div class="soalq"><b>11.</b> <span class="qtext">9 gram glukosa (Mr 180) dilarutkan dalam 250 gram air. Berapa molalitasnya?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">gram = 9 · Mr = 180</div><div class="ln">p = 250 g air <span class="st">(pelarut)</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">m = (gram ÷ Mr) × (1000 ÷ p)</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">m = (9 ÷ 180) × (1000 ÷ 250)</div><div class="ln">= 0,05 × 4</div></div>
+      <div class="jawab2" data-s="4">Jawab: 0,2 m</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb3" id="soal12" data-max="4" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Pilih rumus&quot;, &quot;Masukkan angka&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 3 · 3.7 Persen ke molaritas</span><a href="#s3-7">↑ baca materi 3.7</a></div>
+    <div class="soalq"><b>12.</b> <span class="qtext">HCl pekat berkadar 36,5% dengan massa jenis 1,2 g/mL. Berapa molaritasnya? (Mr HCl = 36,5)</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">% = 36,5 · ρ = 1,2 g/mL · Mr = 36,5</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">M = 10 × % × ρ ÷ Mr</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">M = 10 × <span class="lk">36,5</span> × 1,2 ÷ <span class="lk">36,5</span> <span class="cat">36,5 dicoret</span></div><div class="ln">= 10 × 1,2</div></div>
+      <div class="jawab2" data-s="4">Jawab: 12 M</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <h4 class="lh" id="lat-b4" style="color:var(--b4)">Bab 4 · Hidrokarbon <span class="lhs">soal 13–17</span></h4>
+  <div class="soal sb4" id="soal13" data-max="4" data-k="[&quot;&quot;, &quot;Cari rantai C terpanjang&quot;, &quot;Kasih nomor dari ujung terdekat cabang&quot;, &quot;Sebut cabangnya&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 4 · 4.3 Tata nama alkana</span><a href="#s4-3">↑ baca materi 4.3</a></div>
+    <div class="soalq"><b>13.</b> <span class="qtext">Beri nama senyawa berikut sesuai IUPAC.</span>
     <svg viewBox="0 0 520 120" class="fig qfig" role="img" aria-label="Struktur senyawa untuk diberi nama">
       <g class="si w2"><line x1="88" y1="88" x2="130" y2="88"/><line x1="190" y1="88" x2="222" y2="88"/><line x1="282" y1="88" x2="314" y2="88"/><line x1="374" y1="88" x2="406" y2="88"/><line x1="160" y1="72" x2="160" y2="46"/><line x1="344" y1="72" x2="344" y2="46"/></g>
       <g class="fp s3 w2"><rect x="32" y="72" width="56" height="32" rx="8"/><rect x="130" y="72" width="60" height="32" rx="8"/><rect x="222" y="72" width="60" height="32" rx="8"/><rect x="314" y="72" width="60" height="32" rx="8"/><rect x="406" y="72" width="60" height="32" rx="8"/><rect x="130" y="14" width="60" height="32" rx="8"/><rect x="314" y="14" width="60" height="32" rx="8"/></g>
       <g class="bd" text-anchor="middle"><text x="60" y="93">CH₃</text><text x="160" y="93">CH</text><text x="252" y="93">CH₂</text><text x="344" y="93">CH</text><text x="436" y="93">CH₃</text><text x="160" y="35">CH₃</text><text x="344" y="35">CH₃</text></g>
-    </svg></summary>
-    <div class="body">Rantai terpanjang 5 C (pentana). Dari kiri atau kanan sama-sama dapat cabang di 2 dan 4.<br>Nama: <b>2,4-dimetilpentana</b> <span class="muted">(4.3)</span></div></details>
-  <details><summary><span class="pill p3">Bab 4</span>14. <span class="qtext">Pada senyawa 2,2,4-trimetilpentana, ada berapa atom C primer, sekunder, tersier, dan kuartener?</span></summary>
-    <div class="body">Struktur: CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃<br>C2 nempel ke 4 C → <b>1 kuartener</b> · C4 nempel ke 3 C → <b>1 tersier</b> · C3 nempel ke 2 C → <b>1 sekunder</b> · sisanya (C1, C5, dan 3 metil) → <b>5 primer</b>. Total 8 C ✓ <span class="muted">(4.1)</span></div></details>
-  <details><summary><span class="pill p3">Bab 4</span>15. <span class="qtext">Propena (CH₂=CH–CH₃) direaksikan dengan HBr. Apa nama produk utamanya, dan termasuk reaksi apa?</span></summary>
-    <div class="body">Ikatan rangkap dibuka → <b>reaksi adisi</b>. Markovnikov: H masuk ke CH₂ (H-nya lebih banyak), Br masuk ke C tengah.<br>Produk: CH₃–CHBr–CH₃ = <b>2-bromopropana</b> <span class="muted">(4.7)</span></div></details>
-  <details><summary><span class="pill p3">Bab 4</span>16. <span class="qtext">Urutkan titik didih dari yang paling tinggi: 2,2-dimetilbutana, n-heksana, 2-metilpentana.</span></summary>
-    <div class="body">Ketiganya C₆H₁₄ (Mr sama). Makin bercabang, makin rendah.<br><b>n-heksana (69 °C) &gt; 2-metilpentana (60 °C) &gt; 2,2-dimetilbutana (50 °C)</b> <span class="muted">(4.6)</span></div></details>
-  <details><summary><span class="pill p3">Bab 4</span>17. <span class="qtext">Di antara 1-butena, 2-butena, dan 2-metilpropena, mana yang punya isomer cis–trans?</span></summary>
-    <div class="body">Syaratnya: tiap C rangkap mengikat 2 gugus berbeda.<br>1-butena: C1 mengikat H dan H (sama) ✗ · 2-metilpropena: C2 mengikat CH₃ dan CH₃ (sama) ✗ · 2-butena: tiap C rangkap mengikat H dan CH₃ ✓<br>Jawaban: <b>2-butena</b> <span class="muted">(4.5)</span></div></details>
-
-  <h4 class="lh" style="color:var(--b5)">Bab 5 · Termokimia</h4>
-  <details><summary><span class="pill p5">Bab 5</span>18. <span class="qtext">Saat padatan NH₄Cl dilarutkan dalam air, gelasnya terasa dingin. Reaksi ini eksoterm atau endoterm? Bagaimana tanda ΔH dan arah kalornya?</span></summary>
-    <div class="body">Gelas (lingkungan) jadi dingin → kalor <b>diserap</b> dari lingkungan ke sistem → <b>endoterm</b>, <b>ΔH positif</b>. <span class="muted">(5.2)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>19. <span class="qtext">50 mL NaOH 1 M dicampur dengan 50 mL HCl 1 M di kalorimeter. Suhu naik 6,5 °C. Jika c larutan = 4,2 J/g°C dan massa jenis 1 g/mL, berapa ΔH netralisasinya?</span></summary>
-    <div class="body">m = 100 g → <span class="m"><i>q</i> = 100 × 4,2 × 6,5 = 2730 J = 2,73 kJ</span><br>n = 1 × 0,05 = 0,05 mol → <span class="m">ΔH = −2,73 ÷ 0,05 = <b>−54,6 kJ/mol</b></span> (suhu naik → eksoterm → minus) <span class="muted">(5.5)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>20. <span class="qtext">Diketahui ΔH<sub>f</sub>° CH₄ = −75 kJ/mol, CO₂ = −394 kJ/mol, H₂O(l) = −286 kJ/mol. Hitung ΔH pembakaran CH₄: CH₄ + 2O₂ → CO₂ + 2H₂O.</span></summary>
-    <div class="body">Produk: −394 + 2(−286) = −966 · Pereaksi: −75 + 2(0) = −75 (O₂ unsur bebas)<br><span class="m">ΔH = −966 − (−75) = <b>−891 kJ/mol</b></span> <span class="muted">(5.7)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>21. <span class="qtext">Energi ikatan H–H = 436, Cl–Cl = 242, H–Cl = 431 kJ/mol. Hitung ΔH reaksi H₂ + Cl₂ → 2HCl.</span></summary>
-    <div class="body">Putus (kiri): 436 + 242 = 678 · Bentuk (kanan): 2 × 431 = 862<br><span class="m">ΔH = 678 − 862 = <b>−184 kJ</b></span> <span class="muted">(5.8)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>22. <span class="qtext">Diketahui: S + O₂ → SO₂ ΔH = −297 kJ dan 2SO₂ + O₂ → 2SO₃ ΔH = −198 kJ. Tentukan ΔH untuk S + 3/2 O₂ → SO₃.</span></summary>
-    <div class="body">Persamaan kedua dibagi 2: SO₂ + ½O₂ → SO₃ ΔH = −99 kJ<br>Jumlahkan dengan persamaan pertama (SO₂ dicoret): <span class="m">ΔH = −297 + (−99) = <b>−396 kJ</b></span> <span class="muted">(5.6)</span></div></details>
-  <details><summary><span class="pill p5">Bab 5</span>23. <span class="qtext">Perhatikan diagram energi berikut. Tentukan energi aktivasi, ΔH, dan jenis reaksinya.</span>
+    </svg></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">CH₃–CH–CH₂–CH–CH₃ = <span class="st">5 C</span></div><div class="ln">→ rantai utama: <span class="mk">pentana</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">dari kiri: cabang di <span class="lk">2</span> dan <span class="lk">4</span></div><div class="ln">dari kanan: juga 2 dan 4 (sama aja)</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">2 cabang metil → <span class="mk">di</span>metil</div></div>
+      <div class="jawab2" data-s="4">Jawab: 2,4-dimetilpentana</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb4" id="soal14" data-max="4" data-k="[&quot;&quot;, &quot;Tulis strukturnya&quot;, &quot;Hitung tetangga C tiap atom&quot;, &quot;Kelompokkan&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 4 · 4.1 Jenis atom C</span><a href="#s4-1">↑ baca materi 4.1</a></div>
+    <div class="soalq"><b>14.</b> <span class="qtext">Pada senyawa 2,2,4-trimetilpentana, ada berapa atom C primer, sekunder, tersier, dan kuartener?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃</div><div class="ln">    1     2       3      4      5</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">C1 → 1 · C2 → <span class="lk">4</span> · C3 → 2</div><div class="ln">C4 → 3 · C5 → 1 · 3 metil → 1</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">primer (1): C1, C5, 3 metil = 5</div><div class="ln">sekunder (2): C3 = 1</div><div class="ln">tersier (3): C4 = 1 · kuartener (4): C2 = 1</div></div>
+      <div class="jawab2" data-s="4">Jawab: 5 primer · 1 sekunder · 1 tersier · 1 kuartener <span class="cat">total 8 ✓</span></div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb4" id="soal15" data-max="4" data-k="[&quot;&quot;, &quot;Lihat ikatannya&quot;, &quot;Pakai Markovnikov&quot;, &quot;Br masuk ke C yang lain&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 4 · 4.7 Markovnikov</span><a href="#s4-7">↑ baca materi 4.7</a></div>
+    <div class="soalq"><b>15.</b> <span class="qtext">Propena (CH₂=CH–CH₃) direaksikan dengan HBr. Apa nama produk utamanya, dan termasuk reaksi apa?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">CH₂=CH–CH₃ ada <span class="st">rangkap</span> → reaksi <span class="mk">adisi</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">CH₂ punya <span class="lk">2 H</span> · CH punya 1 H</div><div class="ln">→ H dari HBr masuk ke CH₂ <span class="cat">yang kaya makin kaya</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">CH₃–CH(Br)–CH₃</div></div>
+      <div class="jawab2" data-s="4">Jawab: 2-bromopropana · reaksi adisi</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb4" id="soal16" data-max="4" data-k="[&quot;&quot;, &quot;Cek rumus molekulnya&quot;, &quot;Hitung cabangnya&quot;, &quot;Makin bercabang → makin rendah&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 4 · 4.6 Titik didih</span><a href="#s4-6">↑ baca materi 4.6</a></div>
+    <div class="soalq"><b>16.</b> <span class="qtext">Urutkan titik didih dari yang paling tinggi: 2,2-dimetilbutana, n-heksana, 2-metilpentana.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">ketiganya C₆H₁₄ → Mr <span class="st">sama</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">n-heksana: 0 cabang</div><div class="ln">2-metilpentana: 1 cabang</div><div class="ln">2,2-dimetilbutana: <span class="lk">2</span> cabang</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="cat">bentuknya makin bulat, bidang sentuh makin kecil</span></div></div>
+      <div class="jawab2" data-s="4">Jawab: n-heksana > 2-metilpentana > 2,2-dimetilbutana</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb4" id="soal17" data-max="3" data-k="[&quot;&quot;, &quot;Ingat syaratnya&quot;, &quot;Cek satu-satu&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 4 · 4.5 Isomer cis–trans</span><a href="#s4-5">↑ baca materi 4.5</a></div>
+    <div class="soalq"><b>17.</b> <span class="qtext">Di antara 1-butena, 2-butena, dan 2-metilpropena, mana yang punya isomer cis–trans?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">tiap C rangkap ikat 2 gugus yang <span class="lk">beda</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">1-butena: C1 ikat H dan H → sama ✗</div><div class="ln">2-metilpropena: C2 ikat CH₃ dan CH₃ → sama ✗</div><div class="ln">2-butena: tiap C ikat H dan CH₃ → beda ✓</div></div>
+      <div class="jawab2" data-s="3">Jawab: 2-butena</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <h4 class="lh" id="lat-b5" style="color:var(--b5)">Bab 5 · Termokimia <span class="lhs">soal 18–23</span></h4>
+  <div class="soal sb5" id="soal18" data-max="4" data-k="[&quot;&quot;, &quot;Yang dirasakan tangan = lingkungan&quot;, &quot;Kalor ke mana?&quot;, &quot;Masuk = Enter&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.2 Eksoterm–endoterm</span><a href="#s5-2">↑ baca materi 5.2</a></div>
+    <div class="soalq"><b>18.</b> <span class="qtext">Saat padatan NH₄Cl dilarutkan dalam air, gelasnya terasa dingin. Reaksi ini eksoterm atau endoterm? Bagaimana tanda ΔH dan arah kalornya?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">gelas dingin → suhu <span class="st">lingkungan turun</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">lingkungan kehilangan kalor</div><div class="ln">→ kalor pindah ke sistem (masuk)</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">masuk → <span class="mk">endoterm</span> → ΔH <span class="lk">+</span></div></div>
+      <div class="jawab2" data-s="4">Jawab: endoterm · ΔH positif · kalor dari lingkungan ke sistem</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb5" id="soal19" data-max="5" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Hitung q&quot;, &quot;Hitung mol yang bereaksi&quot;, &quot;Bagi dan kasih minus&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.5 Kalorimeter</span><a href="#s5-5">↑ baca materi 5.5</a></div>
+    <div class="soalq"><b>19.</b> <span class="qtext">50 mL NaOH 1 M dicampur dengan 50 mL HCl 1 M di kalorimeter. Suhu naik 6,5 °C. Jika c larutan = 4,2 J/g°C dan massa jenis 1 g/mL, berapa ΔH netralisasinya?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">m larutan = 50 + 50 = 100 g</div><div class="ln">c = 4,2 · ΔT = 6,5 °C</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">q = m · c · ΔT</span></div><div class="ln">q = 100 × 4,2 × 6,5 = 2730 J = <span class="lk">2,73 kJ</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">n = 1 M × 0,05 L = 0,05 mol</div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln"><span class="rz">ΔH = −q ÷ n</span> = −2,73 ÷ 0,05</div><div class="ln"><span class="cat">suhu naik → eksoterm → minus</span></div></div>
+      <div class="jawab2" data-s="5">Jawab: ΔH = −54,6 kJ/mol</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb5" id="soal20" data-max="5" data-k="[&quot;&quot;, &quot;Pilih rumus&quot;, &quot;Hitung produk (kanan)&quot;, &quot;Hitung pereaksi (kiri)&quot;, &quot;Kurangkan&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.7 ΔH dari ΔHf°</span><a href="#s5-7">↑ baca materi 5.7</a></div>
+    <div class="soalq"><b>20.</b> <span class="qtext">Diketahui ΔH<sub>f</sub>° CH₄ = −75 kJ/mol, CO₂ = −394 kJ/mol, H₂O(l) = −286 kJ/mol. Hitung ΔH pembakaran CH₄: CH₄ + 2O₂ → CO₂ + 2H₂O.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="rz">ΔH = Σ produk − Σ pereaksi</span> <span class="cat">kanan − kiri</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">CO₂ + 2H₂O = −394 + <span class="lk">2</span>(−286) = −966</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">CH₄ + 2O₂ = −75 + 2(<span class="st">0</span>) = −75</div><div class="ln"><span class="cat">O₂ unsur bebas = 0</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">ΔH = −966 − (−75)</div></div>
+      <div class="jawab2" data-s="5">Jawab: ΔH = −891 kJ/mol</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb5" id="soal21" data-max="5" data-k="[&quot;&quot;, &quot;Pilih rumus&quot;, &quot;Ikatan yang putus (kiri)&quot;, &quot;Ikatan yang terbentuk (kanan)&quot;, &quot;Kurangkan&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.8 Energi ikatan</span><a href="#s5-8">↑ baca materi 5.8</a></div>
+    <div class="soalq"><b>21.</b> <span class="qtext">Energi ikatan H–H = 436, Cl–Cl = 242, H–Cl = 431 kJ/mol. Hitung ΔH reaksi H₂ + Cl₂ → 2HCl.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="rz">ΔH = Σ putus − Σ bentuk</span> <span class="cat">kiri − kanan</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">H–H + Cl–Cl = 436 + 242 = 678</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="lk">2</span> × H–Cl = 2 × 431 = 862 <span class="cat">ada koefisien 2</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">ΔH = 678 − 862</div></div>
+      <div class="jawab2" data-s="5">Jawab: ΔH = −184 kJ</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb5" id="soal22" data-max="5" data-k="[&quot;&quot;, &quot;Lihat targetnya&quot;, &quot;Persamaan 1 dipakai apa adanya&quot;, &quot;Persamaan 2 dibagi 2&quot;, &quot;Jumlahkan, SO₂ kiri-kanan dicoret&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.6 Hukum Hess</span><a href="#s5-6">↑ baca materi 5.6</a></div>
+    <div class="soalq"><b>22.</b> <span class="qtext">Diketahui: S + O₂ → SO₂ ΔH = −297 kJ dan 2SO₂ + O₂ → 2SO₃ ΔH = −198 kJ. Tentukan ΔH untuk S + 3/2 O₂ → SO₃.</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">target: S + 3/2 O₂ → SO₃</div><div class="ln">SO₂ nggak ada di target → harus <span class="st">kecoret</span></div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">S + O₂ → SO₂ · ΔH = −297</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">SO₂ + ½O₂ → SO₃</div><div class="ln">ΔH = −198 ÷ <span class="lk">2</span> = −99</div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">ΔH = −297 + (−99)</div></div>
+      <div class="jawab2" data-s="5">Jawab: ΔH = −396 kJ</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb5" id="soal23" data-max="5" data-k="[&quot;&quot;, &quot;Baca angka di diagram&quot;, &quot;Energi aktivasi&quot;, &quot;Perubahan entalpi&quot;, &quot;Tentukan jenisnya&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 5 · 5.2 Diagram energi</span><a href="#s5-2">↑ baca materi 5.2</a></div>
+    <div class="soalq"><b>23.</b> <span class="qtext">Perhatikan diagram energi berikut. Tentukan energi aktivasi, ΔH, dan jenis reaksinya.</span>
     <svg viewBox="0 0 520 200" class="fig qfig" role="img" aria-label="Diagram energi reaksi untuk soal">
       <line x1="60" y1="185" x2="60" y2="14" class="si w2" marker-end="url(#ai)"/>
       <text x="52" y="18" text-anchor="end" class="sm bd">E</text>
@@ -1582,19 +1876,71 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
       <text x="110" y="88" text-anchor="middle" class="sm bd">pereaksi</text>
       <text x="430" y="152" text-anchor="middle" class="sm bd">produk</text>
       <text x="200" y="196" text-anchor="middle" class="sm mu">energi dalam kJ</text>
-    </svg></summary>
-    <div class="body">Ea = puncak − pereaksi = 120 − 50 = <b>70 kJ</b><br>ΔH = produk − pereaksi = −30 − 50 = <b>−80 kJ</b> → produk lebih rendah → <b>eksoterm</b> <span class="muted">(5.2, 6.2)</span></div></details>
-
-  <h4 class="lh" style="color:var(--b6)">Bab 6 · Laju Reaksi</h4>
-  <details><summary><span class="pill p6">Bab 6</span>24. <span class="qtext">Data reaksi A + B → C. Tentukan persamaan laju dan orde totalnya.</span>
-    <div class="tbl qtbl"><table><tr><th>Percobaan</th><th>[A] (M)</th><th>[B] (M)</th><th>v (M/s)</th></tr><tr><td>1</td><td>0,1</td><td>0,1</td><td>2 × 10⁻³</td></tr><tr><td>2</td><td>0,2</td><td>0,1</td><td>8 × 10⁻³</td></tr><tr><td>3</td><td>0,1</td><td>0,2</td><td>4 × 10⁻³</td></tr></table></div></summary>
-    <div class="body">Orde A (pakai 1 dan 2, [B] sama): [A] 2× → v 4× → 2<sup>x</sup> = 4 → <b>x = 2</b><br>Orde B (pakai 1 dan 3, [A] sama): [B] 2× → v 2× → <b>y = 1</b><br>Persamaan laju: <b>v = k[A]²[B]</b>, orde total = <b>3</b> <span class="muted">(6.5)</span></div></details>
-  <details><summary><span class="pill p6">Bab 6</span>25. <span class="qtext">Laju suatu reaksi naik 2 kali tiap suhu naik 10 °C. Pada 20 °C reaksi selesai dalam 80 detik. Berapa lama reaksinya pada 50 °C?</span></summary>
-    <div class="body">ΔT = 30 °C → 30 ÷ 10 = 3 → laju jadi 2³ = 8 kali lebih cepat.<br>Waktu = 80 ÷ 8 = <b>10 detik</b> <span class="muted">(6.3)</span></div></details>
-  <details><summary><span class="pill p6">Bab 6</span>26. <span class="qtext">Pernyataan yang benar tentang katalis adalah… (A) menaikkan energi aktivasi (B) mengubah nilai ΔH (C) menurunkan energi aktivasi dan terbentuk kembali di akhir reaksi (D) menambah jumlah produk</span></summary>
-    <div class="body">Jawaban: <b>C</b>. Katalis menurunkan Ea, tidak mengubah ΔH, tidak menambah produk, dan terbentuk kembali. <span class="muted">(6.4)</span></div></details>
-  <details><summary><span class="pill p6">Bab 6</span>27. <span class="qtext">Pada reaksi 2SO₂ + O₂ → 2SO₃, laju berkurangnya O₂ = 0,02 M/s. Berapa laju terbentuknya SO₃?</span></summary>
-    <div class="body">Perbandingan koefisien O₂ : SO₃ = 1 : 2 → laju SO₃ = 2 × 0,02 = <b>0,04 M/s</b> <span class="muted">(6.1)</span></div></details>
+    </svg></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">pereaksi = 50 · puncak = 120 · produk = −30</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">Ea = puncak − pereaksi</span> = 120 − 50 = <span class="lk">70 kJ</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln"><span class="rz">ΔH = produk − pereaksi</span> = −30 − 50 = <span class="lk">−80 kJ</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln">ΔH negatif → produk lebih rendah → <span class="mk">eksoterm</span></div></div>
+      <div class="jawab2" data-s="5">Jawab: Ea = 70 kJ · ΔH = −80 kJ · eksoterm</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <h4 class="lh" id="lat-b6" style="color:var(--b6)">Bab 6 · Laju Reaksi <span class="lhs">soal 24–27</span></h4>
+  <div class="soal sb6" id="soal24" data-max="5" data-k="[&quot;&quot;, &quot;Orde A: pilih percobaan yang [B]-nya sama&quot;, &quot;Bandingkan kenaikannya&quot;, &quot;Orde B: percobaan 1 dan 3&quot;, &quot;Susun persamaan laju&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 6 · 6.5 Orde reaksi</span><a href="#s6-5">↑ baca materi 6.5</a></div>
+    <div class="soalq"><b>24.</b> <span class="qtext">Data reaksi A + B → C. Tentukan persamaan laju dan orde totalnya.</span>
+    <div class="tbl qtbl"><table><tr><th>Percobaan</th><th>[A] (M)</th><th>[B] (M)</th><th>v (M/s)</th></tr><tr><td>1</td><td>0,1</td><td>0,1</td><td>2 × 10⁻³</td></tr><tr><td>2</td><td>0,2</td><td>0,1</td><td>8 × 10⁻³</td></tr><tr><td>3</td><td>0,1</td><td>0,2</td><td>4 × 10⁻³</td></tr></table></div></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">percobaan 1 dan 2 → [B] = 0,1 (sama) ✓</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">[A]: 0,1 → 0,2 = <span class="lk">2×</span> · v: 2 → 8 = <span class="lk">4×</span></div><div class="ln">2ˣ = 4 → <span class="mk">x = 2</span></div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">[B]: 2× · v: 2 → 4 = 2×</div><div class="ln">2ʸ = 2 → <span class="mk">y = 1</span></div></div>
+      <div class="blk" data-s="4"><span class="no2">4</span><div class="ln"><span class="rz">v = k[A]ˣ[B]ʸ</span> → v = k[A]²[B]</div><div class="ln">orde total = 2 + 1</div></div>
+      <div class="jawab2" data-s="5">Jawab: v = k[A]²[B] · orde total 3</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb6" id="soal25" data-max="4" data-k="[&quot;&quot;, &quot;Hitung berapa kali naik 10 °C&quot;, &quot;Laju jadi berapa kali?&quot;, &quot;Waktu kebalikan laju&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 6 · 6.3 Pengaruh suhu</span><a href="#s6-3">↑ baca materi 6.3</a></div>
+    <div class="soalq"><b>25.</b> <span class="qtext">Laju suatu reaksi naik 2 kali tiap suhu naik 10 °C. Pada 20 °C reaksi selesai dalam 80 detik. Berapa lama reaksinya pada 50 °C?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">ΔT = 50 − 20 = 30 °C</div><div class="ln">30 ÷ 10 = <span class="lk">3</span> kali</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">2^(ΔT/10)</span> = 2³ = <span class="st">8×</span> lebih cepat</div></div>
+      <div class="blk" data-s="3"><span class="no2">3</span><div class="ln">waktu = 80 ÷ 8 <span class="cat">laju dikali, waktu dibagi</span></div></div>
+      <div class="jawab2" data-s="4">Jawab: 10 detik</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb6" id="soal26" data-max="3" data-k="[&quot;&quot;, &quot;Coret yang salah&quot;, &quot;Cek yang tersisa&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 6 · 6.4 Katalis</span><a href="#s6-4">↑ baca materi 6.4</a></div>
+    <div class="soalq"><b>26.</b> <span class="qtext">Pernyataan yang benar tentang katalis adalah… (A) menaikkan energi aktivasi (B) mengubah nilai ΔH (C) menurunkan energi aktivasi dan terbentuk kembali di akhir reaksi (D) menambah jumlah produk</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">A. naikkan Ea ✗ (harusnya turunkan)</div><div class="ln">B. ubah ΔH ✗ · D. tambah produk ✗</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">C. turunkan Ea + terbentuk kembali <span class="lk">✓</span></div></div>
+      <div class="jawab2" data-s="3">Jawab: C</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
+  <div class="soal sb6" id="soal27" data-max="3" data-k="[&quot;&quot;, &quot;Tulis perbandingan koefisien&quot;, &quot;Kalikan&quot;, &quot;Jawaban&quot;]">
+    <div class="stab"><span class="sbab">Bab 6 · 6.1 Laju antar-zat</span><a href="#s6-1">↑ baca materi 6.1</a></div>
+    <div class="soalq"><b>27.</b> <span class="qtext">Pada reaksi 2SO₂ + O₂ → 2SO₃, laju berkurangnya O₂ = 0,02 M/s. Berapa laju terbentuknya SO₃?</span></div>
+    <div class="kertas2">
+      <div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertas kamu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div>
+      <div class="blk" data-s="1"><span class="no2">1</span><div class="ln">2SO₂ + <span class="lk">1</span>O₂ → <span class="lk">2</span>SO₃</div><div class="ln">O₂ : SO₃ = 1 : 2</div></div>
+      <div class="blk" data-s="2"><span class="no2">2</span><div class="ln">laju SO₃ = 2 × laju O₂ = 2 × 0,02</div></div>
+      <div class="jawab2" data-s="3">Jawab: 0,04 M/s</div>
+    </div>
+    <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+    <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+  </div>
 
   <div class="box tip"><span class="lbl">Strategi pas ujian</span>
     <ul>
@@ -1648,6 +1994,30 @@ next.addEventListener('click',function(){cur=cur===4?0:cur+1;show()});
 k.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){next.click()}else if(e.key==='ArrowLeft'){prev.click()}});
 show();
 }
+}
+</script>
+<script>
+{
+const cards=[].slice.call(document.querySelectorAll('.soal'));
+cards.forEach(function(c){
+  const items=[].slice.call(c.querySelectorAll('.kertas2 [data-s]'));
+  const max=+c.dataset.max;
+  let caps=[];try{caps=JSON.parse(c.dataset.k)}catch(e){}
+  const no=c.querySelector('.kno'),tx=c.querySelector('.ktx'),prev=c.querySelector('.kprev'),next=c.querySelector('.knext');
+  const dots=[].slice.call(c.querySelectorAll('.titik i'));
+  let cur=0;
+  const show=function(){
+    items.forEach(function(el){const s=+el.dataset.s;el.classList.toggle('on',el.hasAttribute('data-only')?s===cur:s<=cur)});
+    no.textContent=cur===0?'Belum mulai':(cur===max?'Selesai ✓':'Langkah '+cur+' dari '+max);
+    tx.textContent=cur===0||cur===max?(cur===max?'Cocokin sama jawabanmu.':''):(caps[cur]||'');
+    prev.disabled=cur===0;
+    next.textContent=cur===0?'Mulai langkah 1 →':(cur===max?'Ulang dari awal ↺':'Langkah berikutnya →');
+    dots.forEach(function(d,i){d.classList.toggle('on',i<cur)});
+  };
+  prev.addEventListener('click',function(){if(cur>0){cur--;show()}});
+  next.addEventListener('click',function(){cur=cur===max?0:cur+1;show()});
+  show();
+});
 }
 </script>
 </body>
