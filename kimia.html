@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman Kimia Kelas 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff;
+  --b2:#0b8a69; --b2s:#ddf4ec;
+  --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa;
+  --b5:#c2335b; --b5s:#fde6ee;
+  --why:#7449d4; --whys:#efe8ff;
+  --trap:#b97c00; --traps:#fff3d3;
+  --tip:#13865a; --tips:#e3f6ec;
+  --font-d:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-b:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-m:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:17px; line-height:1.62}
+a{color:inherit}
+main{max-width:820px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.2; text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-.01em}
+h2{font-size:clamp(25px,4.6vw,32px); font-weight:800}
+h3{font-size:22px; font-weight:800; margin-top:36px; display:flex; gap:10px; align-items:baseline}
+h3 .no{font-size:15px; padding:2px 9px; border-radius:8px; color:var(--paper); background:var(--muted); flex:none}
+h4{font-size:17px; font-weight:600; margin-top:22px}
+p{margin:12px 0}
+ul,ol{padding-left:22px; margin:10px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.lead{font-size:18px; color:var(--muted); max-width:62ch}
+
+.hero{padding:36px 0 8px}
+.hero .tag{display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 8px}
+.map a{display:block; text-decoration:none; border-radius:14px; padding:14px 16px; border:1.5px solid var(--line); background:var(--paper)}
+.map a b{display:block; font-family:var(--font-d); font-size:18px}
+.map a span{font-size:14.5px; color:var(--muted); display:block; margin-top:4px; line-height:1.45}
+.map .m1{border-top:6px solid var(--b1)} .map .m1 b{color:var(--b1)}
+.map .m2{border-top:6px solid var(--b2)} .map .m2 b{color:var(--b2)}
+.map .m3{border-top:6px solid var(--b3)} .map .m3 b{color:var(--b3)}
+.map .m4{border-top:6px solid var(--b4)} .map .m4 b{color:var(--b4)}
+.map .m5{border-top:6px solid var(--b5)} .map .m5 b{color:var(--b5)}
+.map .m6{border-top:6px solid var(--why)} .map .m6 b{color:var(--why)}
+
+.bab{margin-top:56px; padding:22px 20px; border-radius:18px; color:var(--paper)}
+.bab .k{font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+.bab h2{margin-top:4px}
+.bab p{margin:8px 0 0; opacity:.95; max-width:62ch}
+.bab.x1{background:var(--b1)} .bab.x2{background:var(--b2)} .bab.x3{background:var(--b3)} .bab.x4{background:var(--b4)} .bab.x5{background:var(--b5)}
+.bab.xr{background:var(--why)} .bab.xl{background:var(--trap)}
+.t1 h3 .no{background:var(--b1)} .t2 h3 .no{background:var(--b2)} .t3 h3 .no{background:var(--b3)} .t4 h3 .no{background:var(--b4)} .t5 h3 .no{background:var(--b5)}
+.t1 h3{color:var(--b1)} .t2 h3{color:var(--b2)} .t3 h3{color:var(--b3)} .t4 h3{color:var(--b4)} .t5 h3{color:var(--b5)}
+
+.m{font-family:var(--font-m); font-size:1.08em; white-space:nowrap}
+.m i, .big i{font-style:italic}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr>span:first-child{border-bottom:1.3px solid currentColor; padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq{white-space:nowrap}
+.sq::before{content:"√"; padding-right:.04em}
+.sq>span{display:inline-block; border-top:1.3px solid currentColor; padding:.12em .12em 0; line-height:1.15}
+.sq:has(.fr)::before{font-size:2em; line-height:0; vertical-align:-.28em; font-weight:300}
+sub,sup{font-size:.72em; line-height:0}
+
+.rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
+.rumus .big{font-family:var(--font-m); font-size:22px; text-align:center; padding:6px 0; white-space:nowrap}
+.rumus .cap{font-size:14px; color:var(--muted); text-align:center}
+.t1 .rumus{border-color:var(--b1); background:var(--b1s)}
+.t2 .rumus{border-color:var(--b2); background:var(--b2s)}
+.t3 .rumus{border-color:var(--b3); background:var(--b3s)}
+.t4 .rumus{border-color:var(--b4); background:var(--b4s)}
+.t5 .rumus{border-color:var(--b5); background:var(--b5s)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0}
+.grid2 .rumus, .grid3 .rumus{margin:0}
+.grid3 .rumus .big{font-size:19px}
+
+.box{margin:16px 0; padding:14px 16px 14px 18px; border-radius:12px; border-left:6px solid}
+.box>.lbl{display:block; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px}
+.box p:first-of-type{margin-top:4px}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+.why{background:var(--whys); border-color:var(--why)} .why>.lbl{color:var(--why)}
+.trap{background:var(--traps); border-color:var(--trap)} .trap>.lbl{color:var(--trap)}
+.tip{background:var(--tips); border-color:var(--tip)} .tip>.lbl{color:var(--tip)}
+.step{background:var(--paper); border-color:var(--muted)} .step>.lbl{color:var(--muted)}
+
+.ex{margin:18px 0; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden}
+.ex .q{padding:14px 16px; border-bottom:1.5px dashed var(--line)}
+.ex .q b.n{display:inline-block; font-family:var(--font-d); font-size:14px; padding:1px 9px; border-radius:7px; margin-right:6px; color:var(--paper)}
+.t1 .ex .q b.n{background:var(--b1)} .t2 .ex .q b.n{background:var(--b2)} .t3 .ex .q b.n{background:var(--b3)} .t4 .ex .q b.n{background:var(--b4)} .t5 .ex .q b.n{background:var(--b5)}
+.ex .a{padding:12px 16px 14px}
+.ex .a ol{margin:6px 0}
+.ans{display:inline-block; font-weight:700; padding:2px 10px; border-radius:8px; background:var(--tips); color:var(--tip); margin-top:6px}
+
+figure{margin:20px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px; padding:0 4px}
+.fig text{font-family:var(--font-b); fill:var(--ink); font-size:13px}
+.fig .mt{font-family:var(--font-m); font-style:italic; font-size:15px}
+.fig .sm{font-size:11.5px}
+.fig .bd{font-weight:700}
+.fig .mu{fill:var(--muted)}
+.fig .tw{fill:var(--paper)}
+.fig .c1{fill:var(--b1)} .fig .c2{fill:var(--b2)} .fig .c3{fill:var(--b3)} .fig .c4{fill:var(--b4)} .fig .c5{fill:var(--b5)} .fig .cw{fill:var(--why)} .fig .ct{fill:var(--trap)}
+.f1{fill:var(--b1)} .f1s{fill:var(--b1s)} .f2{fill:var(--b2)} .f2s{fill:var(--b2s)} .f3{fill:var(--b3)} .f3s{fill:var(--b3s)} .f4{fill:var(--b4)} .f4s{fill:var(--b4s)} .f5{fill:var(--b5)} .f5s{fill:var(--b5s)}
+.fw{fill:var(--why)} .fws{fill:var(--whys)} .ft{fill:var(--trap)} .fts{fill:var(--traps)} .fp{fill:var(--paper)} .fi{fill:var(--ink)} .fm{fill:var(--muted)}
+.s1{stroke:var(--b1)} .s2{stroke:var(--b2)} .s3{stroke:var(--b3)} .s4{stroke:var(--b4)} .s5{stroke:var(--b5)} .sw{stroke:var(--why)} .st{stroke:var(--trap)} .si{stroke:var(--ink)} .smu{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none} .w1{stroke-width:1.25} .w2{stroke-width:2} .w3{stroke-width:3} .w4{stroke-width:4.5} .dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.op5{opacity:.55}
+
+.tbl{margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--paper); border-radius:12px; overflow:hidden}
+th,td{padding:8px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{font-family:var(--font-d); font-weight:600; font-size:15px}
+.t1 th{background:var(--b1s)} .t2 th{background:var(--b2s)} .t3 th{background:var(--b3s)} .t4 th{background:var(--b4s)} .t5 th{background:var(--b5s)}
+.tr th{background:var(--whys)}
+
+details{margin:8px 0; border:1.5px solid var(--line); border-radius:12px; background:var(--paper)}
+details summary{padding:12px 14px; font-weight:700; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 14px; border-top:1.5px dashed var(--line); padding-top:10px}
+.qtext{font-weight:400}
+.pill{display:inline-block; font-size:12.5px; font-weight:700; padding:1px 9px; border-radius:999px; border:1.5px solid currentColor; margin-right:6px}
+.p1{color:var(--b1)} .p2{color:var(--b2)} .p3{color:var(--b3)} .p4{color:var(--b4)} .p5{color:var(--b5)}
+.foot{margin-top:50px; font-size:14px; color:var(--muted)}
+.check li{list-style:none; position:relative; padding-left:4px}
+.check li::before{content:""; position:absolute; left:-22px; top:6px; width:14px; height:14px; border:2px solid var(--muted); border-radius:4px}
+
+
+.ex .vis{padding:10px 16px 6px; border-bottom:1.5px dashed var(--line)}
+.ex .vis svg{display:block; width:100%; height:auto}
+.igrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 6px}
+.icard{background:var(--paper); border:1.5px solid var(--t1c, var(--line)); border-radius:12px; padding:8px 10px 10px; text-align:center}
+.icard svg{display:block; width:100%; height:auto}
+.icard b{display:block; font-family:var(--font-d); font-size:14.5px; margin-top:4px; line-height:1.25}
+.icard .m{display:block; margin-top:4px; font-size:18px}
+.icard small{display:block; color:var(--muted); font-size:12.5px}
+
+.nav{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; align-items:center; scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; font-weight:700; font-size:14px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; color:var(--ink)}
+.nav a.n1{border-color:var(--b1); color:var(--b1)} .nav a.n2{border-color:var(--b2); color:var(--b2)} .nav a.n3{border-color:var(--b3); color:var(--b3)}
+.nav a.n4{border-color:var(--b4); color:var(--b4)} .nav a.n5{border-color:var(--b5); color:var(--b5)}
+.nav a.nr{border-color:var(--why); color:var(--why)} .nav a.nl{border-color:var(--trap); color:var(--trap)}
+.nav a.on{background:currentColor} .nav a.on span{color:var(--paper)}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+/* HP */
+.back{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.back a{display:inline-block;max-width:820px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--b1)}
+.tbl{overflow-x:auto}
+details summary{cursor:pointer}
+details summary::before{content:"+";display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:8px;background:var(--whys);color:var(--why)}
+details[open] summary::before{content:"−"}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.grid3,.map{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr 1fr}
+  h3{font-size:20px}
+  .rumus .big{font-size:20px}
+}
+/* cetak / PDF */
+@page{size:A4; margin:14mm 12mm}
+@media print{
+  body{font-size:14.5px}
+  main{max-width:none; padding:0}
+  .hero{padding-top:0}
+  main>section{break-before:page}
+  main>section#bab1{break-before:auto}
+  .bab{margin-top:0; break-after:avoid}
+  .rumus,.ex .q,figure,tr,.map a,.grid2,.grid3,details summary,.box{break-inside:avoid}
+  .tbl{break-inside:avoid}
+  .icard,.ex .vis{break-inside:avoid}
+  .ex .q{break-after:avoid}
+  h3,h4{break-after:avoid}
+  h3{margin-top:28px}
+}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.hero .cd{margin:0 0 10px 6px}
+.lk{display:inline-block; font-family:var(--font-b); font-size:12px; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; border:1.5px solid var(--muted); color:var(--muted); margin-left:4px; vertical-align:middle; white-space:nowrap}
+.ex .q .lk{margin-left:6px}
+.ex .a .m, details .body .m{white-space:normal}
+.kisi details.kd{background:var(--paper); margin:6px 0}
+.kisi details.kd summary{padding:10px 14px; cursor:pointer; font-weight:700}
+.kisi details.kd ul{margin:0; padding:0 16px 12px 34px}
+.kisi details.kd li{margin:5px 0}
+.kisi details.kd a{font-weight:700; white-space:nowrap}
+
+/* tambahan halaman Kimia: warna bab 6 (zaitun), bar, pemisah halaman latihan */
+:root{--b6:#6b7a00;--b6s:#eff4cc}
+:root[data-theme="dark"]{--b6:#c6dc52;--b6s:#2b3210}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--b6:#c6dc52;--b6s:#2b3210}}
+.t6 h3{color:var(--b6)}
+.t6 h3 .no{background:var(--b6)}
+.t6 .rumus{border-color:var(--b6);background:var(--b6s)}
+.t6 th{background:var(--b6s)}
+.bab.x6{background:var(--b6)}
+.map .m7{border-top:6px solid var(--b6)}
+.map .m7 b{color:var(--b6)}
+.nav a.n6{border-color:var(--b6);color:var(--b6)}
+.f6{fill:var(--b6)}
+.f6s{fill:var(--b6s)}
+.s6{stroke:var(--b6)}
+.fig .c6{fill:var(--b6)}
+.p6{color:var(--b6)}
+.bars{display:grid;gap:8px;margin:12px 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bt{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--b3);border-radius:99px}
+.bv{font-weight:700;white-space:nowrap}
+.pagebreak{margin-top:72px;border-top:3px dashed var(--line);text-align:center}
+.pagebreak span{display:inline-block;transform:translateY(-55%);background:var(--bg);padding:0 12px;font-weight:700;color:var(--muted);font-size:14px}
+.latihan .bab{margin-top:8px}
+.lh{margin-top:28px}
+details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;font-weight:400}
+.qtbl{margin:10px 0 0;font-weight:400}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f3"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f2"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f1"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f4"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f6"/></marker></defs></svg>
+<nav class="nav" aria-label="Navigasi bab">
+  <div class="nav-in">
+    <a href="index.html">← Semua mapel</a>
+    <a href="#mulai"><span>Mulai</span></a>
+    <a class="n1" href="#bab1"><span>1 · Mol</span></a>
+    <a class="n2" href="#bab2"><span>2 · Pereaksi Pembatas</span></a>
+    <a class="n4" href="#bab3"><span>3 · Konsentrasi</span></a>
+    <a class="n3" href="#bab4"><span>4 · Hidrokarbon</span></a>
+    <a class="n5" href="#bab5"><span>5 · Termokimia</span></a>
+    <a class="n6" href="#bab6"><span>6 · Laju Reaksi</span></a>
+    <a class="nr" href="#rumus"><span>Lembar Rumus</span></a>
+    <a class="nl" href="#latihan"><span>Latihan</span></a>
+  </div>
+</nav>
+<main>
+<header class="hero" id="mulai">
+  <span class="tag">Kimia · ASAS Ganjil · Selasa, 1 Des · 07.30</span> <span class="cd" data-start="2026-12-01T07:30" data-end="2026-12-01T09:30"></span>
+  <h1>Rangkuman Kimia Kelas 11</h1>
+  <p class="lead">Isinya <b>materi saja</b>, dari bab 1 sampai 6. Tiap subbab urutannya: <b>konsepnya apa</b> → <b>kenapa rumusnya begitu</b> → <b>cara inget</b> → <b>jebakan</b>. Latihan soal ada di <a href="#latihan">halaman paling bawah</a>, terpisah, jadi nggak ganggu waktu baca materi.</p>
+
+  <div class="map">
+    <a class="m1" href="#bab1"><b>Bab 1 · Konsep Mol</b><span>Ar, Mr, jembatan mol, gas STP, kadar, rumus empiris &amp; molekul.</span></a>
+    <a class="m2" href="#bab2"><b>Bab 2 · Pereaksi Pembatas</b><span>Koefisien = resep, cari yang habis duluan, tabel M–R–S.</span></a>
+    <a class="m4" href="#bab3"><b>Bab 3 · Konsentrasi</b><span>Molaritas, pengenceran, pencampuran, molalitas, fraksi mol, %, ppm.</span></a>
+    <a class="m3" href="#bab4"><b>Bab 4 · Hidrokarbon</b><span>Atom C, alkana–alkena–alkuna, tata nama, isomer, sifat, reaksi.</span></a>
+    <a class="m5" href="#bab5"><b>Bab 5 · Termokimia</b><span>Eksoterm–endoterm, ΔH standar, kalorimeter, Hess, ΔHf, energi ikatan.</span></a>
+    <a class="m7" href="#bab6"><b>Bab 6 · Laju Reaksi</b><span>Tumbukan, energi aktivasi, 4 faktor laju, katalis, orde reaksi.</span></a>
+  </div>
+
+  <div class="box tip"><span class="lbl">Cara pakai</span>
+    <ol>
+      <li>Baca <b>kotak ungu "Kenapa?"</b> dulu. Kalau ngerti asal-usulnya, rumusnya nggak perlu dihafal mati.</li>
+      <li><b>Kotak hijau</b> = cara cepat atau cara inget. <b>Kotak kuning</b> = jebakan yang sering bikin nilai kepotong.</li>
+      <li>Malam ini cukup baca materi + <a href="#rumus">Lembar Rumus</a>. Latihan dikerjain kalau masih ada waktu.</li>
+    </ol>
+  </div>
+  <div class="box step"><span class="lbl">Catatan</span>
+    <p>Belum ada kisi-kisi Kimia, jadi isinya diambil dari semua materi di Classroom XI.6 (Konsep Mol sampai Laju Reaksi). Ar yang dipakai: H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24, S = 32, Cl = 35,5, Ca = 40.</p>
+  </div>
+</header>
+
+<!-- ===================== BAB 1 ===================== -->
+<section class="t1" id="bab1">
+  <div class="bab x1">
+    <div class="k">Bab 1</div>
+    <h2>Konsep Mol</h2>
+    <p>Atom itu kecil banget, nggak mungkin dihitung satu-satu. Jadi kimiawan bikin "paket hitungan" namanya <b>mol</b>. Semua hitungan Kimia (bab 1, 2, 3, bahkan termokimia) jalannya lewat mol.</p>
+  </div>
+
+  <h3><span class="no">1.1</span> Mol itu "lusin"-nya kimia</h3>
+  <figure>
+    <svg viewBox="0 0 520 160" class="fig" role="img" aria-label="Lusin, rim, dan mol sebagai satuan paket">
+      <rect x="6" y="6" width="160" height="148" rx="12" class="fp sl w2"/>
+      <g class="f3s s3 w1">
+        <ellipse cx="30" cy="40" rx="9" ry="12"/><ellipse cx="53" cy="40" rx="9" ry="12"/><ellipse cx="76" cy="40" rx="9" ry="12"/><ellipse cx="99" cy="40" rx="9" ry="12"/><ellipse cx="122" cy="40" rx="9" ry="12"/><ellipse cx="145" cy="40" rx="9" ry="12"/>
+        <ellipse cx="30" cy="72" rx="9" ry="12"/><ellipse cx="53" cy="72" rx="9" ry="12"/><ellipse cx="76" cy="72" rx="9" ry="12"/><ellipse cx="99" cy="72" rx="9" ry="12"/><ellipse cx="122" cy="72" rx="9" ry="12"/><ellipse cx="145" cy="72" rx="9" ry="12"/>
+      </g>
+      <text x="86" y="118" text-anchor="middle" class="bd">1 lusin</text>
+      <text x="86" y="138" text-anchor="middle" class="sm mu">= 12 butir</text>
+      <rect x="180" y="6" width="160" height="148" rx="12" class="fp sl w2"/>
+      <g class="f2s s2 w1">
+        <rect x="206" y="28" width="108" height="8" rx="2"/><rect x="206" y="40" width="108" height="8" rx="2"/><rect x="206" y="52" width="108" height="8" rx="2"/><rect x="206" y="64" width="108" height="8" rx="2"/><rect x="206" y="76" width="108" height="8" rx="2"/>
+      </g>
+      <text x="260" y="118" text-anchor="middle" class="bd">1 rim</text>
+      <text x="260" y="138" text-anchor="middle" class="sm mu">= 500 lembar</text>
+      <rect x="354" y="6" width="160" height="148" rx="12" class="f1s s1 w2"/>
+      <g class="f1">
+        <circle cx="376" cy="30" r="3.5"/><circle cx="389" cy="30" r="3.5"/><circle cx="402" cy="30" r="3.5"/><circle cx="415" cy="30" r="3.5"/><circle cx="428" cy="30" r="3.5"/><circle cx="441" cy="30" r="3.5"/><circle cx="454" cy="30" r="3.5"/><circle cx="467" cy="30" r="3.5"/><circle cx="480" cy="30" r="3.5"/><circle cx="493" cy="30" r="3.5"/>
+        <circle cx="376" cy="44" r="3.5"/><circle cx="389" cy="44" r="3.5"/><circle cx="402" cy="44" r="3.5"/><circle cx="415" cy="44" r="3.5"/><circle cx="428" cy="44" r="3.5"/><circle cx="441" cy="44" r="3.5"/><circle cx="454" cy="44" r="3.5"/><circle cx="467" cy="44" r="3.5"/><circle cx="480" cy="44" r="3.5"/><circle cx="493" cy="44" r="3.5"/>
+        <circle cx="376" cy="58" r="3.5"/><circle cx="389" cy="58" r="3.5"/><circle cx="402" cy="58" r="3.5"/><circle cx="415" cy="58" r="3.5"/><circle cx="428" cy="58" r="3.5"/><circle cx="441" cy="58" r="3.5"/><circle cx="454" cy="58" r="3.5"/><circle cx="467" cy="58" r="3.5"/><circle cx="480" cy="58" r="3.5"/><circle cx="493" cy="58" r="3.5"/>
+        <circle cx="376" cy="72" r="3.5"/><circle cx="389" cy="72" r="3.5"/><circle cx="402" cy="72" r="3.5"/><circle cx="415" cy="72" r="3.5"/><circle cx="428" cy="72" r="3.5"/><circle cx="441" cy="72" r="3.5"/><circle cx="454" cy="72" r="3.5"/><circle cx="467" cy="72" r="3.5"/><circle cx="480" cy="72" r="3.5"/><circle cx="493" cy="72" r="3.5"/>
+        <circle cx="376" cy="86" r="3.5"/><circle cx="389" cy="86" r="3.5"/><circle cx="402" cy="86" r="3.5"/><circle cx="415" cy="86" r="3.5"/><circle cx="428" cy="86" r="3.5"/><circle cx="441" cy="86" r="3.5"/><circle cx="454" cy="86" r="3.5"/><circle cx="467" cy="86" r="3.5"/><circle cx="480" cy="86" r="3.5"/><circle cx="493" cy="86" r="3.5"/>
+      </g>
+      <text x="434" y="118" text-anchor="middle" class="bd c1">1 mol</text>
+      <text x="434" y="138" text-anchor="middle" class="sm">= 6,02 × 10²³ partikel</text>
+    </svg>
+    <figcaption>Gambar 1.1 · Mol cuma nama paket, sama kayak lusin atau rim. Bedanya isinya buanyak banget: 602 ribu triliun triliun.</figcaption>
+  </figure>
+  <div class="rumus"><div class="big">1 mol = 6,02 × 10²³ partikel</div><div class="cap">angka ini disebut <b>bilangan Avogadro</b> (L) · partikel bisa atom (Fe), molekul (H₂O), atau ion (Na⁺)</div></div>
+  <div class="box why"><span class="lbl">Kenapa angkanya aneh banget?</span>
+    <p>Angka itu sengaja dipilih supaya <b>1 mol atom beratnya sama dengan Ar-nya dalam gram</b>. 1 mol karbon = 12 gram, 1 mol oksigen = 16 gram. Jadi tabel periodik langsung jadi "daftar berat per paket". Atomnya nggak perlu dihitung, cukup <b>ditimbang</b>.</p>
+  </div>
+
+  <h3><span class="no">1.2</span> Ar dan Mr</h3>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>A</i><sub>r</sub></div><div class="cap">massa atom relatif · lihat tabel periodik · satu atom</div></div>
+    <div class="rumus"><div class="big"><i>M</i><sub>r</sub> = Σ <i>A</i><sub>r</sub></div><div class="cap">massa molekul relatif · jumlahkan Ar semua atom dalam rumus</div></div>
+  </div>
+  <p>Contoh: <span class="m"><i>M</i><sub>r</sub> H₂SO₄ = 2(1) + 32 + 4(16) = 98</span>. Angka kecil di bawah (indeks) artinya jumlah atomnya, jadi dikali ke Ar.</p>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li><b>Kurung dikali semua</b>: Ca(OH)₂ = 40 + 2 × (16 + 1) = 74, bukan 40 + 16 + 1×2.</li>
+      <li><b>Koefisien di depan nggak masuk Mr</b>. Mr "2H₂O" tetap 18. Angka 2 di depan itu jumlah molnya, bukan bagian rumusnya.</li>
+    </ul>
+  </div>
+
+  <h3><span class="no">1.3</span> Jembatan mol: semua jalan lewat mol</h3>
+  <p>Ini gambar paling penting di bab 1. Mau dari gram ke liter, dari partikel ke gram, atau apa pun, <b>ubah ke mol dulu</b>, baru ke tujuan.</p>
+  <figure>
+    <svg viewBox="0 0 520 330" class="fig" role="img" aria-label="Jembatan mol dengan empat jalur">
+      <rect x="185" y="6" width="150" height="48" rx="12" class="f2s s2 w2"/>
+      <text x="260" y="35" text-anchor="middle" class="bd c2">Jumlah partikel</text>
+      <rect x="185" y="276" width="150" height="48" rx="12" class="f5s s5 w2"/>
+      <text x="260" y="305" text-anchor="middle" class="bd c5">Volume gas (STP)</text>
+      <rect x="6" y="141" width="132" height="48" rx="12" class="f3s s3 w2"/>
+      <text x="72" y="170" text-anchor="middle" class="bd c3">Massa (gram)</text>
+      <rect x="382" y="141" width="132" height="48" rx="12" class="f4s s4 w2"/>
+      <text x="448" y="170" text-anchor="middle" class="bd c4">Larutan (M, V)</text>
+      <circle cx="260" cy="165" r="50" class="f1"/>
+      <text x="260" y="162" text-anchor="middle" class="tw bd" style="font-size:20px">MOL</text>
+      <text x="260" y="184" text-anchor="middle" class="tw">(n)</text>
+      <line x1="248" y1="58" x2="248" y2="112" class="s2 w2" marker-end="url(#ag)"/>
+      <line x1="272" y1="112" x2="272" y2="58" class="s2 w2" marker-end="url(#ag)"/>
+      <text x="240" y="90" text-anchor="end" class="sm c2 bd">÷ 6,02×10²³</text>
+      <text x="280" y="90" class="sm c2 bd">× 6,02×10²³</text>
+      <line x1="248" y1="272" x2="248" y2="218" class="s5 w2" marker-end="url(#ak)"/>
+      <line x1="272" y1="218" x2="272" y2="272" class="s5 w2" marker-end="url(#ak)"/>
+      <text x="240" y="250" text-anchor="end" class="sm c5 bd">÷ 22,4</text>
+      <text x="280" y="250" class="sm c5 bd">× 22,4</text>
+      <line x1="142" y1="156" x2="206" y2="156" class="s3 w2" marker-end="url(#ar)"/>
+      <line x1="206" y1="176" x2="142" y2="176" class="s3 w2" marker-end="url(#ar)"/>
+      <text x="174" y="147" text-anchor="middle" class="sm c3 bd">÷ Mr</text>
+      <text x="174" y="194" text-anchor="middle" class="sm c3 bd">× Mr</text>
+      <line x1="378" y1="156" x2="314" y2="156" class="s4 w2" marker-end="url(#ac)"/>
+      <line x1="314" y1="176" x2="378" y2="176" class="s4 w2" marker-end="url(#ac)"/>
+      <text x="346" y="147" text-anchor="middle" class="sm c4 bd">M × V</text>
+      <text x="346" y="194" text-anchor="middle" class="sm c4 bd">÷ V</text>
+    </svg>
+    <figcaption>Gambar 1.2 · Panah ke tengah = cari mol. Panah keluar = dari mol ke satuan lain. V larutan dalam <b>liter</b>.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>n</i> = <span class="fr"><span>massa</span><span><i>M</i><sub>r</sub></span></span></div><div class="cap">dari gram</div></div>
+    <div class="rumus"><div class="big"><i>n</i> = <span class="fr"><span>jumlah partikel</span><span>6,02 × 10²³</span></span></div><div class="cap">dari jumlah atom / molekul</div></div>
+    <div class="rumus"><div class="big"><i>n</i> = <span class="fr"><span><i>V</i></span><span>22,4</span></span></div><div class="cap">gas pada STP (0 °C, 1 atm), V dalam liter</div></div>
+    <div class="rumus"><div class="big"><i>n</i> = <i>M</i> × <i>V</i></div><div class="cap">larutan, V dalam liter</div></div>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa gas apa pun 22,4 liter per mol?</span>
+    <p>Partikel gas itu jaraknya jauh banget dibanding ukurannya, kayak beberapa orang di lapangan bola. Jadi volume gas ditentukan oleh <b>berapa banyak partikelnya</b>, bukan jenisnya. Makanya 1 mol O₂, 1 mol CO₂, 1 mol H₂ volumenya sama, asal suhu dan tekanannya sama. Ini namanya <b>Hukum Avogadro</b>: <span class="m"><span class="fr"><span><i>V</i>₁</span><span><i>n</i>₁</span></span> = <span class="fr"><span><i>V</i>₂</span><span><i>n</i>₂</span></span></span>.</p>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Kondisi gas</th><th>Volume 1 mol</th><th>Kapan dipakai</th></tr>
+    <tr><td>STP (0 °C, 1 atm)</td><td><b>22,4 L</b></td><td>soal bilang "STP" atau "keadaan standar"</td></tr>
+    <tr><td>RTP (25 °C, 1 atm)</td><td><b>24 L</b> (ada buku pakai 24,4)</td><td>soal bilang "RTP" atau "suhu kamar"</td></tr>
+    <tr><td>Suhu & tekanan lain</td><td class="m"><i>PV</i> = <i>nRT</i></td><td>R = 0,082 L·atm/mol·K, T dalam <b>kelvin</b></td></tr>
+  </table></div>
+  <div class="box tip"><span class="lbl">Cara inget</span>
+    <p><b>"Mol dulu, baru yang lain."</b> Apa pun yang diketahui, ubah ke mol. Apa pun yang ditanya, dari mol. Soal yang kelihatan ribet biasanya cuma dua langkah: ke tengah, lalu keluar.</p>
+  </div>
+
+  <h3><span class="no">1.4</span> Kadar, rumus empiris, rumus molekul</h3>
+  <div class="rumus"><div class="big">% unsur = <span class="fr"><span>jumlah atom × <i>A</i><sub>r</sub></span><span><i>M</i><sub>r</sub> senyawa</span></span> × 100%</div><div class="cap">kadar (persen massa) suatu unsur dalam senyawa</div></div>
+  <p><b>Rumus empiris (RE)</b> = perbandingan jumlah atom yang <b>paling sederhana</b>. <b>Rumus molekul (RM)</b> = jumlah atom yang <b>sebenarnya</b>. RM itu kelipatan RE.</p>
+  <figure>
+    <svg viewBox="0 0 520 130" class="fig" role="img" aria-label="Rumus empiris dikali n jadi rumus molekul">
+      <rect x="20" y="14" width="120" height="44" rx="10" class="f1s s1 w2"/>
+      <text x="80" y="42" text-anchor="middle" class="bd c1" style="font-size:16px">CH₂O</text>
+      <line x1="150" y1="36" x2="280" y2="36" class="s1 w2" marker-end="url(#ab)"/>
+      <text x="215" y="28" text-anchor="middle" class="sm bd">× 6</text>
+      <rect x="292" y="14" width="208" height="44" rx="10" class="f1 s1 w2"/>
+      <text x="396" y="42" text-anchor="middle" class="tw bd" style="font-size:16px">C₆H₁₂O₆ (glukosa)</text>
+      <rect x="20" y="74" width="120" height="44" rx="10" class="f1s s1 w2"/>
+      <text x="80" y="102" text-anchor="middle" class="bd c1" style="font-size:16px">CH₂</text>
+      <line x1="150" y1="96" x2="280" y2="96" class="s1 w2" marker-end="url(#ab)"/>
+      <text x="215" y="88" text-anchor="middle" class="sm bd">× 2</text>
+      <rect x="292" y="74" width="208" height="44" rx="10" class="f1 s1 w2"/>
+      <text x="396" y="102" text-anchor="middle" class="tw bd" style="font-size:16px">C₂H₄ (etena)</text>
+    </svg>
+    <figcaption>Gambar 1.3 · Kiri = rumus empiris (perbandingan paling sederhana). Kanan = rumus molekul (jumlah asli).</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="rumus"><div class="big">(RE)<sub><i>n</i></sub> = RM</div><div class="cap">rumus molekul = rumus empiris dikali n</div></div>
+    <div class="rumus"><div class="big"><i>n</i> = <span class="fr"><span><i>M</i><sub>r</sub> senyawa</span><span><i>M</i><sub>r</sub> RE</span></span></div><div class="cap">cari n pakai Mr</div></div>
+  </div>
+  <div class="box step"><span class="lbl">Langkah cari rumus empiris</span>
+    <ol>
+      <li>Ambil massa atau persen tiap unsur (kalau persen, anggap totalnya 100 gram).</li>
+      <li><b>Bagi dengan Ar</b> masing-masing → dapat perbandingan mol.</li>
+      <li><b>Bagi semua dengan angka terkecil</b> → dapat bilangan bulat (atau dekat bulat).</li>
+      <li>Kalau masih ada ,5 → kalikan semua dengan 2.</li>
+    </ol>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa dibagi Ar dulu?</span>
+    <p>Persen itu perbandingan <b>massa</b>, sedangkan rumus kimia itu perbandingan <b>jumlah atom</b> (mol). Atom O lebih berat dari H, jadi 16 gram O cuma 1 mol, sedangkan 16 gram H itu 16 mol. Bagi Ar = ubah gram ke mol.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Bonus: air kristal (hidrat)</span>
+    <p>Rumus kayak CuSO₄·<i>x</i>H₂O artinya tiap 1 CuSO₄ ngikat <i>x</i> molekul air. Cara cari <i>x</i>: <span class="m"><i>x</i> = mol H₂O ÷ mol garam</span>. Massa air = massa sebelum dipanaskan − massa sesudah dipanaskan.</p>
+  </div>
+</section>
+
+<!-- ===================== BAB 2 ===================== -->
+<section class="t2" id="bab2">
+  <div class="bab x2">
+    <div class="k">Bab 2</div>
+    <h2>Stoikiometri &amp; Pereaksi Pembatas</h2>
+    <p>Persamaan reaksi itu kayak <b>resep masakan</b>. Koefisiennya nunjukin perbandingan bahan. Dan kayak masak beneran, ada bahan yang habis duluan.</p>
+  </div>
+
+  <h3><span class="no">2.1</span> Koefisien = perbandingan mol</h3>
+  <div class="rumus"><div class="big">2H₂ + O₂ → 2H₂O</div><div class="cap">dibaca: 2 mol H₂ bereaksi dengan 1 mol O₂ menghasilkan 2 mol H₂O</div></div>
+  <div class="rumus"><div class="big">mol dicari = <span class="fr"><span>koefisien dicari</span><span>koefisien diketahui</span></span> × mol diketahui</div><div class="cap">dipakai di semua soal stoikiometri</div></div>
+  <div class="box why"><span class="lbl">Kenapa koefisien = perbandingan mol, bukan gram?</span>
+    <p>Koefisien itu jumlah <b>partikel</b>: 2 molekul H₂ ketemu 1 molekul O₂. Kalau dikali 6,02 × 10²³ semua, perbandingannya tetap 2 : 1, cuma satuannya jadi mol. Gram nggak bisa, karena tiap zat beratnya beda.</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Persamaannya <b>wajib setara</b> dulu (jumlah tiap atom di kiri = kanan). Kalau koefisien belum setara, semua hitungan setelahnya salah.</p>
+  </div>
+
+  <h3><span class="no">2.2</span> Pereaksi pembatas: yang habis duluan</h3>
+  <figure>
+    <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Analogi roti dan keju untuk pereaksi pembatas">
+      <text x="260" y="20" text-anchor="middle" class="bd">Resep: 2 roti + 1 keju → 1 sandwich</text>
+      <text x="14" y="52" class="sm bd mu">Punya:</text>
+      <g class="f3s s3 w1">
+        <rect x="64" y="34" width="22" height="28" rx="7"/><rect x="90" y="34" width="22" height="28" rx="7"/><rect x="116" y="34" width="22" height="28" rx="7"/><rect x="142" y="34" width="22" height="28" rx="7"/><rect x="168" y="34" width="22" height="28" rx="7"/><rect x="194" y="34" width="22" height="28" rx="7"/><rect x="220" y="34" width="22" height="28" rx="7"/><rect x="246" y="34" width="22" height="28" rx="7"/><rect x="272" y="34" width="22" height="28" rx="7"/><rect x="298" y="34" width="22" height="28" rx="7"/>
+      </g>
+      <g class="ft">
+        <polygon points="350,62 378,62 378,34"/><polygon points="386,62 414,62 414,34"/><polygon points="422,62 450,62 450,34"/>
+      </g>
+      <text x="190" y="82" text-anchor="middle" class="sm">10 roti → 10 ÷ 2 = <tspan class="bd">5</tspan></text>
+      <text x="400" y="82" text-anchor="middle" class="sm">3 keju → 3 ÷ 1 = <tspan class="bd c2">3</tspan></text>
+      <line x1="260" y1="94" x2="260" y2="122" class="s2 w3" marker-end="url(#ag)"/>
+      <text x="270" y="113" class="sm c2 bd">yang terkecil menang (3)</text>
+      <text x="14" y="160" class="sm bd mu">Hasil:</text>
+      <g transform="translate(64,134)"><rect x="0" y="0" width="46" height="12" rx="5" class="f3s s3 w1"/><rect x="-3" y="12" width="52" height="7" rx="2" class="ft"/><rect x="0" y="19" width="46" height="12" rx="5" class="f3s s3 w1"/></g>
+      <g transform="translate(124,134)"><rect x="0" y="0" width="46" height="12" rx="5" class="f3s s3 w1"/><rect x="-3" y="12" width="52" height="7" rx="2" class="ft"/><rect x="0" y="19" width="46" height="12" rx="5" class="f3s s3 w1"/></g>
+      <g transform="translate(184,134)"><rect x="0" y="0" width="46" height="12" rx="5" class="f3s s3 w1"/><rect x="-3" y="12" width="52" height="7" rx="2" class="ft"/><rect x="0" y="19" width="46" height="12" rx="5" class="f3s s3 w1"/></g>
+      <text x="147" y="186" text-anchor="middle" class="sm bd">3 sandwich</text>
+      <g class="f3s s3 w1 op5">
+        <rect x="300" y="136" width="22" height="28" rx="7"/><rect x="326" y="136" width="22" height="28" rx="7"/><rect x="352" y="136" width="22" height="28" rx="7"/><rect x="378" y="136" width="22" height="28" rx="7"/>
+      </g>
+      <text x="350" y="186" text-anchor="middle" class="sm bd">sisa 4 roti</text>
+      <rect x="40" y="204" width="440" height="36" rx="10" class="f2s s2 w2"/>
+      <text x="260" y="227" text-anchor="middle" class="bd c2">Keju habis duluan → keju = pereaksi pembatas</text>
+    </svg>
+    <figcaption>Gambar 2.1 · Roti lebih banyak, tapi yang menentukan jumlah sandwich adalah keju. Itulah pereaksi pembatas.</figcaption>
+  </figure>
+  <p><b>Pereaksi pembatas</b> = pereaksi yang <b>habis duluan</b>. Dia yang menentukan berapa banyak produk terbentuk. Pereaksi yang lain pasti <b>bersisa</b>.</p>
+  <div class="box step"><span class="lbl">Langkah ngerjain</span>
+    <ol>
+      <li>Setarakan persamaan reaksi.</li>
+      <li>Ubah semua pereaksi ke <b>mol</b>.</li>
+      <li><b>Bagi mol dengan koefisiennya</b> masing-masing.</li>
+      <li>Hasil bagi paling kecil = <b>pereaksi pembatas</b>.</li>
+      <li>Pakai <b>mol pembatas</b> buat ngitung zat lain (pakai perbandingan koefisien).</li>
+      <li>Sisa = mol mula-mula − mol yang bereaksi.</li>
+    </ol>
+  </div>
+  <p>Biar rapi, pakai <b>tabel M–R–S</b> (Mula-mula, Reaksi, Sisa). Ini isinya pakai contoh roti-keju:</p>
+  <div class="tbl"><table>
+    <tr><th></th><th>2 Roti</th><th>+ 1 Keju</th><th>→ 1 Sandwich</th></tr>
+    <tr><td><b>M</b> (mula-mula)</td><td>10</td><td>3</td><td>0</td></tr>
+    <tr><td><b>R</b> (reaksi)</td><td>−6</td><td>−3</td><td>+3</td></tr>
+    <tr><td><b>S</b> (sisa)</td><td>4</td><td><b>0 (habis)</b></td><td>3</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Kenapa harus dibagi koefisien dulu?</span>
+    <p>Karena tiap bahan "dipakainya" beda banyak. Roti dipakai 2 per sandwich, keju cuma 1. Membagi dengan koefisien = ngitung <b>"bahan ini cukup buat berapa kali resep?"</b>. Yang cukupnya paling sedikit, itu yang habis duluan.</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li><b>Mol paling kecil belum tentu pembatas!</b> Contoh N₂ + 3H₂ → 2NH₃ dengan 2 mol N₂ dan 3 mol H₂: H₂ lebih banyak, tapi 3 ÷ 3 = 1 lebih kecil dari 2 ÷ 1 = 2. Jadi justru <b>H₂ yang pembatas</b>.</li>
+      <li>Baris <b>R</b> selalu sebanding koefisien. Pereaksi bertanda minus, produk plus.</li>
+      <li>Produk biasanya mulai dari 0 di baris M.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== BAB 3 ===================== -->
+<section class="t4" id="bab3">
+  <div class="bab x4">
+    <div class="k">Bab 3</div>
+    <h2>Konsentrasi Larutan</h2>
+    <p>Konsentrasi = <b>seberapa "pekat"</b> larutan. Kayak sirup: sendok sirupnya sama, tapi kalau airnya sedikit rasanya kental, kalau airnya banyak jadi encer. Ada beberapa cara ngukurnya, tergantung kebutuhan.</p>
+  </div>
+
+  <h3><span class="no">3.1</span> Molaritas (M)</h3>
+  <figure>
+    <svg viewBox="0 0 520 210" class="fig" role="img" aria-label="Larutan pekat dan encer dengan volume sama">
+      <path d="M60,40 L60,168 Q60,180 72,180 L188,180 Q200,180 200,168 L200,40" class="nf si w3"/>
+      <rect x="63" y="76" width="134" height="101" rx="6" class="f4s"/>
+      <g class="f4">
+        <circle cx="80" cy="95" r="5"/><circle cx="102" cy="88" r="5"/><circle cx="125" cy="100" r="5"/><circle cx="150" cy="90" r="5"/><circle cx="176" cy="97" r="5"/>
+        <circle cx="90" cy="118" r="5"/><circle cx="115" cy="125" r="5"/><circle cx="140" cy="116" r="5"/><circle cx="165" cy="124" r="5"/><circle cx="186" cy="114" r="5"/>
+        <circle cx="78" cy="145" r="5"/><circle cx="104" cy="150" r="5"/><circle cx="128" cy="142" r="5"/><circle cx="154" cy="152" r="5"/><circle cx="180" cy="143" r="5"/>
+        <circle cx="92" cy="168" r="5"/><circle cx="118" cy="166" r="5"/><circle cx="143" cy="170" r="5"/><circle cx="170" cy="167" r="5"/>
+      </g>
+      <text x="130" y="200" text-anchor="middle" class="bd c4">Pekat: banyak zat per liter</text>
+      <path d="M320,40 L320,168 Q320,180 332,180 L448,180 Q460,180 460,168 L460,40" class="nf si w3"/>
+      <rect x="323" y="76" width="134" height="101" rx="6" class="f4s"/>
+      <g class="f4">
+        <circle cx="350" cy="100" r="5"/><circle cx="420" cy="92" r="5"/><circle cx="385" cy="135" r="5"/><circle cx="440" cy="150" r="5"/><circle cx="345" cy="160" r="5"/>
+      </g>
+      <text x="390" y="200" text-anchor="middle" class="bd c4">Encer: sedikit zat per liter</text>
+      <text x="130" y="30" text-anchor="middle" class="sm mu">1 liter</text>
+      <text x="390" y="30" text-anchor="middle" class="sm mu">1 liter</text>
+    </svg>
+    <figcaption>Gambar 3.1 · Volume sama, jumlah zat terlarut (titik) beda. Molaritas = berapa mol titik per liter larutan.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>M</i> = <span class="fr"><span><i>n</i></span><span><i>V</i> (L)</span></span></div><div class="cap">mol zat terlarut per liter <b>larutan</b> · satuan M = mol/L</div></div>
+    <div class="rumus"><div class="big"><i>M</i> = <span class="fr"><span>gram</span><span><i>M</i><sub>r</sub></span></span> × <span class="fr"><span>1000</span><span>mL</span></span></div><div class="cap">versi langsung kalau diketahui gram dan mL</div></div>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa ada 1000/mL?</span>
+    <p>Rumus aslinya butuh volume dalam <b>liter</b>. Kalau volume dalam mL, dibagi 1000 dulu. Membagi dengan (mL ÷ 1000) sama aja dengan dikali 1000/mL. Cuma jalan pintas.</p>
+  </div>
+
+  <h3><span class="no">3.2</span> Pengenceran</h3>
+  <figure>
+    <svg viewBox="0 0 520 220" class="fig" role="img" aria-label="Pengenceran menambah air tanpa menambah zat">
+      <path d="M40,80 L40,180 Q40,190 50,190 L140,190 Q150,190 150,180 L150,80" class="nf si w3"/>
+      <rect x="43" y="140" width="104" height="47" rx="5" class="f4"/>
+      <g class="fp"><circle cx="62" cy="158" r="5"/><circle cx="84" cy="168" r="5"/><circle cx="106" cy="155" r="5"/><circle cx="128" cy="166" r="5"/><circle cx="72" cy="178" r="5"/><circle cx="116" cy="178" r="5"/></g>
+      <text x="95" y="62" text-anchor="middle" class="sm bd">V₁ = 100 mL</text>
+      <text x="95" y="210" text-anchor="middle" class="sm bd c4">M₁ = 3 M</text>
+      <line x1="170" y1="130" x2="300" y2="130" class="s4 w3" marker-end="url(#ac)"/>
+      <path d="M235,82 C228,95 222,102 222,110 A13,13 0 0 0 248,110 C248,102 242,95 235,82 Z" class="f4s s4 w2"/>
+      <text x="235" y="152" text-anchor="middle" class="sm bd">+ air 200 mL</text>
+      <path d="M320,30 L320,180 Q320,190 330,190 L480,190 Q490,190 490,180 L490,30" class="nf si w3"/>
+      <rect x="323" y="50" width="164" height="137" rx="5" class="f4s"/>
+      <g class="f4"><circle cx="350" cy="80" r="5"/><circle cx="440" cy="70" r="5"/><circle cx="395" cy="115" r="5"/><circle cx="460" cy="140" r="5"/><circle cx="345" cy="160" r="5"/><circle cx="410" cy="172" r="5"/></g>
+      <text x="405" y="22" text-anchor="middle" class="sm bd">V₂ = 300 mL</text>
+      <text x="405" y="210" text-anchor="middle" class="sm bd c4">M₂ = 1 M</text>
+    </svg>
+    <figcaption>Gambar 3.2 · Jumlah titik (mol zat) tetap 6, cuma airnya nambah. Volume 3× lebih besar, konsentrasinya jadi ⅓.</figcaption>
+  </figure>
+  <div class="rumus"><div class="big"><i>M</i>₁ · <i>V</i>₁ = <i>M</i>₂ · <i>V</i>₂</div><div class="cap">sebelum diencerkan = sesudah diencerkan</div></div>
+  <div class="box why"><span class="lbl">Kenapa M₁V₁ = M₂V₂?</span>
+    <p><span class="m"><i>M</i> × <i>V</i> = <i>n</i></span> (mol). Waktu diencerkan, yang ditambah cuma air, <b>zat terlarutnya nggak nambah</b>. Jadi mol sebelum = mol sesudah. Ruas kiri dan kanan itu sama-sama "jumlah mol".</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p><b>V₂ = volume akhir total</b>, bukan air yang ditambahkan. Kalau ditanya "berapa air yang ditambahkan", jawabannya <span class="m"><i>V</i>₂ − <i>V</i>₁</span>.</p>
+  </div>
+
+  <h3><span class="no">3.3</span> Pencampuran</h3>
+  <div class="rumus"><div class="big"><i>M</i><sub>campuran</sub> = <span class="fr"><span><i>M</i>₁<i>V</i>₁ + <i>M</i>₂<i>V</i>₂</span><span><i>V</i>₁ + <i>V</i>₂</span></span></div><div class="cap">dua larutan zat yang sama dicampur</div></div>
+  <div class="box why"><span class="lbl">Kenapa begitu?</span>
+    <p>Atasnya = mol dari gelas 1 + mol dari gelas 2 (total mol). Bawahnya = volume total. Total mol ÷ total volume = molaritas baru. Hasilnya <b>pasti di antara M₁ dan M₂</b>, jadi bisa dipakai buat cek jawaban.</p>
+  </div>
+
+  <h3><span class="no">3.4</span> Molalitas (m)</h3>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>m</i> = <span class="fr"><span><i>n</i></span><span>kg pelarut</span></span></div><div class="cap">mol zat terlarut per kg <b>pelarut</b></div></div>
+    <div class="rumus"><div class="big"><i>m</i> = <span class="fr"><span>gram</span><span><i>M</i><sub>r</sub></span></span> × <span class="fr"><span>1000</span><span><i>p</i> (gram)</span></span></div><div class="cap">p = massa pelarut dalam gram</div></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Molaritas (M besar)</th><th>Molalitas (m kecil)</th></tr>
+    <tr><td>Pembagi</td><td>volume <b>larutan</b> (liter)</td><td>massa <b>pelarut</b> (kg)</td></tr>
+    <tr><td>Satuan</td><td>mol/L = M</td><td>mol/kg = m</td></tr>
+    <tr><td>Kena pengaruh suhu?</td><td>ya (volume bisa memuai)</td><td>tidak (massa tetap)</td></tr>
+  </table></div>
+  <div class="box tip"><span class="lbl">Cara inget</span>
+    <p><b>M besar = volume</b> (liter larutan, wadahnya besar). <b>m kecil = massa</b> (kg pelarutnya, ditimbang).</p>
+  </div>
+
+  <h3><span class="no">3.5</span> Fraksi mol (X)</h3>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>X</i><sub>t</sub> = <span class="fr"><span><i>n</i><sub>t</sub></span><span><i>n</i><sub>t</sub> + <i>n</i><sub>p</sub></span></span></div><div class="cap">t = zat terlarut, p = pelarut</div></div>
+    <div class="rumus"><div class="big"><i>X</i><sub>t</sub> + <i>X</i><sub>p</sub> = 1</div><div class="cap">fraksi mol itu "bagian dari keseluruhan"</div></div>
+  </div>
+  <p>Fraksi mol itu kayak <b>persen tapi dalam bentuk desimal</b>, dihitung dari mol. Nilainya selalu antara 0 dan 1, tanpa satuan.</p>
+
+  <h3><span class="no">3.6</span> Persen dan ppm</h3>
+  <div class="grid3">
+    <div class="rumus"><div class="big">% massa</div><div class="cap">massa zat ÷ massa larutan × 100%</div></div>
+    <div class="rumus"><div class="big">% volume</div><div class="cap">volume zat ÷ volume larutan × 100%</div></div>
+    <div class="rumus"><div class="big">ppm</div><div class="cap">massa zat ÷ massa larutan × 10⁶</div></div>
+  </div>
+  <p><b>ppm</b> (part per million, bagian per sejuta) dipakai buat zat yang <b>sedikit banget</b>, misalnya polutan atau kaporit di air. Untuk larutan encer dalam air, <span class="m">1 ppm = 1 mg per liter</span>.</p>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Pembaginya <b>massa larutan</b> (zat + pelarut), bukan massa pelarut aja. 10 gram gula + 90 gram air = larutan 100 gram, jadi kadarnya 10%, bukan 10/90.</p>
+  </div>
+
+  <h3><span class="no">3.7</span> Ubah persen ke molaritas</h3>
+  <div class="rumus"><div class="big"><i>M</i> = <span class="fr"><span>10 × % × ρ</span><span><i>M</i><sub>r</sub></span></span></div><div class="cap">% = kadar (angkanya saja) · ρ = massa jenis larutan (g/mL)</div></div>
+  <div class="box why"><span class="lbl">Dari mana angka 10?</span>
+    <p>Anggap ada <b>1 liter larutan</b> = 1000 mL. Massanya = 1000 × ρ gram. Zatnya = % dari itu = 1000 × ρ × %/100 = <b>10 × % × ρ</b> gram. Dibagi Mr → jadi mol dalam 1 liter = molaritas.</p>
+  </div>
+</section>
+
+<!-- ===================== BAB 4 ===================== -->
+<section class="t3" id="bab4">
+  <div class="bab x3">
+    <div class="k">Bab 4</div>
+    <h2>Senyawa Hidrokarbon</h2>
+    <p>Hidrokarbon = senyawa yang isinya <b>cuma C dan H</b>. Contohnya gas LPG, bensin, lilin. Bab ini isinya: kenal atom C, tiga keluarga (alkana, alkena, alkuna), cara kasih nama, isomer, sifat, dan reaksinya.</p>
+  </div>
+
+  <h3><span class="no">4.1</span> Atom C punya 4 tangan</h3>
+  <p>Atom karbon punya <b>4 elektron valensi</b>, artinya dia selalu bikin <b>4 ikatan</b>. Bayangin 4 tangan yang harus selalu pegangan. Karbon juga bisa pegangan sama sesama karbon, jadi bisa bikin <b>rantai panjang, bercabang, bahkan melingkar</b>. Itu sebabnya senyawa karbon jumlahnya jutaan.</p>
+  <h4>C primer, sekunder, tersier, kuartener</h4>
+  <p>Caranya: hitung <b>berapa atom C lain</b> yang nempel langsung ke atom C itu.</p>
+  <figure>
+    <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Jenis atom C pada 2,2,3-trimetilpentana">
+      <g class="si w3">
+        <line x1="70" y1="120" x2="450" y2="120"/>
+        <line x1="170" y1="40" x2="170" y2="200"/>
+        <line x1="270" y1="40" x2="270" y2="120"/>
+      </g>
+      <circle cx="70" cy="120" r="22" class="f2"/><text x="70" y="125" text-anchor="middle" class="tw bd">1°</text>
+      <circle cx="170" cy="120" r="22" class="f3"/><text x="170" y="125" text-anchor="middle" class="tw bd">4°</text>
+      <circle cx="270" cy="120" r="22" class="f5"/><text x="270" y="125" text-anchor="middle" class="tw bd">3°</text>
+      <circle cx="360" cy="120" r="22" class="f4"/><text x="360" y="125" text-anchor="middle" class="tw bd">2°</text>
+      <circle cx="450" cy="120" r="22" class="f2"/><text x="450" y="125" text-anchor="middle" class="tw bd">1°</text>
+      <circle cx="170" cy="40" r="22" class="f2"/><text x="170" y="45" text-anchor="middle" class="tw bd">1°</text>
+      <circle cx="170" cy="200" r="22" class="f2"/><text x="170" y="205" text-anchor="middle" class="tw bd">1°</text>
+      <circle cx="270" cy="40" r="22" class="f2"/><text x="270" y="45" text-anchor="middle" class="tw bd">1°</text>
+      <text x="196" y="80" class="sm c3 bd">4 tetangga</text>
+      <text x="296" y="80" class="sm c5 bd">3 tetangga</text>
+      <text x="360" y="162" text-anchor="middle" class="sm c4 bd">2 tetangga</text>
+      <text x="450" y="162" text-anchor="middle" class="sm c2 bd">1 tetangga</text>
+    </svg>
+    <figcaption>Gambar 4.1 · Tiap bulatan = 1 atom C (atom H tidak digambar). Angka = jenisnya, dihitung dari jumlah tetangga C.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th>Jenis</th><th>Nempel ke berapa atom C lain</th></tr>
+    <tr><td><b style="color:var(--b2)">Primer (1°)</b></td><td>1</td></tr>
+    <tr><td><b style="color:var(--b4)">Sekunder (2°)</b></td><td>2</td></tr>
+    <tr><td><b style="color:var(--b5)">Tersier (3°)</b></td><td>3</td></tr>
+    <tr><td><b style="color:var(--b3)">Kuartener (4°)</b></td><td>4</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <p>Yang dihitung cuma tetangga <b>C</b>, bukan H. Gugus CH₃ di ujung cabang itu <b>primer</b> semua, walaupun letaknya "di cabang".</p>
+  </div>
+
+  <h3><span class="no">4.2</span> Tiga keluarga: alkana, alkena, alkuna</h3>
+  <figure>
+    <svg viewBox="0 0 520 180" class="fig" role="img" aria-label="Struktur etana, etena, dan etuna">
+      <g class="si w2">
+        <line x1="78" y1="80" x2="102" y2="80"/>
+        <line x1="65" y1="67" x2="65" y2="53"/><line x1="65" y1="93" x2="65" y2="107"/><line x1="52" y1="80" x2="38" y2="80"/>
+        <line x1="115" y1="67" x2="115" y2="53"/><line x1="115" y1="93" x2="115" y2="107"/><line x1="128" y1="80" x2="142" y2="80"/>
+        <line x1="248" y1="76" x2="272" y2="76"/><line x1="248" y1="84" x2="272" y2="84"/>
+        <line x1="226" y1="71" x2="214" y2="59"/><line x1="226" y1="89" x2="214" y2="101"/>
+        <line x1="294" y1="71" x2="306" y2="59"/><line x1="294" y1="89" x2="306" y2="101"/>
+        <line x1="418" y1="73" x2="442" y2="73"/><line x1="418" y1="80" x2="442" y2="80"/><line x1="418" y1="87" x2="442" y2="87"/>
+        <line x1="392" y1="80" x2="380" y2="80"/><line x1="468" y1="80" x2="480" y2="80"/>
+      </g>
+      <g class="bd" style="font-size:16px">
+        <text x="65" y="86" text-anchor="middle" class="c3">C</text><text x="115" y="86" text-anchor="middle" class="c3">C</text>
+        <text x="65" y="48" text-anchor="middle">H</text><text x="65" y="124" text-anchor="middle">H</text><text x="28" y="86" text-anchor="middle">H</text>
+        <text x="115" y="48" text-anchor="middle">H</text><text x="115" y="124" text-anchor="middle">H</text><text x="152" y="86" text-anchor="middle">H</text>
+        <text x="235" y="86" text-anchor="middle" class="c3">C</text><text x="285" y="86" text-anchor="middle" class="c3">C</text>
+        <text x="207" y="56" text-anchor="middle">H</text><text x="207" y="116" text-anchor="middle">H</text>
+        <text x="313" y="56" text-anchor="middle">H</text><text x="313" y="116" text-anchor="middle">H</text>
+        <text x="405" y="86" text-anchor="middle" class="c3">C</text><text x="455" y="86" text-anchor="middle" class="c3">C</text>
+        <text x="370" y="86" text-anchor="middle">H</text><text x="490" y="86" text-anchor="middle">H</text>
+      </g>
+      <text x="90" y="152" text-anchor="middle" class="bd">Etana C₂H₆</text>
+      <text x="90" y="170" text-anchor="middle" class="sm mu">ikatan tunggal</text>
+      <text x="260" y="152" text-anchor="middle" class="bd">Etena C₂H₄</text>
+      <text x="260" y="170" text-anchor="middle" class="sm mu">ikatan rangkap 2</text>
+      <text x="430" y="152" text-anchor="middle" class="bd">Etuna C₂H₂</text>
+      <text x="430" y="170" text-anchor="middle" class="sm mu">ikatan rangkap 3</text>
+    </svg>
+    <figcaption>Gambar 4.2 · Tiap C tetap punya 4 tangan. Makin banyak tangan dipakai buat ikatan rangkap, makin sedikit H yang bisa nempel.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th></th><th>Alkana</th><th>Alkena</th><th>Alkuna</th></tr>
+    <tr><td>Ikatan C–C</td><td>tunggal semua</td><td>ada 1 rangkap dua (C=C)</td><td>ada 1 rangkap tiga (C≡C)</td></tr>
+    <tr><td>Rumus umum</td><td class="m">C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></td><td class="m">C<sub><i>n</i></sub>H<sub>2<i>n</i></sub></td><td class="m">C<sub><i>n</i></sub>H<sub>2<i>n</i>−2</sub></td></tr>
+    <tr><td>Akhiran nama</td><td><b>-ana</b></td><td><b>-ena</b></td><td><b>-una</b></td></tr>
+    <tr><td>Sifat</td><td>jenuh</td><td>tak jenuh</td><td>tak jenuh</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Kenapa H-nya berkurang 2 tiap ikatan rangkap nambah?</span>
+    <p>Satu ikatan tambahan antar-C makan <b>1 tangan dari tiap C</b>, jadi 2 tangan hilang. Dua tangan itu tadinya megang 2 atom H. Makanya alkana 2n+2, alkena 2n, alkuna 2n−2.</p>
+  </div>
+  <h4>Awalan jumlah C</h4>
+  <div class="tbl"><table>
+    <tr><th>C</th><th>Awalan</th><th>Alkana</th><th>C</th><th>Awalan</th><th>Alkana</th></tr>
+    <tr><td>1</td><td>met-</td><td>metana CH₄</td><td>6</td><td>heks-</td><td>heksana C₆H₁₄</td></tr>
+    <tr><td>2</td><td>et-</td><td>etana C₂H₆</td><td>7</td><td>hept-</td><td>heptana C₇H₁₆</td></tr>
+    <tr><td>3</td><td>prop-</td><td>propana C₃H₈</td><td>8</td><td>okt-</td><td>oktana C₈H₁₈</td></tr>
+    <tr><td>4</td><td>but-</td><td>butana C₄H₁₀</td><td>9</td><td>non-</td><td>nonana C₉H₂₀</td></tr>
+    <tr><td>5</td><td>pent-</td><td>pentana C₅H₁₂</td><td>10</td><td>dek-</td><td>dekana C₁₀H₂₂</td></tr>
+  </table></div>
+  <div class="box tip"><span class="lbl">Cara inget 1–4</span>
+    <p><b>"Mama Erin Pergi Belanja"</b> → <b>Met, Et, Prop, But</b>. Mulai 5 ke atas gampang, mirip angka Yunani: pent(a) = 5 kayak pentagon, heks(a) = 6 kayak heksagon, okt(a) = 8 kayak oktopus (kakinya 8).</p>
+  </div>
+  <h4>Gugus alkil (cabang)</h4>
+  <p>Alkil = alkana yang <b>kehilangan 1 H</b>, jadi punya 1 tangan bebas buat nempel sebagai cabang. Rumusnya <span class="m">C<sub><i>n</i></sub>H<sub>2<i>n</i>+1</sub></span>, akhirannya <b>-il</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Gugus</th><th>Nama</th></tr>
+    <tr><td class="m">–CH₃</td><td>metil</td></tr>
+    <tr><td class="m">–C₂H₅</td><td>etil</td></tr>
+    <tr><td class="m">–CH₂–CH₂–CH₃</td><td>propil</td></tr>
+    <tr><td class="m">–CH(CH₃)₂</td><td>isopropil (nempel lewat C tengah)</td></tr>
+  </table></div>
+
+  <h3><span class="no">4.3</span> Tata nama alkana</h3>
+  <div class="box step"><span class="lbl">Langkah kasih nama</span>
+    <ol>
+      <li>Cari <b>rantai C terpanjang</b> → itu rantai utama (namanya dari jumlah C-nya). Rantainya <b>boleh belok</b>.</li>
+      <li>Kasih nomor dari ujung yang <b>paling dekat dengan cabang</b>.</li>
+      <li>Sebut cabangnya: nomor + nama alkil. Cabang sama → pakai <b>di-</b> (2), <b>tri-</b> (3), <b>tetra-</b> (4).</li>
+      <li>Cabang beda jenis → urut <b>abjad</b> (etil dulu, baru metil). Awalan di/tri nggak ikut diabjad.</li>
+      <li>Format: <b>nomor-cabang + nama rantai utama</b>. Antar-nomor pakai koma, nomor ke huruf pakai tanda hubung.</li>
+    </ol>
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 210" class="fig" role="img" aria-label="Penamaan 2,3-dimetilpentana">
+      <g class="si w2">
+        <line x1="88" y1="110" x2="130" y2="110"/><line x1="190" y1="110" x2="222" y2="110"/><line x1="282" y1="110" x2="314" y2="110"/><line x1="374" y1="110" x2="406" y2="110"/>
+        <line x1="160" y1="96" x2="160" y2="64"/><line x1="252" y1="96" x2="252" y2="64"/>
+      </g>
+      <g class="f3s s3 w2">
+        <rect x="32" y="94" width="56" height="32" rx="8"/><rect x="130" y="94" width="60" height="32" rx="8"/><rect x="222" y="94" width="60" height="32" rx="8"/><rect x="314" y="94" width="60" height="32" rx="8"/><rect x="406" y="94" width="60" height="32" rx="8"/>
+      </g>
+      <g class="f1s s1 w2"><rect x="130" y="32" width="60" height="32" rx="8"/><rect x="222" y="32" width="60" height="32" rx="8"/></g>
+      <g class="bd" text-anchor="middle">
+        <text x="60" y="115">CH₃</text><text x="160" y="115">CH</text><text x="252" y="115">CH</text><text x="344" y="115">CH₂</text><text x="436" y="115">CH₃</text>
+        <text x="160" y="53" class="c1">CH₃</text><text x="252" y="53" class="c1">CH₃</text>
+      </g>
+      <g class="f3"><circle cx="60" cy="150" r="13"/><circle cx="160" cy="150" r="13"/><circle cx="252" cy="150" r="13"/><circle cx="344" cy="150" r="13"/><circle cx="436" cy="150" r="13"/></g>
+      <g class="tw bd" text-anchor="middle"><text x="60" y="155">1</text><text x="160" y="155">2</text><text x="252" y="155">3</text><text x="344" y="155">4</text><text x="436" y="155">5</text></g>
+      <text x="260" y="192" text-anchor="middle" class="bd" style="font-size:16px"><tspan class="c1">2,3-dimetil</tspan><tspan class="c3">pentana</tspan></text>
+      <text x="310" y="48" class="sm c1 bd">cabang metil</text>
+    </svg>
+    <figcaption>Gambar 4.3 · Rantai utama 5 C (pentana). Nomor dari kiri karena cabangnya lebih dekat ke kiri: dapat 2 dan 3. Dari kanan jadi 3 dan 4, lebih besar, jadi salah.</figcaption>
+  </figure>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li>Kalau nama yang kamu dapat ada <b>"1-metil"</b> atau <b>"2-etil"</b>, hampir pasti rantai utamanya belum yang terpanjang. Cabang itu harusnya ikut rantai utama.</li>
+      <li>Rantai terpanjang sering <b>belok ke atas atau bawah</b>, nggak selalu yang lurus di gambar. Coba semua jalur.</li>
+    </ul>
+  </div>
+
+  <h3><span class="no">4.4</span> Tata nama alkena dan alkuna</h3>
+  <p>Aturannya sama kayak alkana, plus 2 aturan tambahan:</p>
+  <ol>
+    <li>Rantai utama <b>wajib memuat ikatan rangkap</b>.</li>
+    <li>Nomor dari ujung yang <b>paling dekat dengan ikatan rangkap</b>. Rangkap lebih penting daripada cabang.</li>
+  </ol>
+  <figure>
+    <svg viewBox="0 0 520 200" class="fig" role="img" aria-label="Penamaan 4-metil-2-pentena">
+      <g class="si w2">
+        <line x1="88" y1="110" x2="130" y2="110"/>
+        <line x1="190" y1="105" x2="222" y2="105"/><line x1="190" y1="115" x2="222" y2="115"/>
+        <line x1="282" y1="110" x2="314" y2="110"/><line x1="374" y1="110" x2="406" y2="110"/>
+        <line x1="344" y1="96" x2="344" y2="64"/>
+      </g>
+      <g class="f3s s3 w2">
+        <rect x="32" y="94" width="56" height="32" rx="8"/><rect x="130" y="94" width="60" height="32" rx="8"/><rect x="222" y="94" width="60" height="32" rx="8"/><rect x="314" y="94" width="60" height="32" rx="8"/><rect x="406" y="94" width="60" height="32" rx="8"/>
+      </g>
+      <rect x="314" y="32" width="60" height="32" rx="8" class="f1s s1 w2"/>
+      <g class="bd" text-anchor="middle">
+        <text x="60" y="115">CH₃</text><text x="160" y="115">CH</text><text x="252" y="115">CH</text><text x="344" y="115">CH</text><text x="436" y="115">CH₃</text>
+        <text x="344" y="53" class="c1">CH₃</text>
+      </g>
+      <text x="206" y="88" text-anchor="middle" class="sm c5 bd">rangkap</text>
+      <g class="f3"><circle cx="60" cy="150" r="13"/><circle cx="160" cy="150" r="13"/><circle cx="252" cy="150" r="13"/><circle cx="344" cy="150" r="13"/><circle cx="436" cy="150" r="13"/></g>
+      <g class="tw bd" text-anchor="middle"><text x="60" y="155">1</text><text x="160" y="155">2</text><text x="252" y="155">3</text><text x="344" y="155">4</text><text x="436" y="155">5</text></g>
+      <text x="260" y="190" text-anchor="middle" class="bd" style="font-size:16px"><tspan class="c1">4-metil</tspan>-<tspan class="c5">2</tspan>-<tspan class="c3">pentena</tspan></text>
+    </svg>
+    <figcaption>Gambar 4.4 · Rangkap ada di antara C2 dan C3, jadi ditulis "2-pentena" (atau pent-2-ena). Nomor rangkap = nomor C pertama yang kena rangkap.</figcaption>
+  </figure>
+
+  <h3><span class="no">4.5</span> Isomer</h3>
+  <p><b>Isomer</b> = rumus molekulnya <b>sama</b>, tapi strukturnya <b>beda</b>. Kayak susunan LEGO: kepingnya sama persis, bentuk jadinya beda.</p>
+  <div class="tbl"><table>
+    <tr><th>Jenis isomer</th><th>Yang beda</th><th>Contoh</th><th>Ada di</th></tr>
+    <tr><td><b>Kerangka</b></td><td>bentuk rantai (lurus vs bercabang)</td><td>butana vs 2-metilpropana</td><td>alkana, alkena, alkuna</td></tr>
+    <tr><td><b>Posisi</b></td><td>letak ikatan rangkap</td><td>1-butena vs 2-butena</td><td>alkena, alkuna</td></tr>
+    <tr><td><b>Geometri (cis–trans)</b></td><td>arah gugus di sekitar C=C</td><td>cis-2-butena vs trans-2-butena</td><td>alkena saja</td></tr>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Isomer cis dan trans 2-butena">
+      <g class="si w2">
+        <line x1="98" y1="96" x2="142" y2="96"/><line x1="98" y1="104" x2="142" y2="104"/>
+        <line x1="76" y1="86" x2="56" y2="62"/><line x1="76" y1="114" x2="56" y2="138"/>
+        <line x1="164" y1="86" x2="184" y2="62"/><line x1="164" y1="114" x2="184" y2="138"/>
+        <line x1="358" y1="96" x2="402" y2="96"/><line x1="358" y1="104" x2="402" y2="104"/>
+        <line x1="336" y1="86" x2="316" y2="62"/><line x1="336" y1="114" x2="316" y2="138"/>
+        <line x1="424" y1="86" x2="444" y2="62"/><line x1="424" y1="114" x2="444" y2="138"/>
+      </g>
+      <g class="bd" text-anchor="middle" style="font-size:15px">
+        <text x="86" y="106" class="c3">C</text><text x="154" y="106" class="c3">C</text>
+        <text x="44" y="56" class="c1">CH₃</text><text x="196" y="56" class="c1">CH₃</text>
+        <text x="48" y="156">H</text><text x="192" y="156">H</text>
+        <text x="346" y="106" class="c3">C</text><text x="414" y="106" class="c3">C</text>
+        <text x="304" y="56" class="c1">CH₃</text><text x="452" y="156" class="c1">CH₃</text>
+        <text x="308" y="156">H</text><text x="456" y="56">H</text>
+      </g>
+      <text x="120" y="182" text-anchor="middle" class="bd">cis: CH₃ satu sisi</text>
+      <text x="380" y="182" text-anchor="middle" class="bd">trans: CH₃ bersebrangan</text>
+    </svg>
+    <figcaption>Gambar 4.5 · Ikatan rangkap nggak bisa diputar, jadi posisi atas-bawah ini terkunci. Cara inget: <b>cis = sisi sama</b>, <b>trans = transit ke seberang</b>.</figcaption>
+  </figure>
+  <div class="box trap"><span class="lbl">Syarat cis–trans</span>
+    <p>Tiap atom C yang punya rangkap harus mengikat <b>2 gugus yang berbeda</b>. 1-butena (CH₂=CH–CH₂–CH₃) <b>nggak punya</b> cis–trans karena C1 mengikat 2 H yang sama.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Hafalan jumlah isomer alkana</span>
+    <p>C₄H₁₀ = <b>2</b> · C₅H₁₂ = <b>3</b> · C₆H₁₄ = <b>5</b> · C₇H₁₆ = <b>9</b>. Pola gampangnya: 2, 3, 5, 9.</p>
+  </div>
+
+  <h3><span class="no">4.6</span> Sifat fisika</h3>
+  <figure>
+    <svg viewBox="0 0 520 250" class="fig" role="img" aria-label="Titik didih alkana C1 sampai C8">
+      <line x1="40" y1="210" x2="500" y2="210" class="si w2"/>
+      <line x1="40" y1="106" x2="500" y2="106" class="smu w1 dash"/>
+      <text x="498" y="100" text-anchor="end" class="sm mu">0 °C</text>
+      <line x1="40" y1="90" x2="500" y2="90" class="s3 w1 dash"/>
+      <text x="498" y="84" text-anchor="end" class="sm c3 bd">suhu kamar (25 °C)</text>
+      <polyline points="60,205 120,160 180,132 240,106 300,84 360,64 420,46 480,29" class="nf s3 w3"/>
+      <g class="f3"><circle cx="60" cy="205" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="180" cy="132" r="5"/><circle cx="240" cy="106" r="5"/><circle cx="300" cy="84" r="5"/><circle cx="360" cy="64" r="5"/><circle cx="420" cy="46" r="5"/><circle cx="480" cy="29" r="5"/></g>
+      <g class="sm bd" text-anchor="middle">
+        <text x="86" y="208">−162</text><text x="120" y="148">−89</text><text x="180" y="120">−42</text><text x="258" y="124">−0,5</text><text x="300" y="72">36</text><text x="352" y="52">69</text><text x="412" y="34">98</text><text x="466" y="22">126</text>
+      </g>
+      <g class="sm mu" text-anchor="middle">
+        <text x="60" y="228">C1</text><text x="120" y="228">C2</text><text x="180" y="228">C3</text><text x="240" y="228">C4</text><text x="300" y="228">C5</text><text x="360" y="228">C6</text><text x="420" y="228">C7</text><text x="480" y="228">C8</text>
+      </g>
+      <text x="150" y="246" text-anchor="middle" class="sm bd c4">C1–C4: gas</text>
+      <text x="390" y="246" text-anchor="middle" class="sm bd c3">C5 ke atas: cair</text>
+    </svg>
+    <figcaption>Gambar 4.6 · Titik didih alkana (°C). Makin panjang rantainya, makin tinggi titik didihnya. Yang titik didihnya di bawah suhu kamar berwujud gas.</figcaption>
+  </figure>
+  <p><b>Efek cabang</b> (sama-sama C₅H₁₂):</p>
+  <div class="bars">
+    <div class="bar"><span class="bl">n-pentana (lurus)</span><span class="bt"><i style="width:100%"></i></span><span class="bv">36 °C</span></div>
+    <div class="bar"><span class="bl">2-metilbutana</span><span class="bt"><i style="width:78%"></i></span><span class="bv">28 °C</span></div>
+    <div class="bar"><span class="bl">2,2-dimetilpropana</span><span class="bt"><i style="width:28%"></i></span><span class="bv">10 °C</span></div>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa rantai panjang titik didihnya tinggi, tapi bercabang malah rendah?</span>
+    <p>Molekul alkana saling nempel lewat <b>gaya tarik lemah</b> (gaya London). Makin luas bidang sentuhnya, makin kuat nempelnya, makin susah dipisah jadi gas.</p>
+    <ul>
+      <li><b>Rantai panjang</b> = kayak <b>spageti</b>, saling lilit, nempel kuat → titik didih tinggi.</li>
+      <li><b>Bercabang</b> = bentuknya jadi <b>bulat kayak bola</b>, bidang sentuhnya kecil → gampang lepas → titik didih rendah.</li>
+    </ul>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Sifat fisika lain</th><th>Keterangan</th></tr>
+    <tr><td>Wujud alkana (suhu kamar)</td><td>C1–C4 gas, C5–C17 cair, C18 ke atas padat (contoh: lilin)</td></tr>
+    <tr><td>Kelarutan</td><td>nonpolar → <b>nggak larut di air</b>, larut di pelarut nonpolar (bensin, minyak)</td></tr>
+    <tr><td>Massa jenis</td><td>lebih kecil dari air → <b>mengapung</b> (minyak di atas air)</td></tr>
+  </table></div>
+
+  <h3><span class="no">4.7</span> Sifat kimia (reaksi)</h3>
+  <div class="tbl"><table>
+    <tr><th>Reaksi</th><th>Siapa</th><th>Intinya</th></tr>
+    <tr><td><b>Pembakaran</b></td><td>semua</td><td>sempurna → CO₂ + H₂O · tak sempurna → CO (racun) atau C (jelaga)</td></tr>
+    <tr><td><b>Substitusi</b></td><td>alkana</td><td>H <b>ditukar</b> atom lain. CH₄ + Cl₂ → CH₃Cl + HCl (butuh cahaya)</td></tr>
+    <tr><td><b>Adisi</b></td><td>alkena, alkuna</td><td>ikatan rangkap <b>dibuka</b>, atom lain <b>masuk</b>. C₂H₄ + H₂ → C₂H₆</td></tr>
+    <tr><td><b>Eliminasi</b></td><td>kebalikan adisi</td><td>ikatan tunggal jadi rangkap, ada molekul kecil yang keluar</td></tr>
+    <tr><td><b>Cracking</b></td><td>alkana panjang</td><td>dipecah jadi rantai pendek (dipanaskan)</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Kenapa alkana substitusi, tapi alkena adisi?</span>
+    <p>Alkana itu <b>jenuh</b>: semua tangan C udah penuh. Atom baru cuma bisa masuk kalau <b>ada yang keluar</b> (tukar tempat = substitusi). Alkena punya ikatan rangkap yang salah satunya <b>lemah dan gampang dibuka</b>. Begitu dibuka, ada 2 tangan bebas, jadi atom baru bisa langsung <b>masuk tanpa ngusir</b> siapa pun (nambah = adisi).</p>
+  </div>
+  <h4>Aturan Markovnikov (adisi HX ke alkena)</h4>
+  <figure>
+    <svg viewBox="0 0 520 200" class="fig" role="img" aria-label="Adisi HBr ke propena menurut aturan Markovnikov">
+      <g class="bd" text-anchor="middle" style="font-size:16px">
+        <text x="70" y="50">CH₂</text><text x="105" y="50">=</text><text x="140" y="50">CH</text><text x="175" y="50">–</text><text x="215" y="50">CH₃</text>
+        <text x="280" y="50">+</text><text x="340" y="50"><tspan class="c5">H</tspan>–<tspan class="c1">Br</tspan></text>
+      </g>
+      <text x="70" y="74" text-anchor="middle" class="sm c5 bd">punya 2 H</text>
+      <text x="140" y="92" text-anchor="middle" class="sm mu">punya 1 H</text>
+      <line x1="200" y1="104" x2="200" y2="134" class="s3 w3" marker-end="url(#ar)"/>
+      <g class="bd" text-anchor="middle" style="font-size:16px">
+        <text x="70" y="160">CH₃</text><text x="105" y="160">–</text><text x="140" y="160">CH</text><text x="175" y="160">–</text><text x="215" y="160">CH₃</text>
+      </g>
+      <line x1="140" y1="166" x2="140" y2="178" class="si w2"/>
+      <text x="140" y="196" text-anchor="middle" class="bd c1" style="font-size:16px">Br</text>
+      <text x="270" y="152" class="bd c3">2-bromopropana</text>
+      <text x="270" y="172" class="sm mu">(produk utama)</text>
+      <text x="350" y="92" class="sm c5 bd">H masuk ke C</text>
+      <text x="350" y="110" class="sm c5 bd">yang H-nya lebih banyak</text>
+    </svg>
+    <figcaption>Gambar 4.7 · H dari HBr masuk ke C rangkap yang sudah punya H lebih banyak (CH₂). Br masuk ke C yang lain.</figcaption>
+  </figure>
+  <div class="box tip"><span class="lbl">Cara inget Markovnikov</span>
+    <p><b>"Yang kaya makin kaya."</b> C yang udah punya H banyak, dapat H lagi.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Uji ikatan rangkap</span>
+    <p><b>Air brom</b> (warna cokelat) ditetesin ke alkena atau alkuna → warnanya <b>hilang</b>, karena Br₂ masuk lewat adisi. Ke alkana → warnanya tetap. Ini cara bedain jenuh dan tak jenuh.</p>
+  </div>
+</section>
+
+<!-- ===================== BAB 5 ===================== -->
+<section class="t5" id="bab5">
+  <div class="bab x5">
+    <div class="k">Bab 5</div>
+    <h2>Termokimia</h2>
+    <p>Termokimia = ngitung <b>panas (kalor)</b> yang keluar atau masuk waktu reaksi terjadi. Kenapa kompor gas bisa panas? Kenapa kompres instan bisa dingin? Jawabannya di sini.</p>
+  </div>
+
+  <h3><span class="no">5.1</span> Sistem dan lingkungan</h3>
+  <p><b>Sistem</b> = yang lagi kita amati (zat-zat yang bereaksi). <b>Lingkungan</b> = semua yang ada di luarnya (gelas, air, udara, tangan kamu).</p>
+  <figure>
+    <svg viewBox="0 0 520 216" class="fig" role="img" aria-label="Sistem terbuka, tertutup, dan terisolasi">
+      <path d="M40,70 L52,160 Q54,170 64,170 L116,170 Q126,170 128,160 L140,70" class="nf si w3"/>
+      <path d="M45,110 L52,160 Q54,168 64,168 L116,168 Q124,168 126,160 L135,110 Z" class="f5s"/>
+      <path d="M70,60 C62,48 78,40 70,26" class="nf s5 w2"/><path d="M92,60 C84,48 100,40 92,26" class="nf s5 w2"/><path d="M114,60 C106,48 122,40 114,26" class="nf s5 w2"/>
+      <text x="90" y="192" text-anchor="middle" class="bd">Terbuka</text>
+      <text x="90" y="208" text-anchor="middle" class="sm mu">materi &amp; energi bisa pindah</text>
+      <rect x="196" y="56" width="128" height="16" rx="5" class="f5"/>
+      <rect x="204" y="72" width="112" height="98" rx="10" class="nf si w3"/>
+      <rect x="207" y="110" width="106" height="57" rx="7" class="f5s"/>
+      <path d="M186,120 l-10,-6 l10,-6 l-10,-6" class="nf s3 w2"/><path d="M334,120 l10,-6 l-10,-6 l10,-6" class="nf s3 w2"/>
+      <text x="260" y="192" text-anchor="middle" class="bd">Tertutup</text>
+      <text x="260" y="208" text-anchor="middle" class="sm mu">cuma energi yang pindah</text>
+      <rect x="388" y="40" width="94" height="132" rx="22" class="f5s s5 w3"/>
+      <rect x="400" y="54" width="70" height="104" rx="14" class="fp s5 w2"/>
+      <rect x="402" y="30" width="66" height="16" rx="6" class="f5"/>
+      <text x="435" y="192" text-anchor="middle" class="bd">Terisolasi</text>
+      <text x="435" y="208" text-anchor="middle" class="sm mu">nggak ada yang pindah</text>
+    </svg>
+    <figcaption>Gambar 5.1 · Gelas terbuka: uap (materi) dan panas bisa keluar. Toples tertutup: cuma panas yang tembus. Termos: idealnya nggak ada yang keluar-masuk.</figcaption>
+  </figure>
+
+  <h3><span class="no">5.2</span> Eksoterm dan endoterm</h3>
+  <figure>
+    <svg viewBox="0 0 520 220" class="fig" role="img" aria-label="Arah kalor pada reaksi eksoterm dan endoterm">
+      <rect x="6" y="30" width="242" height="160" rx="14" class="nf smu w1 dash"/>
+      <text x="127" y="22" text-anchor="middle" class="bd c3">Eksoterm (Exit)</text>
+      <rect x="92" y="88" width="70" height="56" rx="10" class="f3s s3 w2"/>
+      <text x="127" y="121" text-anchor="middle" class="sm bd">sistem</text>
+      <line x1="88" y1="116" x2="34" y2="116" class="s3 w3" marker-end="url(#ar)"/>
+      <line x1="166" y1="116" x2="220" y2="116" class="s3 w3" marker-end="url(#ar)"/>
+      <line x1="100" y1="84" x2="68" y2="52" class="s3 w3" marker-end="url(#ar)"/>
+      <line x1="154" y1="84" x2="186" y2="52" class="s3 w3" marker-end="url(#ar)"/>
+      <text x="127" y="172" text-anchor="middle" class="sm">kalor keluar → sekitar panas</text>
+      <rect x="272" y="30" width="242" height="160" rx="14" class="nf smu w1 dash"/>
+      <text x="393" y="22" text-anchor="middle" class="bd c4">Endoterm (Enter)</text>
+      <rect x="358" y="88" width="70" height="56" rx="10" class="f4s s4 w2"/>
+      <text x="393" y="121" text-anchor="middle" class="sm bd">sistem</text>
+      <line x1="300" y1="116" x2="352" y2="116" class="s4 w3" marker-end="url(#ac)"/>
+      <line x1="486" y1="116" x2="434" y2="116" class="s4 w3" marker-end="url(#ac)"/>
+      <line x1="334" y1="52" x2="364" y2="82" class="s4 w3" marker-end="url(#ac)"/>
+      <line x1="452" y1="52" x2="422" y2="82" class="s4 w3" marker-end="url(#ac)"/>
+      <text x="393" y="172" text-anchor="middle" class="sm">kalor masuk → sekitar dingin</text>
+    </svg>
+    <figcaption>Gambar 5.2 · Kotak putus-putus = lingkungan. Yang kamu rasakan di tangan itu suhu <b>lingkungan</b>.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th></th><th>Eksoterm</th><th>Endoterm</th></tr>
+    <tr><td>Arah kalor</td><td>sistem → lingkungan (keluar)</td><td>lingkungan → sistem (masuk)</td></tr>
+    <tr><td>Suhu sekitar</td><td><b>naik</b> (terasa panas)</td><td><b>turun</b> (terasa dingin)</td></tr>
+    <tr><td>Tanda ΔH</td><td><b>negatif (−)</b></td><td><b>positif (+)</b></td></tr>
+    <tr><td>Contoh</td><td>pembakaran, respirasi, netralisasi asam-basa, kapur tohor + air</td><td>fotosintesis, es mencair, NH₄Cl dilarutkan, penguraian</td></tr>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Diagram tingkat energi eksoterm dan endoterm">
+      <line x1="30" y1="190" x2="30" y2="26" class="si w2" marker-end="url(#ai)"/>
+      <text x="22" y="22" text-anchor="end" class="bd">H</text>
+      <line x1="46" y1="60" x2="140" y2="60" class="s3 w4"/>
+      <text x="93" y="50" text-anchor="middle" class="sm bd">pereaksi</text>
+      <line x1="150" y1="160" x2="240" y2="160" class="s3 w4"/>
+      <text x="195" y="180" text-anchor="middle" class="sm bd">produk</text>
+      <line x1="145" y1="64" x2="145" y2="154" class="s3 w2" marker-end="url(#ar)"/>
+      <text x="153" y="112" class="sm c3 bd">ΔH negatif</text>
+      <text x="135" y="214" text-anchor="middle" class="bd c3">Eksoterm</text>
+      <line x1="290" y1="190" x2="290" y2="26" class="si w2" marker-end="url(#ai)"/>
+      <text x="282" y="22" text-anchor="end" class="bd">H</text>
+      <line x1="306" y1="160" x2="400" y2="160" class="s4 w4"/>
+      <text x="353" y="180" text-anchor="middle" class="sm bd">pereaksi</text>
+      <line x1="410" y1="60" x2="500" y2="60" class="s4 w4"/>
+      <text x="455" y="50" text-anchor="middle" class="sm bd">produk</text>
+      <line x1="405" y1="156" x2="405" y2="66" class="s4 w2" marker-end="url(#ac)"/>
+      <text x="413" y="112" class="sm c4 bd">ΔH positif</text>
+      <text x="395" y="214" text-anchor="middle" class="bd c4">Endoterm</text>
+    </svg>
+    <figcaption>Gambar 5.3 · Diagram tingkat energi. Panah selalu dari pereaksi ke produk. Turun = negatif, naik = positif.</figcaption>
+  </figure>
+  <div class="rumus"><div class="big">ΔH = <i>H</i><sub>produk</sub> − <i>H</i><sub>pereaksi</sub></div><div class="cap">ΔH = perubahan entalpi (kandungan energi) · satuan kJ atau kJ/mol</div></div>
+  <div class="box why"><span class="lbl">Kenapa eksoterm tandanya minus?</span>
+    <p>ΔH dilihat dari kacamata <b>sistem</b>. Waktu eksoterm, sistem <b>kehilangan</b> energi (dibuang ke luar), jadi energi produk lebih kecil dari pereaksi → hasil pengurangannya negatif. Kayak dompet: abis jajan, saldonya minus.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Cara inget</span>
+    <p><b>Eks</b>oterm = <b>Exit</b> (kalor keluar, sekitar panas, ΔH −). <b>En</b>doterm = <b>Enter</b> (kalor masuk, sekitar dingin, ΔH +).</p>
+  </div>
+
+  <h3><span class="no">5.3</span> Persamaan termokimia</h3>
+  <div class="rumus"><div class="big">H₂(g) + ½O₂(g) → H₂O(l) &nbsp; ΔH = −286 kJ</div><div class="cap">persamaan reaksi + nilai ΔH + wujud zat (s, l, g, aq)</div></div>
+  <div class="tbl"><table>
+    <tr><th>Kalau persamaannya…</th><th>ΔH-nya…</th></tr>
+    <tr><td><b>dibalik</b> (kiri jadi kanan)</td><td><b>tandanya dibalik</b> (−286 jadi +286)</td></tr>
+    <tr><td><b>dikali</b> n</td><td><b>dikali</b> n juga</td></tr>
+    <tr><td><b>dibagi</b> n</td><td><b>dibagi</b> n juga</td></tr>
+    <tr><td>dijumlahkan dengan persamaan lain</td><td>ΔH-nya ikut dijumlahkan</td></tr>
+  </table></div>
+  <div class="box why"><span class="lbl">Kenapa dibalik tandanya juga dibalik?</span>
+    <p>Kalau bikin air melepas 286 kJ, maka <b>memecah</b> air lagi pasti butuh 286 kJ. Naik tangga dan turun tangga beda tingginya sama, cuma arahnya kebalik.</p>
+  </div>
+
+  <h3><span class="no">5.4</span> Jenis ΔH standar</h3>
+  <p>"Standar" (tanda °) artinya diukur pada <b>25 °C (298 K) dan 1 atm</b>, dan nilainya <b>per 1 mol</b> zat yang dibahas.</p>
+  <div class="tbl"><table>
+    <tr><th>Jenis</th><th>Artinya</th><th>Ciri persamaannya</th></tr>
+    <tr><td><b>ΔH<sub>f</sub>°</b> pembentukan</td><td>bikin 1 mol senyawa dari <b>unsur-unsurnya</b></td><td>kiri: unsur bebas · kanan: <b>1 mol</b> senyawa<br>Ca(s) + S(s) + 2O₂(g) → CaSO₄(s)</td></tr>
+    <tr><td><b>ΔH<sub>d</sub>°</b> penguraian</td><td>memecah 1 mol senyawa jadi unsur-unsurnya</td><td>kebalikan ΔH<sub>f</sub>° → <b>nilainya sama, tandanya kebalik</b></td></tr>
+    <tr><td><b>ΔH<sub>c</sub>°</b> pembakaran</td><td>membakar 1 mol zat dengan O₂</td><td>kiri: <b>1 mol</b> zat + O₂ · kanan: biasanya CO₂ + H₂O</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li>ΔH<sub>f</sub>° harus dari <b>unsur bebas</b>. CaO + SO₃ → CaSO₄ <b>bukan</b> ΔH<sub>f</sub>° karena CaO dan SO₃ itu senyawa.</li>
+      <li>Zat yang dibahas koefisiennya harus <b>1</b>. Zat lain boleh pecahan (½O₂).</li>
+      <li><b>ΔH<sub>f</sub>° unsur bebas = 0</b> (O₂, H₂, N₂, C grafit, Fe, Na, dll), karena dia nggak perlu "dibentuk".</li>
+    </ul>
+  </div>
+
+  <h3><span class="no">5.5</span> Kalorimeter: ngukur ΔH di lab</h3>
+  <figure>
+    <svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Kalorimeter sederhana">
+      <path d="M58,62 L74,204 L206,204 L222,62 Z" class="fp sl w3"/>
+      <path d="M80,72 L92,194 L188,194 L200,72 Z" class="fp smu w2"/>
+      <path d="M84,112 L92,192 L188,192 L196,112 Z" class="f4s"/>
+      <rect x="48" y="48" width="184" height="16" rx="5" class="f5"/>
+      <line x1="112" y1="18" x2="112" y2="176" class="si w3"/>
+      <ellipse cx="112" cy="180" rx="18" ry="5" class="nf si w2"/>
+      <rect x="150" y="10" width="12" height="160" rx="6" class="fp si w2"/>
+      <rect x="154" y="60" width="4" height="104" class="f3"/>
+      <circle cx="156" cy="172" r="9" class="f3"/>
+      <line x1="166" y1="34" x2="246" y2="34" class="smu w1"/>
+      <text x="252" y="38" class="sm"><tspan class="bd">termometer</tspan> → ukur ΔT</text>
+      <line x1="232" y1="56" x2="246" y2="76" class="smu w1"/>
+      <text x="252" y="80" class="sm"><tspan class="bd">tutup</tspan> → kalor nggak kabur</text>
+      <line x1="196" y1="140" x2="246" y2="124" class="smu w1"/>
+      <text x="252" y="128" class="sm"><tspan class="bd">larutan</tspan> → yang menerima kalor</text>
+      <line x1="216" y1="176" x2="246" y2="172" class="smu w1"/>
+      <text x="252" y="176" class="sm"><tspan class="bd">styrofoam</tspan> → penahan panas</text>
+      <text x="40" y="226" class="sm mu">batang kiri = pengaduk (biar suhunya rata)</text>
+    </svg>
+    <figcaption>Gambar 5.4 · Kalorimeter sederhana dari gelas styrofoam. Reaksi terjadi di larutan, perubahan suhunya dibaca di termometer.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>q</i> = <i>m</i> · <i>c</i> · Δ<i>T</i></div><div class="cap">kalor yang diterima larutan (J)</div></div>
+    <div class="rumus"><div class="big">ΔH = − <span class="fr"><span><i>q</i></span><span><i>n</i></span></span></div><div class="cap">per mol zat yang bereaksi (kJ/mol)</div></div>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa ada minus di ΔH = −q/n?</span>
+    <p>Termometer ngukur suhu <b>larutan</b>, dan larutan itu "lingkungan". Kalau suhunya naik, artinya larutan <b>menerima</b> kalor dari reaksi. Berarti reaksinya <b>melepas</b> kalor → eksoterm → ΔH harus negatif. Minus itu buat membalik sudut pandang dari lingkungan ke sistem.</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li><b>m = massa larutan</b> (semua cairannya), bukan massa zat terlarut. Volume air 100 mL ≈ 100 gram.</li>
+      <li>q hasilnya dalam <b>joule</b> → bagi 1000 jadi kJ sebelum dibagi mol.</li>
+      <li>ΔT dalam °C sama aja dengan dalam K (selisihnya sama).</li>
+      <li>Kalau soal kasih kapasitas kalor kalorimeter (C), tambahkan: <span class="m"><i>q</i> = <i>mc</i>Δ<i>T</i> + <i>C</i>Δ<i>T</i></span>.</li>
+    </ul>
+  </div>
+
+  <h3><span class="no">5.6</span> Hukum Hess</h3>
+  <p><b>ΔH cuma tergantung keadaan awal dan akhir, nggak peduli lewat jalan mana.</b></p>
+  <figure>
+    <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Diagram Hukum Hess pembentukan CO2">
+      <line x1="40" y1="40" x2="300" y2="40" class="s5 w4"/>
+      <text x="44" y="30" class="sm bd">C(s) + O₂(g)</text>
+      <line x1="200" y1="85" x2="480" y2="85" class="s5 w4"/>
+      <text x="476" y="77" text-anchor="end" class="sm bd">CO(g) + ½O₂(g)</text>
+      <line x1="40" y1="200" x2="480" y2="200" class="s5 w4"/>
+      <text x="260" y="222" text-anchor="middle" class="sm bd">CO₂(g)</text>
+      <line x1="90" y1="44" x2="90" y2="194" class="s5 w2" marker-end="url(#ak)"/>
+      <text x="98" y="125" class="sm c5 bd">ΔH₁ = −394 kJ</text>
+      <line x1="250" y1="44" x2="250" y2="80" class="s3 w2" marker-end="url(#ar)"/>
+      <text x="258" y="66" class="sm c3 bd">ΔH₂ = −111 kJ</text>
+      <line x1="420" y1="89" x2="420" y2="194" class="s3 w2" marker-end="url(#ar)"/>
+      <text x="412" y="148" text-anchor="end" class="sm c3 bd">ΔH₃ = −283 kJ</text>
+    </svg>
+    <figcaption>Gambar 5.5 · Jalan langsung (ΔH₁) = jalan memutar (ΔH₂ + ΔH₃): −394 = −111 + (−283).</figcaption>
+  </figure>
+  <div class="box why"><span class="lbl">Kenapa jalannya nggak ngaruh?</span>
+    <p>Bayangin naik dari lantai 1 ke lantai 5. Mau lewat <b>tangga</b>, <b>lift</b>, atau naik ke lantai 7 dulu terus turun, beda tingginya tetap 4 lantai. Entalpi itu kayak "ketinggian" energi: yang dihitung cuma posisi awal dan akhir.</p>
+  </div>
+  <div class="box step"><span class="lbl">Cara ngerjain soal Hess (manipulasi persamaan)</span>
+    <ol>
+      <li>Lihat <b>reaksi yang ditanya</b>. Catat zat apa yang harus di kiri dan di kanan.</li>
+      <li>Ambil persamaan yang diketahui satu-satu: <b>balik</b> kalau zatnya di sisi yang salah, <b>kali</b> kalau koefisiennya beda.</li>
+      <li>Jumlahkan semua. Zat yang muncul di kiri dan kanan dicoret.</li>
+      <li>ΔH-nya ikut dibalik, dikali, dan dijumlah sesuai langkah 2–3.</li>
+    </ol>
+  </div>
+
+  <h3><span class="no">5.7</span> ΔH reaksi dari data ΔH<sub>f</sub>°</h3>
+  <div class="rumus"><div class="big">ΔH = Σ ΔH<sub>f</sub>° produk − Σ ΔH<sub>f</sub>° pereaksi</div><div class="cap">"kanan dikurang kiri" · tiap ΔH<sub>f</sub>° dikali koefisiennya · unsur bebas = 0</div></div>
+  <div class="box why"><span class="lbl">Kenapa produk dikurang pereaksi?</span>
+    <p>Pakai Hukum Hess: reaksi apa pun bisa dianggap dua langkah. Pereaksi diurai dulu jadi unsur (−ΔH<sub>f</sub> pereaksi), lalu unsurnya dirakit jadi produk (+ΔH<sub>f</sub> produk). Jumlahnya = produk − pereaksi.</p>
+  </div>
+
+  <h3><span class="no">5.8</span> ΔH dari energi ikatan</h3>
+  <figure>
+    <svg viewBox="0 0 520 240" class="fig" role="img" aria-label="Diagram energi ikatan putus dan bentuk">
+      <line x1="160" y1="36" x2="360" y2="36" class="sw w4"/>
+      <text x="260" y="26" text-anchor="middle" class="sm bd">atom-atom bebas</text>
+      <line x1="40" y1="140" x2="200" y2="140" class="s5 w4"/>
+      <text x="120" y="160" text-anchor="middle" class="sm bd">pereaksi</text>
+      <line x1="320" y1="200" x2="480" y2="200" class="s5 w4"/>
+      <text x="400" y="220" text-anchor="middle" class="sm bd">produk</text>
+      <line x1="180" y1="136" x2="180" y2="42" class="sw w3" marker-end="url(#ap)"/>
+      <text x="172" y="84" text-anchor="end" class="sm cw bd">putus ikatan</text>
+      <text x="172" y="100" text-anchor="end" class="sm cw">(+, butuh energi)</text>
+      <line x1="340" y1="40" x2="340" y2="194" class="s2 w3" marker-end="url(#ag)"/>
+      <text x="348" y="110" class="sm c2 bd">bentuk ikatan</text>
+      <text x="348" y="126" class="sm c2">(−, lepas energi)</text>
+      <line x1="200" y1="140" x2="300" y2="140" class="smu w1 dash"/>
+      <line x1="300" y1="142" x2="300" y2="194" class="s5 w2" marker-end="url(#ak)"/>
+      <text x="292" y="176" text-anchor="end" class="sm c5 bd">ΔH</text>
+    </svg>
+    <figcaption>Gambar 5.6 · Reaksi = putus semua ikatan pereaksi (naik), lalu bentuk ikatan produk (turun). ΔH = selisih naik dan turunnya.</figcaption>
+  </figure>
+  <div class="rumus"><div class="big">ΔH = Σ energi ikatan <b>putus</b> − Σ energi ikatan <b>terbentuk</b></div><div class="cap">"kiri dikurang kanan" · putus = ikatan di pereaksi · terbentuk = ikatan di produk</div></div>
+  <div class="box why"><span class="lbl">Kenapa memutus ikatan butuh energi?</span>
+    <p>Ikatan itu kayak <b>magnet yang nempel</b>. Buat narik lepas, kamu harus keluar tenaga (+). Waktu dua magnet nempel lagi, ada energi yang dilepas (−). Kalau energi yang dilepas lebih besar dari yang dipakai, reaksinya eksoterm.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Jangan ketuker: dua rumus, arahnya kebalikan</span>
+    <ul>
+      <li><b>Pakai ΔH<sub>f</sub>°</b> → <b>kanan − kiri</b> (produk − pereaksi)</li>
+      <li><b>Pakai energi ikatan</b> → <b>kiri − kanan</b> (putus − bentuk)</li>
+    </ul>
+    <p>Cara inget: energi ikatan itu "<b>putus dulu, baru bentuk</b>", jadi yang kiri (pereaksi) duluan.</p>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li>Hitung <b>semua</b> ikatan, termasuk yang ada di tiap molekul. CH₄ punya <b>4</b> ikatan C–H.</li>
+      <li>Ikatan rangkap beda nilai: C=C ≠ 2 × C–C. Pakai nilai yang dikasih soal.</li>
+      <li>Kalikan dengan koefisien reaksi.</li>
+      <li><b>Energi ikatan rata-rata</b> = total energi pemutusan ÷ jumlah ikatan. Contoh: H₂O punya 2 ikatan O–H, jadi energi totalnya dibagi 2.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== BAB 6 ===================== -->
+<section class="t6" id="bab6">
+  <div class="bab x6">
+    <div class="k">Bab 6</div>
+    <h2>Laju Reaksi</h2>
+    <p>Ada reaksi yang secepat kilat (petasan meledak), ada yang lambat banget (besi berkarat). Bab ini bahas <b>seberapa cepat</b> reaksi terjadi dan <b>apa yang bisa bikin lebih cepat</b>.</p>
+  </div>
+
+  <h3><span class="no">6.1</span> Apa itu laju reaksi</h3>
+  <figure>
+    <svg viewBox="0 0 520 230" class="fig" role="img" aria-label="Grafik konsentrasi pereaksi dan produk terhadap waktu">
+      <line x1="50" y1="200" x2="496" y2="200" class="si w2" marker-end="url(#ai)"/>
+      <line x1="50" y1="200" x2="50" y2="16" class="si w2" marker-end="url(#ai)"/>
+      <text x="58" y="20" class="sm bd">konsentrasi</text>
+      <text x="494" y="220" text-anchor="end" class="sm bd">waktu</text>
+      <path d="M50,40 C150,140 250,172 490,184" class="nf s3 w3"/>
+      <path d="M50,198 C150,100 250,68 490,58" class="nf s2 w3"/>
+      <text x="300" y="160" class="sm c3 bd">pereaksi berkurang</text>
+      <text x="300" y="50" class="sm c2 bd">produk bertambah</text>
+    </svg>
+    <figcaption>Gambar 6.1 · Awal reaksi grafiknya curam (cepat), lama-lama landai (melambat), karena pereaksinya makin sedikit.</figcaption>
+  </figure>
+  <div class="rumus"><div class="big"><i>v</i> = − <span class="fr"><span>Δ[pereaksi]</span><span>Δ<i>t</i></span></span> = + <span class="fr"><span>Δ[produk]</span><span>Δ<i>t</i></span></span></div><div class="cap">[ ] = konsentrasi (M) · satuan laju M/s</div></div>
+  <div class="box why"><span class="lbl">Kenapa pereaksi pakai minus?</span>
+    <p>Konsentrasi pereaksi <b>berkurang</b>, jadi Δ-nya negatif. Laju nggak mungkin negatif, jadi dikasih minus biar hasilnya positif.</p>
+  </div>
+  <div class="box tip"><span class="lbl">Laju antar-zat</span>
+    <p>Perbandingan laju = <b>perbandingan koefisien</b>. Pada N₂ + 3H₂ → 2NH₃, kalau N₂ berkurang 1 M/s, H₂ berkurang 3 M/s dan NH₃ bertambah 2 M/s.</p>
+  </div>
+
+  <h3><span class="no">6.2</span> Teori tumbukan dan energi aktivasi</h3>
+  <p>Reaksi baru terjadi kalau partikel-partikelnya <b>bertumbukan</b>. Tapi nggak semua tumbukan berhasil. Tumbukan yang berhasil (<b>tumbukan efektif</b>) butuh 2 syarat: <b>energinya cukup</b> dan <b>arahnya pas</b>.</p>
+  <figure>
+    <svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Tiga jenis tumbukan partikel">
+      <text x="85" y="20" text-anchor="middle" class="sm bd">energi kurang</text>
+      <circle cx="28" cy="80" r="10" class="fm"/><circle cx="48" cy="80" r="14" class="f1"/>
+      <circle cx="122" cy="80" r="14" class="f3"/><circle cx="142" cy="80" r="10" class="fm"/>
+      <line x1="58" y1="54" x2="72" y2="54" class="s1 w2" marker-end="url(#ab)"/>
+      <line x1="112" y1="54" x2="98" y2="54" class="s3 w2" marker-end="url(#ar)"/>
+      <path d="M75,118 L95,138 M95,118 L75,138" class="s5 w4"/>
+      <text x="85" y="168" text-anchor="middle" class="sm c5 bd">gagal, mental</text>
+      <text x="260" y="20" text-anchor="middle" class="sm bd">arah salah</text>
+      <circle cx="203" cy="80" r="14" class="f1"/><circle cx="223" cy="80" r="10" class="fm"/>
+      <circle cx="297" cy="80" r="10" class="fm"/><circle cx="317" cy="80" r="14" class="f3"/>
+      <line x1="196" y1="54" x2="238" y2="54" class="s1 w2" marker-end="url(#ab)"/>
+      <line x1="324" y1="54" x2="282" y2="54" class="s3 w2" marker-end="url(#ar)"/>
+      <path d="M250,118 L270,138 M270,118 L250,138" class="s5 w4"/>
+      <text x="260" y="168" text-anchor="middle" class="sm c5 bd">gagal, mental</text>
+      <text x="435" y="20" text-anchor="middle" class="sm bd">energi cukup + arah pas</text>
+      <circle cx="378" cy="80" r="10" class="fm"/><circle cx="398" cy="80" r="14" class="f1"/>
+      <polygon points="435,62 440,74 453,74 443,82 447,95 435,87 423,95 427,82 417,74 430,74" class="ft"/>
+      <circle cx="472" cy="80" r="14" class="f3"/><circle cx="492" cy="80" r="10" class="fm"/>
+      <line x1="372" y1="54" x2="414" y2="54" class="s1 w2" marker-end="url(#ab)"/>
+      <line x1="498" y1="54" x2="456" y2="54" class="s3 w2" marker-end="url(#ar)"/>
+      <polyline points="422,128 432,138 450,116" class="nf s2 w4"/>
+      <text x="435" y="168" text-anchor="middle" class="sm c2 bd">berhasil → produk</text>
+    </svg>
+    <figcaption>Gambar 6.2 · Bulatan berwarna = bagian yang bisa bereaksi. Harus ketemu bagian berwarna dengan tenaga cukup.</figcaption>
+  </figure>
+  <p><b>Energi aktivasi (Ea)</b> = energi minimum yang dibutuhkan supaya tumbukan bisa jadi reaksi. Anggap aja <b>bukit</b> yang harus dilewati: kalau tenaganya kurang, partikelnya balik lagi.</p>
+
+  <h3><span class="no">6.3</span> Empat faktor yang bikin reaksi lebih cepat</h3>
+  <div class="tbl"><table>
+    <tr><th>Faktor</th><th>Bikin cepat kalau…</th><th>Kenapa (pakai teori tumbukan)</th></tr>
+    <tr><td><b>Konsentrasi</b></td><td>makin pekat</td><td>partikel makin padat → makin <b>sering</b> tumbukan</td></tr>
+    <tr><td><b>Luas permukaan</b></td><td>makin halus (serbuk)</td><td>bidang sentuh makin luas → makin <b>banyak tempat</b> tumbukan</td></tr>
+    <tr><td><b>Suhu</b></td><td>makin panas</td><td>partikel makin <b>cepat</b> dan makin banyak yang energinya ≥ Ea</td></tr>
+    <tr><td><b>Katalis</b></td><td>ditambah katalis</td><td><b>menurunkan Ea</b> → bukitnya lebih rendah, lebih banyak yang lolos</td></tr>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 520 200" class="fig" role="img" aria-label="Bongkahan dibanding serbuk">
+      <defs>
+        <g id="kcube"><polygon points="0,8 8,0 34,0 26,8" class="f6s s6 w1"/><polygon points="26,8 34,0 34,26 26,34" class="f6 s6 w1"/><rect x="0" y="8" width="26" height="26" class="f6s s6 w1"/></g>
+      </defs>
+      <polygon points="50,62 80,32 180,32 150,62" class="f6s s6 w2"/>
+      <polygon points="150,62 180,32 180,132 150,162" class="f6 s6 w2"/>
+      <rect x="50" y="62" width="100" height="100" class="f6s s6 w2"/>
+      <text x="115" y="186" text-anchor="middle" class="bd">Bongkahan: lambat</text>
+      <use href="#kcube" x="300" y="40"/><use href="#kcube" x="350" y="40"/><use href="#kcube" x="400" y="40"/>
+      <use href="#kcube" x="300" y="86"/><use href="#kcube" x="350" y="86"/><use href="#kcube" x="400" y="86"/>
+      <use href="#kcube" x="300" y="132"/><use href="#kcube" x="350" y="132"/><use href="#kcube" x="400" y="132"/>
+      <text x="368" y="186" text-anchor="middle" class="bd c6">Serbuk: cepat</text>
+    </svg>
+    <figcaption>Gambar 6.3 · Bongkahan yang sama dipotong kecil-kecil: bagian dalamnya jadi ikut terbuka. Makanya gula pasir lebih cepat larut daripada gula batu.</figcaption>
+  </figure>
+  <h4>Pengaruh suhu (rumus)</h4>
+  <div class="grid2">
+    <div class="rumus"><div class="big"><i>v</i>₂ = <i>v</i>₁ × 2<sup>ΔT/10</sup></div><div class="cap">laju naik 2× tiap suhu naik 10 °C</div></div>
+    <div class="rumus"><div class="big"><i>t</i>₂ = <i>t</i>₁ × (½)<sup>ΔT/10</sup></div><div class="cap">waktu reaksi jadi setengahnya tiap naik 10 °C</div></div>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan</span>
+    <ul>
+      <li>Angka 2 dan 10 itu <b>contoh paling umum</b>. Kalau soal bilang "naik 3 kali tiap 20 °C", ganti jadi 3<sup>ΔT/20</sup>.</li>
+      <li><b>Laju</b> naik → <b>waktu</b> turun. Jangan ketuker: laju dikali, waktu dibagi.</li>
+    </ul>
+  </div>
+
+  <h3><span class="no">6.4</span> Katalis</h3>
+  <figure>
+    <svg viewBox="0 0 520 210" class="fig" role="img" aria-label="Energi aktivasi tanpa dan dengan katalis">
+      <line x1="70" y1="130" x2="235" y2="130" class="smu w1 dash"/>
+      <path d="M15,130 L70,130 C100,130 105,35 125,35 C145,35 150,170 180,170 L235,170" class="nf s6 w3"/>
+      <line x1="125" y1="128" x2="125" y2="40" class="s6 w2" marker-end="url(#a6)"/>
+      <text x="125" y="25" text-anchor="middle" class="sm bd c6">Ea besar</text>
+      <line x1="226" y1="132" x2="226" y2="166" class="s5 w2" marker-end="url(#ak)"/>
+      <text x="232" y="154" class="sm c5 bd">ΔH</text>
+      <text x="40" y="122" text-anchor="middle" class="sm mu">pereaksi</text>
+      <text x="208" y="190" text-anchor="middle" class="sm mu">produk</text>
+      <text x="125" y="206" text-anchor="middle" class="bd">tanpa katalis</text>
+      <line x1="330" y1="130" x2="495" y2="130" class="smu w1 dash"/>
+      <path d="M275,130 L330,130 C360,130 365,80 385,80 C405,80 410,170 440,170 L495,170" class="nf s2 w3"/>
+      <line x1="385" y1="128" x2="385" y2="85" class="s2 w2" marker-end="url(#ag)"/>
+      <text x="385" y="70" text-anchor="middle" class="sm bd c2">Ea kecil</text>
+      <line x1="486" y1="132" x2="486" y2="166" class="s5 w2" marker-end="url(#ak)"/>
+      <text x="480" y="152" text-anchor="end" class="sm c5 bd">ΔH</text>
+      <text x="300" y="122" text-anchor="middle" class="sm mu">pereaksi</text>
+      <text x="468" y="190" text-anchor="middle" class="sm mu">produk</text>
+      <text x="385" y="206" text-anchor="middle" class="bd c2">dengan katalis</text>
+    </svg>
+    <figcaption>Gambar 6.4 · Katalis bikin "jalan pintas" yang bukitnya lebih rendah. Tinggi awal dan akhir sama, jadi ΔH nggak berubah.</figcaption>
+  </figure>
+  <div class="box tip"><span class="lbl">4 hal yang wajib diingat soal katalis</span>
+    <ol>
+      <li>Katalis <b>menurunkan energi aktivasi</b> (bukan menaikkan energi partikel).</li>
+      <li>Katalis <b>ikut bereaksi</b> tapi <b>terbentuk kembali</b> di akhir, jadi jumlahnya tetap.</li>
+      <li>Katalis <b>tidak mengubah ΔH</b>.</li>
+      <li>Katalis <b>tidak menambah jumlah produk</b>, cuma bikin produknya lebih cepat jadi.</li>
+    </ol>
+  </div>
+
+  <h3><span class="no">6.5</span> Persamaan laju dan orde reaksi</h3>
+  <div class="rumus"><div class="big"><i>v</i> = <i>k</i> [A]<sup><i>x</i></sup> [B]<sup><i>y</i></sup></div><div class="cap">k = tetapan laju · x = orde terhadap A · y = orde terhadap B · orde total = x + y</div></div>
+  <p><b>Orde</b> = seberapa besar pengaruh konsentrasi suatu zat ke laju.</p>
+  <figure>
+    <svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Grafik laju terhadap konsentrasi untuk orde 0, 1, dan 2">
+      <line x1="40" y1="140" x2="160" y2="140" class="si w2"/><line x1="40" y1="140" x2="40" y2="22" class="si w2"/>
+      <line x1="40" y1="80" x2="160" y2="80" class="s6 w3"/>
+      <text x="34" y="30" text-anchor="end" class="sm bd">v</text><text x="160" y="158" text-anchor="end" class="sm bd">[A]</text>
+      <text x="100" y="182" text-anchor="middle" class="sm bd">orde 0: datar</text>
+      <line x1="210" y1="140" x2="330" y2="140" class="si w2"/><line x1="210" y1="140" x2="210" y2="22" class="si w2"/>
+      <line x1="210" y1="140" x2="330" y2="30" class="s6 w3"/>
+      <text x="204" y="30" text-anchor="end" class="sm bd">v</text><text x="330" y="158" text-anchor="end" class="sm bd">[A]</text>
+      <text x="270" y="182" text-anchor="middle" class="sm bd">orde 1: lurus</text>
+      <line x1="380" y1="140" x2="500" y2="140" class="si w2"/><line x1="380" y1="140" x2="380" y2="22" class="si w2"/>
+      <path d="M380,140 Q460,140 500,26" class="nf s6 w3"/>
+      <text x="374" y="30" text-anchor="end" class="sm bd">v</text><text x="500" y="158" text-anchor="end" class="sm bd">[A]</text>
+      <text x="440" y="182" text-anchor="middle" class="sm bd">orde 2: melengkung</text>
+    </svg>
+    <figcaption>Gambar 6.5 · Grafik laju (v) terhadap konsentrasi [A] untuk tiap orde.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th>Konsentrasi zat dibuat 2×</th><th>Laju jadi…</th><th>Orde</th></tr>
+    <tr><td>2×</td><td>tetap (1×)</td><td>0</td></tr>
+    <tr><td>2×</td><td>2×</td><td>1</td></tr>
+    <tr><td>2×</td><td>4×</td><td>2</td></tr>
+    <tr><td>2×</td><td>8×</td><td>3</td></tr>
+  </table></div>
+  <div class="box step"><span class="lbl">Cara cari orde dari tabel percobaan</span>
+    <ol>
+      <li>Mau cari orde A? Pilih <b>2 percobaan yang [B]-nya sama</b>.</li>
+      <li>Lihat [A] naik berapa kali, dan v naik berapa kali.</li>
+      <li>Cari pangkatnya: <span class="m">(kenaikan [A])<sup><i>x</i></sup> = kenaikan v</span>.</li>
+      <li>Ulangi untuk B dengan 2 percobaan yang [A]-nya sama.</li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lbl">Jebakan paling sering</span>
+    <p><b>Orde TIDAK sama dengan koefisien reaksi!</b> Orde cuma bisa ditentukan dari <b>data percobaan</b>. Koefisien baru boleh dipakai kalau soal bilang reaksinya "elementer" (satu tahap).</p>
+  </div>
+  <div class="box why"><span class="lbl">Kenapa orde nggak bisa dilihat dari koefisien?</span>
+    <p>Banyak reaksi sebenarnya terjadi <b>bertahap</b>, kayak antre di beberapa loket. Kecepatan totalnya ditentukan oleh <b>tahap yang paling lambat</b>, dan tahap itu belum tentu melibatkan semua zat sesuai koefisien di persamaan akhir.</p>
+  </div>
+</section>
+
+<!-- ===================== LEMBAR RUMUS ===================== -->
+<section id="rumus">
+  <div class="bab xr">
+    <div class="k">Ringkas</div>
+    <h2>Lembar Rumus Semua Bab</h2>
+    <p>Baca halaman ini sebelum tidur dan besok pagi sebelum ujian. Kalau ada rumus yang lupa asal-usulnya, balik ke kotak "Kenapa?" di babnya.</p>
+  </div>
+
+  <h4 style="color:var(--b1)">Bab 1 · Konsep Mol</h4>
+  <div class="tbl t1"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Dari massa</td><td class="m"><i>n</i> = massa / <i>M</i><sub>r</sub></td></tr>
+    <tr><td>Dari partikel</td><td class="m"><i>n</i> = partikel / 6,02×10²³</td></tr>
+    <tr><td>Gas STP / RTP</td><td class="m"><i>n</i> = <i>V</i>/22,4 · <i>n</i> = <i>V</i>/24</td></tr>
+    <tr><td>Gas umum</td><td class="m"><i>PV</i> = <i>nRT</i> (R = 0,082)</td></tr>
+    <tr><td>Hukum Avogadro</td><td class="m"><i>V</i>₁/<i>n</i>₁ = <i>V</i>₂/<i>n</i>₂</td></tr>
+    <tr><td>Kadar unsur</td><td class="m">(jumlah atom × Ar / Mr) × 100%</td></tr>
+    <tr><td>Rumus molekul</td><td class="m">(RE)<sub><i>n</i></sub>, <i>n</i> = Mr ÷ Mr RE</td></tr>
+  </table></div>
+
+  <h4 style="color:var(--b2)">Bab 2 · Pereaksi Pembatas</h4>
+  <div class="tbl t2"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Perbandingan</td><td class="m">mol dicari = (koef dicari / koef diketahui) × mol diketahui</td></tr>
+    <tr><td>Cari pembatas</td><td>mol ÷ koefisien → yang <b>terkecil</b></td></tr>
+    <tr><td>Sisa</td><td class="m">mula-mula − bereaksi</td></tr>
+  </table></div>
+
+  <h4 style="color:var(--b4)">Bab 3 · Konsentrasi</h4>
+  <div class="tbl t4"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Molaritas</td><td class="m"><i>M</i> = <i>n</i>/<i>V</i>(L) = (g/Mr) × (1000/mL)</td></tr>
+    <tr><td>Pengenceran</td><td class="m"><i>M</i>₁<i>V</i>₁ = <i>M</i>₂<i>V</i>₂</td></tr>
+    <tr><td>Pencampuran</td><td class="m">(<i>M</i>₁<i>V</i>₁ + <i>M</i>₂<i>V</i>₂) / (<i>V</i>₁ + <i>V</i>₂)</td></tr>
+    <tr><td>Molalitas</td><td class="m"><i>m</i> = (g/Mr) × (1000/<i>p</i>)</td></tr>
+    <tr><td>Fraksi mol</td><td class="m"><i>X</i><sub>t</sub> = <i>n</i><sub>t</sub>/(<i>n</i><sub>t</sub>+<i>n</i><sub>p</sub>) · <i>X</i><sub>t</sub>+<i>X</i><sub>p</sub> = 1</td></tr>
+    <tr><td>ppm</td><td class="m">massa zat / massa larutan × 10⁶</td></tr>
+    <tr><td>% ke M</td><td class="m"><i>M</i> = 10 × % × ρ / Mr</td></tr>
+  </table></div>
+
+  <h4 style="color:var(--b3)">Bab 4 · Hidrokarbon</h4>
+  <div class="tbl t3"><table>
+    <tr><th>Konsep</th><th>Isi</th></tr>
+    <tr><td>Rumus umum</td><td class="m">alkana C<sub>n</sub>H<sub>2n+2</sub> · alkena C<sub>n</sub>H<sub>2n</sub> · alkuna C<sub>n</sub>H<sub>2n−2</sub></td></tr>
+    <tr><td>Awalan 1–10</td><td>met, et, prop, but, pent, heks, hept, okt, non, dek</td></tr>
+    <tr><td>Jenis atom C</td><td>tetangga C: 1 primer · 2 sekunder · 3 tersier · 4 kuartener</td></tr>
+    <tr><td>Penomoran</td><td>alkana: dekat cabang · alkena/alkuna: dekat rangkap</td></tr>
+    <tr><td>Titik didih</td><td>rantai panjang ↑ · bercabang ↓</td></tr>
+    <tr><td>Reaksi</td><td>alkana substitusi · alkena/alkuna adisi · Markovnikov: H ke C yang H-nya banyak</td></tr>
+  </table></div>
+
+  <h4 style="color:var(--b5)">Bab 5 · Termokimia</h4>
+  <div class="tbl t5"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Eksoterm / endoterm</td><td>ΔH − (sekitar panas) / ΔH + (sekitar dingin)</td></tr>
+    <tr><td>Manipulasi</td><td>dibalik → tanda dibalik · dikali n → ΔH × n</td></tr>
+    <tr><td>Kalorimeter</td><td class="m"><i>q</i> = <i>mc</i>Δ<i>T</i> · ΔH = −<i>q</i>/<i>n</i></td></tr>
+    <tr><td>Hess</td><td>ΔH total = jumlah ΔH tiap tahap</td></tr>
+    <tr><td>Dari ΔH<sub>f</sub>°</td><td class="m">Σ produk − Σ pereaksi (kanan − kiri)</td></tr>
+    <tr><td>Energi ikatan</td><td class="m">Σ putus − Σ bentuk (kiri − kanan)</td></tr>
+  </table></div>
+
+  <h4 style="color:var(--b6)">Bab 6 · Laju Reaksi</h4>
+  <div class="tbl t6"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Laju</td><td class="m"><i>v</i> = −Δ[pereaksi]/Δ<i>t</i> = +Δ[produk]/Δ<i>t</i></td></tr>
+    <tr><td>Antar-zat</td><td>perbandingan laju = perbandingan koefisien</td></tr>
+    <tr><td>Suhu</td><td class="m"><i>v</i>₂ = <i>v</i>₁ × 2<sup>ΔT/10</sup> · <i>t</i>₂ = <i>t</i>₁ × (½)<sup>ΔT/10</sup></td></tr>
+    <tr><td>Persamaan laju</td><td class="m"><i>v</i> = <i>k</i>[A]<sup><i>x</i></sup>[B]<sup><i>y</i></sup>, orde total = <i>x</i> + <i>y</i></td></tr>
+    <tr><td>Katalis</td><td>turunkan Ea · ΔH tetap · terbentuk kembali</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== LATIHAN ===================== -->
+<section id="latihan" class="latihan">
+  <div class="pagebreak"><span>Materi selesai · di bawah ini halaman latihan</span></div>
+  <div class="bab xl">
+    <div class="k">Halaman latihan</div>
+    <h2>Latihan Soal per Bab</h2>
+    <p>Kerjakan dulu di kertas, baru ketuk soalnya buat buka pembahasan. Kalau salah, lihat nomor subbab di akhir pembahasan, terus baca lagi bagian itu.</p>
+  </div>
+
+  <h4 class="lh" style="color:var(--b1)">Bab 1 · Konsep Mol</h4>
+  <details><summary><span class="pill p1">Bab 1</span>1. <span class="qtext">Berapa mol dan berapa jumlah molekul dalam 8,8 gram CO₂?</span></summary>
+    <div class="body">Mr CO₂ = 12 + 2(16) = 44 → <span class="m"><i>n</i> = 8,8 ÷ 44 = 0,2 mol</span><br>Molekul = 0,2 × 6,02×10²³ = <b>1,204 × 10²³ molekul</b> <span class="muted">(1.3)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>2. <span class="qtext">Berapa liter volume 3,4 gram gas NH₃ pada keadaan STP?</span></summary>
+    <div class="body">Mr NH₃ = 14 + 3 = 17 → n = 3,4 ÷ 17 = 0,2 mol → <span class="m"><i>V</i> = 0,2 × 22,4 = <b>4,48 L</b></span> <span class="muted">(1.3)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>3. <span class="qtext">Berapa persen kadar nitrogen dalam urea, CO(NH₂)₂?</span></summary>
+    <div class="body">Mr = 12 + 16 + 2(14 + 2) = 60. Ada 2 atom N → 2 × 14 = 28.<br>Kadar N = 28 ÷ 60 × 100% = <b>46,67%</b> <span class="muted">(1.4)</span></div></details>
+  <details><summary><span class="pill p1">Bab 1</span>4. <span class="qtext">Senyawa mengandung 40% C, 6,67% H, dan 53,33% O. Mr senyawa = 180. Tentukan rumus empiris dan rumus molekulnya.</span></summary>
+    <div class="body">Anggap 100 gram. C: 40 ÷ 12 = 3,33 · H: 6,67 ÷ 1 = 6,67 · O: 53,33 ÷ 16 = 3,33<br>Bagi yang terkecil (3,33) → C : H : O = 1 : 2 : 1 → RE = <b>CH₂O</b> (Mr 30)<br>n = 180 ÷ 30 = 6 → RM = <b>C₆H₁₂O₆</b> <span class="muted">(1.4)</span></div></details>
+
+  <h4 class="lh" style="color:var(--b2)">Bab 2 · Pereaksi Pembatas</h4>
+  <details><summary><span class="pill p2">Bab 2</span>5. <span class="qtext">4 gram H₂ direaksikan dengan 48 gram O₂: 2H₂ + O₂ → 2H₂O. Tentukan pereaksi pembatas, massa air yang terbentuk, dan massa zat yang bersisa.</span></summary>
+    <div class="body">mol H₂ = 4 ÷ 2 = 2 · mol O₂ = 48 ÷ 32 = 1,5<br>Bagi koefisien: H₂ 2 ÷ 2 = <b>1</b> · O₂ 1,5 ÷ 1 = 1,5 → <b>H₂ pembatas</b>
+      <div class="tbl"><table><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr><tr><td>M</td><td>2</td><td>1,5</td><td>0</td></tr><tr><td>R</td><td>−2</td><td>−1</td><td>+2</td></tr><tr><td>S</td><td>0</td><td>0,5</td><td>2</td></tr></table></div>
+      Air = 2 × 18 = <b>36 gram</b> · Sisa O₂ = 0,5 × 32 = <b>16 gram</b> <span class="muted">(2.2)</span></div></details>
+  <details><summary><span class="pill p2">Bab 2</span>6. <span class="qtext">4,8 gram Mg dimasukkan ke 100 mL HCl 2 M: Mg + 2HCl → MgCl₂ + H₂. Berapa liter gas H₂ (STP) yang terbentuk, dan berapa gram Mg yang tersisa?</span></summary>
+    <div class="body">mol Mg = 4,8 ÷ 24 = 0,2 · mol HCl = 2 × 0,1 = 0,2<br>Bagi koefisien: Mg 0,2 ÷ 1 = 0,2 · HCl 0,2 ÷ 2 = <b>0,1</b> → <b>HCl pembatas</b> (padahal mol-nya sama!)<br>H₂ = ½ × 0,2 = 0,1 mol → <b>2,24 L</b> · Mg bereaksi 0,1 mol, sisa 0,1 mol = <b>2,4 gram</b> <span class="muted">(2.2)</span></div></details>
+  <details><summary><span class="pill p2">Bab 2</span>7. <span class="qtext">10 gram CaCO₃ dipanaskan: CaCO₃ → CaO + CO₂. Berapa gram CaO yang terbentuk?</span></summary>
+    <div class="body">Mr CaCO₃ = 40 + 12 + 48 = 100 → n = 0,1 mol. Koefisien 1 : 1 → CaO 0,1 mol.<br>Mr CaO = 56 → <b>5,6 gram</b> <span class="muted">(2.1)</span></div></details>
+
+  <h4 class="lh" style="color:var(--b4)">Bab 3 · Konsentrasi</h4>
+  <details><summary><span class="pill p4">Bab 3</span>8. <span class="qtext">4 gram NaOH dilarutkan dalam air sampai volumenya 250 mL. Berapa molaritasnya?</span></summary>
+    <div class="body"><span class="m"><i>M</i> = (4 ÷ 40) × (1000 ÷ 250) = 0,1 × 4 = <b>0,4 M</b></span> <span class="muted">(3.1)</span></div></details>
+  <details><summary><span class="pill p4">Bab 3</span>9. <span class="qtext">Berapa mL air yang harus ditambahkan ke 50 mL HCl 2 M supaya konsentrasinya jadi 0,5 M?</span></summary>
+    <div class="body">2 × 50 = 0,5 × V₂ → V₂ = 200 mL<br>Air ditambahkan = 200 − 50 = <b>150 mL</b> (bukan 200!) <span class="muted">(3.2)</span></div></details>
+  <details><summary><span class="pill p4">Bab 3</span>10. <span class="qtext">100 mL larutan urea 0,2 M dicampur dengan 300 mL larutan urea 0,6 M. Berapa molaritas campurannya?</span></summary>
+    <div class="body"><span class="m">(0,2 × 100 + 0,6 × 300) ÷ (100 + 300) = (20 + 180) ÷ 400 = <b>0,5 M</b></span><br>Cek: 0,5 ada di antara 0,2 dan 0,6 ✓ <span class="muted">(3.3)</span></div></details>
+  <details><summary><span class="pill p4">Bab 3</span>11. <span class="qtext">9 gram glukosa (Mr 180) dilarutkan dalam 250 gram air. Berapa molalitasnya?</span></summary>
+    <div class="body"><span class="m"><i>m</i> = (9 ÷ 180) × (1000 ÷ 250) = 0,05 × 4 = <b>0,2 m</b></span> <span class="muted">(3.4)</span></div></details>
+  <details><summary><span class="pill p4">Bab 3</span>12. <span class="qtext">HCl pekat berkadar 36,5% dengan massa jenis 1,2 g/mL. Berapa molaritasnya? (Mr HCl = 36,5)</span></summary>
+    <div class="body"><span class="m"><i>M</i> = (10 × 36,5 × 1,2) ÷ 36,5 = <b>12 M</b></span> <span class="muted">(3.7)</span></div></details>
+
+  <h4 class="lh" style="color:var(--b3)">Bab 4 · Hidrokarbon</h4>
+  <details><summary><span class="pill p3">Bab 4</span>13. <span class="qtext">Beri nama senyawa berikut sesuai IUPAC.</span>
+    <svg viewBox="0 0 520 120" class="fig qfig" role="img" aria-label="Struktur senyawa untuk diberi nama">
+      <g class="si w2"><line x1="88" y1="88" x2="130" y2="88"/><line x1="190" y1="88" x2="222" y2="88"/><line x1="282" y1="88" x2="314" y2="88"/><line x1="374" y1="88" x2="406" y2="88"/><line x1="160" y1="72" x2="160" y2="46"/><line x1="344" y1="72" x2="344" y2="46"/></g>
+      <g class="fp s3 w2"><rect x="32" y="72" width="56" height="32" rx="8"/><rect x="130" y="72" width="60" height="32" rx="8"/><rect x="222" y="72" width="60" height="32" rx="8"/><rect x="314" y="72" width="60" height="32" rx="8"/><rect x="406" y="72" width="60" height="32" rx="8"/><rect x="130" y="14" width="60" height="32" rx="8"/><rect x="314" y="14" width="60" height="32" rx="8"/></g>
+      <g class="bd" text-anchor="middle"><text x="60" y="93">CH₃</text><text x="160" y="93">CH</text><text x="252" y="93">CH₂</text><text x="344" y="93">CH</text><text x="436" y="93">CH₃</text><text x="160" y="35">CH₃</text><text x="344" y="35">CH₃</text></g>
+    </svg></summary>
+    <div class="body">Rantai terpanjang 5 C (pentana). Dari kiri atau kanan sama-sama dapat cabang di 2 dan 4.<br>Nama: <b>2,4-dimetilpentana</b> <span class="muted">(4.3)</span></div></details>
+  <details><summary><span class="pill p3">Bab 4</span>14. <span class="qtext">Pada senyawa 2,2,4-trimetilpentana, ada berapa atom C primer, sekunder, tersier, dan kuartener?</span></summary>
+    <div class="body">Struktur: CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃<br>C2 nempel ke 4 C → <b>1 kuartener</b> · C4 nempel ke 3 C → <b>1 tersier</b> · C3 nempel ke 2 C → <b>1 sekunder</b> · sisanya (C1, C5, dan 3 metil) → <b>5 primer</b>. Total 8 C ✓ <span class="muted">(4.1)</span></div></details>
+  <details><summary><span class="pill p3">Bab 4</span>15. <span class="qtext">Propena (CH₂=CH–CH₃) direaksikan dengan HBr. Apa nama produk utamanya, dan termasuk reaksi apa?</span></summary>
+    <div class="body">Ikatan rangkap dibuka → <b>reaksi adisi</b>. Markovnikov: H masuk ke CH₂ (H-nya lebih banyak), Br masuk ke C tengah.<br>Produk: CH₃–CHBr–CH₃ = <b>2-bromopropana</b> <span class="muted">(4.7)</span></div></details>
+  <details><summary><span class="pill p3">Bab 4</span>16. <span class="qtext">Urutkan titik didih dari yang paling tinggi: 2,2-dimetilbutana, n-heksana, 2-metilpentana.</span></summary>
+    <div class="body">Ketiganya C₆H₁₄ (Mr sama). Makin bercabang, makin rendah.<br><b>n-heksana (69 °C) &gt; 2-metilpentana (60 °C) &gt; 2,2-dimetilbutana (50 °C)</b> <span class="muted">(4.6)</span></div></details>
+  <details><summary><span class="pill p3">Bab 4</span>17. <span class="qtext">Di antara 1-butena, 2-butena, dan 2-metilpropena, mana yang punya isomer cis–trans?</span></summary>
+    <div class="body">Syaratnya: tiap C rangkap mengikat 2 gugus berbeda.<br>1-butena: C1 mengikat H dan H (sama) ✗ · 2-metilpropena: C2 mengikat CH₃ dan CH₃ (sama) ✗ · 2-butena: tiap C rangkap mengikat H dan CH₃ ✓<br>Jawaban: <b>2-butena</b> <span class="muted">(4.5)</span></div></details>
+
+  <h4 class="lh" style="color:var(--b5)">Bab 5 · Termokimia</h4>
+  <details><summary><span class="pill p5">Bab 5</span>18. <span class="qtext">Saat padatan NH₄Cl dilarutkan dalam air, gelasnya terasa dingin. Reaksi ini eksoterm atau endoterm? Bagaimana tanda ΔH dan arah kalornya?</span></summary>
+    <div class="body">Gelas (lingkungan) jadi dingin → kalor <b>diserap</b> dari lingkungan ke sistem → <b>endoterm</b>, <b>ΔH positif</b>. <span class="muted">(5.2)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>19. <span class="qtext">50 mL NaOH 1 M dicampur dengan 50 mL HCl 1 M di kalorimeter. Suhu naik 6,5 °C. Jika c larutan = 4,2 J/g°C dan massa jenis 1 g/mL, berapa ΔH netralisasinya?</span></summary>
+    <div class="body">m = 100 g → <span class="m"><i>q</i> = 100 × 4,2 × 6,5 = 2730 J = 2,73 kJ</span><br>n = 1 × 0,05 = 0,05 mol → <span class="m">ΔH = −2,73 ÷ 0,05 = <b>−54,6 kJ/mol</b></span> (suhu naik → eksoterm → minus) <span class="muted">(5.5)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>20. <span class="qtext">Diketahui ΔH<sub>f</sub>° CH₄ = −75 kJ/mol, CO₂ = −394 kJ/mol, H₂O(l) = −286 kJ/mol. Hitung ΔH pembakaran CH₄: CH₄ + 2O₂ → CO₂ + 2H₂O.</span></summary>
+    <div class="body">Produk: −394 + 2(−286) = −966 · Pereaksi: −75 + 2(0) = −75 (O₂ unsur bebas)<br><span class="m">ΔH = −966 − (−75) = <b>−891 kJ/mol</b></span> <span class="muted">(5.7)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>21. <span class="qtext">Energi ikatan H–H = 436, Cl–Cl = 242, H–Cl = 431 kJ/mol. Hitung ΔH reaksi H₂ + Cl₂ → 2HCl.</span></summary>
+    <div class="body">Putus (kiri): 436 + 242 = 678 · Bentuk (kanan): 2 × 431 = 862<br><span class="m">ΔH = 678 − 862 = <b>−184 kJ</b></span> <span class="muted">(5.8)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>22. <span class="qtext">Diketahui: S + O₂ → SO₂ ΔH = −297 kJ dan 2SO₂ + O₂ → 2SO₃ ΔH = −198 kJ. Tentukan ΔH untuk S + 3/2 O₂ → SO₃.</span></summary>
+    <div class="body">Persamaan kedua dibagi 2: SO₂ + ½O₂ → SO₃ ΔH = −99 kJ<br>Jumlahkan dengan persamaan pertama (SO₂ dicoret): <span class="m">ΔH = −297 + (−99) = <b>−396 kJ</b></span> <span class="muted">(5.6)</span></div></details>
+  <details><summary><span class="pill p5">Bab 5</span>23. <span class="qtext">Perhatikan diagram energi berikut. Tentukan energi aktivasi, ΔH, dan jenis reaksinya.</span>
+    <svg viewBox="0 0 520 200" class="fig qfig" role="img" aria-label="Diagram energi reaksi untuk soal">
+      <line x1="60" y1="185" x2="60" y2="14" class="si w2" marker-end="url(#ai)"/>
+      <text x="52" y="18" text-anchor="end" class="sm bd">E</text>
+      <line x1="60" y1="40" x2="300" y2="40" class="smu w1 dash"/><line x1="60" y1="96" x2="130" y2="96" class="smu w1 dash"/><line x1="60" y1="160" x2="390" y2="160" class="smu w1 dash"/>
+      <text x="52" y="44" text-anchor="end" class="sm">120</text><text x="52" y="100" text-anchor="end" class="sm">50</text><text x="52" y="164" text-anchor="end" class="sm">−30</text>
+      <path d="M80,96 L140,96 C190,96 200,40 240,40 C280,40 300,160 340,160 L470,160" class="nf s5 w3"/>
+      <text x="110" y="88" text-anchor="middle" class="sm bd">pereaksi</text>
+      <text x="430" y="152" text-anchor="middle" class="sm bd">produk</text>
+      <text x="200" y="196" text-anchor="middle" class="sm mu">energi dalam kJ</text>
+    </svg></summary>
+    <div class="body">Ea = puncak − pereaksi = 120 − 50 = <b>70 kJ</b><br>ΔH = produk − pereaksi = −30 − 50 = <b>−80 kJ</b> → produk lebih rendah → <b>eksoterm</b> <span class="muted">(5.2, 6.2)</span></div></details>
+
+  <h4 class="lh" style="color:var(--b6)">Bab 6 · Laju Reaksi</h4>
+  <details><summary><span class="pill p6">Bab 6</span>24. <span class="qtext">Data reaksi A + B → C. Tentukan persamaan laju dan orde totalnya.</span>
+    <div class="tbl qtbl"><table><tr><th>Percobaan</th><th>[A] (M)</th><th>[B] (M)</th><th>v (M/s)</th></tr><tr><td>1</td><td>0,1</td><td>0,1</td><td>2 × 10⁻³</td></tr><tr><td>2</td><td>0,2</td><td>0,1</td><td>8 × 10⁻³</td></tr><tr><td>3</td><td>0,1</td><td>0,2</td><td>4 × 10⁻³</td></tr></table></div></summary>
+    <div class="body">Orde A (pakai 1 dan 2, [B] sama): [A] 2× → v 4× → 2<sup>x</sup> = 4 → <b>x = 2</b><br>Orde B (pakai 1 dan 3, [A] sama): [B] 2× → v 2× → <b>y = 1</b><br>Persamaan laju: <b>v = k[A]²[B]</b>, orde total = <b>3</b> <span class="muted">(6.5)</span></div></details>
+  <details><summary><span class="pill p6">Bab 6</span>25. <span class="qtext">Laju suatu reaksi naik 2 kali tiap suhu naik 10 °C. Pada 20 °C reaksi selesai dalam 80 detik. Berapa lama reaksinya pada 50 °C?</span></summary>
+    <div class="body">ΔT = 30 °C → 30 ÷ 10 = 3 → laju jadi 2³ = 8 kali lebih cepat.<br>Waktu = 80 ÷ 8 = <b>10 detik</b> <span class="muted">(6.3)</span></div></details>
+  <details><summary><span class="pill p6">Bab 6</span>26. <span class="qtext">Pernyataan yang benar tentang katalis adalah… (A) menaikkan energi aktivasi (B) mengubah nilai ΔH (C) menurunkan energi aktivasi dan terbentuk kembali di akhir reaksi (D) menambah jumlah produk</span></summary>
+    <div class="body">Jawaban: <b>C</b>. Katalis menurunkan Ea, tidak mengubah ΔH, tidak menambah produk, dan terbentuk kembali. <span class="muted">(6.4)</span></div></details>
+  <details><summary><span class="pill p6">Bab 6</span>27. <span class="qtext">Pada reaksi 2SO₂ + O₂ → 2SO₃, laju berkurangnya O₂ = 0,02 M/s. Berapa laju terbentuknya SO₃?</span></summary>
+    <div class="body">Perbandingan koefisien O₂ : SO₃ = 1 : 2 → laju SO₃ = 2 × 0,02 = <b>0,04 M/s</b> <span class="muted">(6.1)</span></div></details>
+
+  <div class="box tip"><span class="lbl">Strategi pas ujian</span>
+    <ul>
+      <li>Soal hitungan stoikiometri: <b>ubah ke mol dulu</b>, selalu.</li>
+      <li>Ada 2 pereaksi yang diketahui jumlahnya? Itu tanda soal <b>pereaksi pembatas</b>.</li>
+      <li>Termokimia: cek dulu datanya ΔH<sub>f</sub>° (kanan − kiri) atau energi ikatan (kiri − kanan).</li>
+      <li>Selesai ngitung, <b>cek logika</b>: hasil campuran di antara dua konsentrasi? Suhu naik tapi ΔH positif? Itu tanda salah.</li>
+    </ul>
+  </div>
+  <p class="foot">Rangkuman ini disusun dari materi Kimia kelas 11 di Classroom XI.6 untuk persiapan ASAS. Kalau ada simbol atau istilah yang beda dari buku atau catatan gurumu, ikuti versi gurumu. Semangat!</p>
+</section>
+</main>
+
+<script>
+(function(){try{
+var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var a=links[cur];if(a){var box=a.parentNode;var l=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'})}}
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
+}catch(e){}})();
+</script>
+<script>
+(function(){try{
+function lbl(st,en){var now=new Date(),s=new Date(st+':00+07:00'),e=new Date(en+':00+07:00');
+ if(now>=e)return['Selesai ✓','ok'];if(now>=s)return['Lagi ujian','now'];
+ var dd=function(d){return Date.UTC(+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',year:'numeric'}),+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',month:'numeric'})-1,+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',day:'numeric'}))};
+ var n=Math.round((dd(s)-dd(now))/864e5);
+ if(n<=0){var h=Math.floor((s-now)/36e5),m=Math.ceil((s-now)%36e5/6e4);if(m===60){h++;m=0}return['Hari ini · '+(h?h+' jam ':'')+(m?m+' mnt':'')+' lagi','soon']}
+ if(n===1)return['Besok','soon'];return[n+' hari lagi','']}
+function run(){[].forEach.call(document.querySelectorAll('[data-start]'),function(el){var r=lbl(el.dataset.start,el.dataset.end);
+ var t=el.classList.contains('cd')?el:el.querySelector('.cd');if(t){t.textContent=r[0];t.className='cd '+r[1]}
+ if(el.tagName==='LI'||el.dataset.mark){el.classList.toggle('isdone',r[1]==='ok')}});
+ [].forEach.call(document.querySelectorAll('.sched li'),function(li){var it=li.querySelectorAll('[data-start]');var all=it.length&&[].every.call(it,function(x){return x.classList.contains('isdone')});li.classList.toggle('done',!!all)})}
+run();setInterval(run,30000);
+}catch(e){}})();
+</script>
+</body>
+</html>
