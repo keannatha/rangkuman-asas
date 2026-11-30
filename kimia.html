@@ -6,7 +6,7 @@
 <title>Rangkuman Kimia Kelas 11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
 :root{
@@ -246,6 +246,45 @@ details[open] summary::before{content:"−"}
 details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;font-weight:400}
 .qtbl{margin:10px 0 0;font-weight:400}
 .tbl{overflow-x:auto}
+
+/* contoh di kertas (tabel M-R-S) */
+:root{--kertas:#fffdf4;--garis:#d8e3f5;--pena:#1f2a5c}
+:root[data-theme="dark"]{--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}}
+.kertas{margin:14px 0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--kertas);padding:12px 12px 14px}
+.kertas svg{display:block;width:100%;height:auto}
+.kertas .garis line{stroke:var(--garis);stroke-width:1}
+.kertas .tabel{fill:none;stroke:var(--ink);stroke-width:1.6}
+.kertas .cetak text{font-family:var(--font-d);font-weight:800;font-size:19px;fill:var(--ink);text-anchor:middle}
+.tulis{font-family:'Caveat','Comic Sans MS',cursive;font-size:21px;font-weight:700;fill:var(--pena)}
+.tc{text-anchor:middle}
+.kertas .kecil{font-size:18px}
+.kertas .cb{fill:var(--b1)}
+.kertas .co{fill:var(--b3)}
+.kertas .cg{fill:var(--b2)}
+.spidol{fill:none;stroke-width:2.5;stroke-linecap:round}
+.sb{stroke:var(--b1)}
+.so{stroke:var(--b3)}
+.sg{stroke:var(--b2)}
+.sk{stroke:var(--b5)}
+.tebal{stroke-width:3.5}
+.stabilo{fill:#ffe45c;opacity:.6}
+:root[data-theme="dark"] .stabilo{fill:#8a7a10}
+.jawab{fill:none;stroke:var(--b2);stroke-width:2;stroke-dasharray:6 5}
+.isiO{fill:var(--b3)}
+.kertas [data-s]{opacity:0;transition:opacity .45s}
+.kertas [data-s].on{opacity:1}
+.langkah{margin:10px 2px 0;font-size:16px}
+.kontrol{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.kbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px var(--font-b);cursor:pointer}
+.kbtn.utama{background:var(--b2);border-color:var(--b2);color:#fff;margin-left:auto}
+.kbtn:disabled{opacity:.4;cursor:default}
+.kbtn:focus-visible{outline:3px solid var(--why);outline-offset:2px}
+.titik{display:flex;gap:6px}
+.titik i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.titik i.on{background:var(--b2)}
+@media (prefers-reduced-motion:reduce){.kertas [data-s]{transition:none}}
+@media print{.kertas [data-s]{opacity:1}.kontrol{display:none}}
 </style>
 </head>
 <body>
@@ -504,6 +543,56 @@ details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;fo
     <tr><td><b>R</b> (reaksi)</td><td>−6</td><td>−3</td><td>+3</td></tr>
     <tr><td><b>S</b> (sisa)</td><td>4</td><td><b>0 (habis)</b></td><td>3</td></tr>
   </table></div>
+  <h4>Contoh di kertas, langkah demi langkah</h4>
+  <p class="muted" style="margin-top:4px">Soal: 2 mol N₂ direaksikan dengan 3 mol H₂. Ketuk "Langkah berikutnya" buat lihat coretannya satu-satu.</p>
+  <div class="kertas" id="kertasMRS">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Pengerjaan tabel M-R-S langkah demi langkah">
+      <g class="garis"><line x1="0" y1="48" x2="520" y2="48"/><line x1="0" y1="93" x2="520" y2="93"/><line x1="0" y1="138" x2="520" y2="138"/><line x1="0" y1="183" x2="520" y2="183"/><line x1="0" y1="228" x2="520" y2="228"/><line x1="0" y1="273" x2="520" y2="273"/></g>
+      <g data-s="0">
+        <text x="12" y="30" class="tulis">N₂ + 3H₂ → 2NH₃ &nbsp; (sudah setara)</text>
+        <rect x="10" y="52" width="375" height="173" rx="4" class="tabel"/>
+        <line x1="10" y1="90" x2="385" y2="90" class="tabel"/><line x1="10" y1="135" x2="385" y2="135" class="tabel"/><line x1="10" y1="180" x2="385" y2="180" class="tabel"/>
+        <line x1="70" y1="52" x2="70" y2="225" class="tabel"/><line x1="175" y1="52" x2="175" y2="225" class="tabel"/><line x1="280" y1="52" x2="280" y2="225" class="tabel"/>
+        <g class="cetak"><text x="98" y="78">1</text><text x="132" y="78">N₂</text><text x="203" y="78">3</text><text x="237" y="78">H₂</text><text x="306" y="78">2</text><text x="342" y="78">NH₃</text>
+        <text x="40" y="120">M</text><text x="40" y="165">R</text><text x="40" y="210">S</text></g>
+        <g class="tulis tc"><text x="122" y="122">2</text><text x="227" y="122">3</text><text x="332" y="122">0</text></g>
+      </g>
+      <g data-s="1">
+        <ellipse cx="98" cy="72" rx="13" ry="16" class="spidol sb"/><ellipse cx="122" cy="114" rx="14" ry="17" class="spidol sb"/>
+        <ellipse cx="203" cy="72" rx="13" ry="16" class="spidol so"/><ellipse cx="227" cy="114" rx="14" ry="17" class="spidol so"/>
+        <text x="394" y="84" class="tulis cb kecil">N₂: 2 ÷ 1 =</text><text x="504" y="84" class="tulis cb tc">2</text>
+        <text x="394" y="122" class="tulis co kecil">H₂: 3 ÷ 3 =</text><text x="504" y="122" class="tulis co tc">1</text>
+      </g>
+      <g data-s="2">
+        <rect x="177" y="54" width="101" height="34" rx="6" class="stabilo"/>
+        <circle cx="504" cy="115" r="13" class="spidol so tebal"/>
+        <path d="M500,131 C496,142 490,147 480,150" class="spidol so" marker-end="url(#panahO)"/>
+        <text x="394" y="164" class="tulis co kecil">terkecil!</text>
+        <text x="394" y="186" class="tulis co kecil">H₂ pembatas</text>
+      </g>
+      <g data-s="3">
+        <g class="tulis cg tc"><text x="227" y="167">−3</text><text x="122" y="167">−1</text><text x="332" y="167">+2</text></g>
+        <text x="394" y="210" class="tulis cg kecil">ikut koefisien</text>
+        <text x="394" y="232" class="tulis cg kecil">1 : 3 : 2</text>
+      </g>
+      <g data-s="4">
+        <line x1="80" y1="182" x2="378" y2="182" class="spidol sk tebal"/>
+        <g class="tulis tc"><text x="122" y="212">1</text><text x="212" y="212">0</text><text x="332" y="212">2</text></g>
+        <text x="228" y="210" class="tulis co" style="font-size:16px">habis</text>
+        <text x="394" y="262" class="tulis kecil">S = M − R</text>
+        <rect x="10" y="236" width="372" height="56" rx="10" class="jawab"/>
+        <text x="22" y="259" class="tulis">Jawab: H₂ pembatas, N₂ sisa 1 mol,</text>
+        <text x="22" y="283" class="tulis">NH₃ terbentuk 2 mol</text>
+      </g>
+      <defs><marker id="panahO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="isiO"/></marker></defs>
+    </svg>
+    <div class="langkah" aria-live="polite"><b id="kmNo">Langkah 1 dari 5</b> <span id="kmTx">Tulis reaksi setara dan jumlah mol mula-mula di baris M.</span></div>
+    <div class="kontrol">
+      <button type="button" id="kmPrev" class="kbtn">← Sebelumnya</button>
+      <span class="titik" id="kmDots"><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" id="kmNext" class="kbtn utama">Langkah berikutnya →</button>
+    </div>
+  </div>
   <div class="box why"><span class="lbl">Kenapa harus dibagi koefisien dulu?</span>
     <p>Karena tiap bahan "dipakainya" beda banyak. Roti dipakai 2 per sandwich, keju cuma 1. Membagi dengan koefisien = ngitung <b>"bahan ini cukup buat berapa kali resep?"</b>. Yang cukupnya paling sedikit, itu yang habis duluan.</p>
   </div>
@@ -1543,6 +1632,23 @@ function run(){[].forEach.call(document.querySelectorAll('[data-start]'),functio
  [].forEach.call(document.querySelectorAll('.sched li'),function(li){var it=li.querySelectorAll('[data-start]');var all=it.length&&[].every.call(it,function(x){return x.classList.contains('isdone')});li.classList.toggle('done',!!all)})}
 run();setInterval(run,30000);
 }catch(e){}})();
+</script>
+<script>
+{
+const k=document.getElementById('kertasMRS');
+if(k){
+const gs=[].slice.call(k.querySelectorAll('[data-s]'));
+const tx=['Tulis reaksi setara dan jumlah mol mula-mula di baris M.','Lingkari koefisien, lalu bagi tiap mol dengan koefisiennya.','Hasil bagi paling kecil = pereaksi pembatas. Dia yang habis duluan.','Baris R: pembatas habis semua (−3). Yang lain ikut perbandingan koefisien 1 : 3 : 2.','Baris S = M − R. Selesai, tinggal tulis jawabannya.'];
+const no=document.getElementById('kmNo'),t=document.getElementById('kmTx'),prev=document.getElementById('kmPrev'),next=document.getElementById('kmNext');
+const dots=[].slice.call(document.querySelectorAll('#kmDots i'));
+let cur=0;
+const show=function(){gs.forEach(function(g){g.classList.toggle('on',+g.dataset.s<=cur)});no.textContent='Langkah '+(cur+1)+' dari 5';t.textContent=tx[cur];prev.disabled=cur===0;next.textContent=cur===4?'Ulang dari awal ↺':'Langkah berikutnya →';dots.forEach(function(d,i){d.classList.toggle('on',i<=cur)})};
+prev.addEventListener('click',function(){if(cur>0){cur--;show()}});
+next.addEventListener('click',function(){cur=cur===4?0:cur+1;show()});
+k.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){next.click()}else if(e.key==='ArrowLeft'){prev.click()}});
+show();
+}
+}
 </script>
 </body>
 </html>
