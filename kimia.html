@@ -326,6 +326,28 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stab:#7a6c10}}
 @media print{.kertas2 [data-s]{display:block}.kertas2 tr[data-s]{display:table-row}.kertas2 [data-only]{display:none}}
 @media (prefers-reduced-motion:reduce){.kertas2 [data-s].on{animation:none}}
+
+/* tiap bab = satu kotak warna (materi + latihannya) */
+:root{--merah:#d92d20}
+:root[data-theme="dark"]{--merah:#ff6b5e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--merah:#ff6b5e}}
+section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{border-radius:22px;padding:2px 14px 22px;margin-top:44px;border:1.5px solid color-mix(in srgb,var(--bc) 30%,transparent);background:color-mix(in srgb,var(--bc) 8%,var(--bg))}
+section.t1{--bc:var(--b1)}
+section.t2{--bc:var(--b2)}
+section.t3{--bc:var(--b3)}
+section.t4{--bc:var(--b4)}
+section.t5{--bc:var(--b5)}
+section.t6{--bc:var(--b6)}
+section.t1>.bab,section.t2>.bab,section.t3>.bab,section.t4>.bab,section.t5>.bab,section.t6>.bab{margin-top:12px}
+.latbab{margin-top:28px}
+.latban{margin:12px 0 4px;padding:14px 18px;border-radius:16px;background:var(--bc);color:var(--paper)}
+.latban .k{font-weight:700;font-size:14px;opacity:.9}
+.latban b{display:block;font-family:var(--font-d);font-size:22px;line-height:1.2}
+.latban a{color:var(--paper);font-weight:700;font-size:14px}
+.rmbab{margin-top:18px;padding-bottom:14px}
+.rmbab h4{margin-top:14px}
+.latihan>.bab.xl{background:var(--merah)}
+@media (max-width:640px){section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{padding:2px 10px 18px;margin-left:-6px;margin-right:-6px}}
 </style>
 </head>
 <body>
@@ -1486,6 +1508,7 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <p>Baca halaman ini sebelum tidur dan besok pagi sebelum ujian. Kalau ada rumus yang lupa asal-usulnya, balik ke kotak "Kenapa?" di babnya.</p>
   </div>
 
+  <div class="rmbab sb1">
   <h4 style="color:var(--b1)">Bab 1 · Konsep Mol</h4>
   <div class="tbl t1"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
@@ -1497,7 +1520,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>Kadar unsur</td><td class="m">(jumlah atom × Ar / Mr) × 100%</td></tr>
     <tr><td>Rumus molekul</td><td class="m">(RE)<sub><i>n</i></sub>, <i>n</i> = Mr ÷ Mr RE</td></tr>
   </table></div>
+  </div>
 
+  <div class="rmbab sb2">
   <h4 style="color:var(--b2)">Bab 2 · Pereaksi Pembatas</h4>
   <div class="tbl t2"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
@@ -1505,7 +1530,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>Cari pembatas</td><td>mol ÷ koefisien → yang <b>terkecil</b></td></tr>
     <tr><td>Sisa</td><td class="m">mula-mula − bereaksi</td></tr>
   </table></div>
+  </div>
 
+  <div class="rmbab sb4">
   <h4 style="color:var(--b4)">Bab 3 · Konsentrasi</h4>
   <div class="tbl t4"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
@@ -1517,7 +1544,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>ppm</td><td class="m">massa zat / massa larutan × 10⁶</td></tr>
     <tr><td>% ke M</td><td class="m"><i>M</i> = 10 × % × ρ / Mr</td></tr>
   </table></div>
+  </div>
 
+  <div class="rmbab sb3">
   <h4 style="color:var(--b3)">Bab 4 · Hidrokarbon</h4>
   <div class="tbl t3"><table>
     <tr><th>Konsep</th><th>Isi</th></tr>
@@ -1528,7 +1557,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>Titik didih</td><td>rantai panjang ↑ · bercabang ↓</td></tr>
     <tr><td>Reaksi</td><td>alkana substitusi · alkena/alkuna adisi · Markovnikov: H ke C yang H-nya banyak</td></tr>
   </table></div>
+  </div>
 
+  <div class="rmbab sb5">
   <h4 style="color:var(--b5)">Bab 5 · Termokimia</h4>
   <div class="tbl t5"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
@@ -1539,7 +1570,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>Dari ΔH<sub>f</sub>°</td><td class="m">Σ produk − Σ pereaksi (kanan − kiri)</td></tr>
     <tr><td>Energi ikatan</td><td class="m">Σ putus − Σ bentuk (kiri − kanan)</td></tr>
   </table></div>
+  </div>
 
+  <div class="rmbab sb6">
   <h4 style="color:var(--b6)">Bab 6 · Laju Reaksi</h4>
   <div class="tbl t6"><table>
     <tr><th>Konsep</th><th>Rumus</th></tr>
@@ -1549,6 +1582,7 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <tr><td>Persamaan laju</td><td class="m"><i>v</i> = <i>k</i>[A]<sup><i>x</i></sup>[B]<sup><i>y</i></sup>, orde total = <i>x</i> + <i>y</i></td></tr>
     <tr><td>Katalis</td><td>turunkan Ea · ΔH tetap · terbentuk kembali</td></tr>
   </table></div>
+  </div>
 </section>
 
 <!-- ===================== LATIHAN ===================== -->
@@ -1560,7 +1594,8 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <p>Tiap soal punya <b>kertas coretan</b> sendiri. Kerjain dulu, terus ketuk <b>Mulai</b> buat lihat pengerjaannya langkah demi langkah. Warna kartu = warna bab, dan link "baca materi" bawa kamu balik ke subbab yang dipakai.</p>
   </div>
 
-  <h4 class="lh" id="lat-b1" style="color:var(--b1)">Bab 1 · Konsep Mol <span class="lhs">soal 1–4</span></h4>
+  <div class="latbab sb1" id="lat-b1">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 1</div><b>Konsep Mol</b><a href="#bab1">↑ balik ke materi Bab 1</a> · soal 1–4</div>
   <div class="soal sb1" id="soal1" data-max="5" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Cari Mr dulu&quot;, &quot;Gram → mol (bagi Mr)&quot;, &quot;Mol → molekul (kali 6,02×10²³)&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 1 · 1.3 Jembatan mol</span><a href="#s1-3">↑ baca materi 1.3</a></div>
     <div class="soalq"><b>1.</b> <span class="qtext">Berapa mol dan berapa jumlah molekul dalam 8,8 gram CO₂?</span></div>
@@ -1616,7 +1651,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
-  <h4 class="lh" id="lat-b2" style="color:var(--b2)">Bab 2 · Pereaksi Pembatas <span class="lhs">soal 5–7</span></h4>
+  </div>
+  <div class="latbab sb2" id="lat-b2">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 2</div><b>Pereaksi Pembatas</b><a href="#bab2">↑ balik ke materi Bab 2</a> · soal 5–7</div>
   <div class="soal sb2" id="soal5" data-max="5" data-k="[&quot;&quot;, &quot;Ubah semua ke mol&quot;, &quot;Bagi koefisien, cari yang terkecil&quot;, &quot;Isi M dan R (ikut koefisien 2 : 1 : 2)&quot;, &quot;Baris S = M − R, lalu ubah ke gram&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 2 · 2.2 Pereaksi pembatas</span><a href="#s2-2">↑ baca materi 2.2</a></div>
     <div class="soalq"><b>5.</b> <span class="qtext">4 gram H₂ direaksikan dengan 48 gram O₂: 2H₂ + O₂ → 2H₂O. Tentukan pereaksi pembatas, massa air yang terbentuk, dan massa zat yang bersisa.</span></div>
@@ -1658,7 +1695,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
-  <h4 class="lh" id="lat-b3" style="color:var(--b3)">Bab 3 · Konsentrasi <span class="lhs">soal 8–12</span></h4>
+  </div>
+  <div class="latbab sb3" id="lat-b3">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 3</div><b>Konsentrasi Larutan</b><a href="#bab3">↑ balik ke materi Bab 3</a> · soal 8–12</div>
   <div class="soal sb3" id="soal8" data-max="4" data-k="[&quot;&quot;, &quot;Tulis yang diketahui&quot;, &quot;Pilih rumus&quot;, &quot;Masukkan angka&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 3 · 3.1 Molaritas</span><a href="#s3-1">↑ baca materi 3.1</a></div>
     <div class="soalq"><b>8.</b> <span class="qtext">4 gram NaOH dilarutkan dalam air sampai volumenya 250 mL. Berapa molaritasnya?</span></div>
@@ -1724,7 +1763,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
-  <h4 class="lh" id="lat-b4" style="color:var(--b4)">Bab 4 · Hidrokarbon <span class="lhs">soal 13–17</span></h4>
+  </div>
+  <div class="latbab sb4" id="lat-b4">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 4</div><b>Hidrokarbon</b><a href="#bab4">↑ balik ke materi Bab 4</a> · soal 13–17</div>
   <div class="soal sb4" id="soal13" data-max="4" data-k="[&quot;&quot;, &quot;Cari rantai C terpanjang&quot;, &quot;Kasih nomor dari ujung terdekat cabang&quot;, &quot;Sebut cabangnya&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 4 · 4.3 Tata nama alkana</span><a href="#s4-3">↑ baca materi 4.3</a></div>
     <div class="soalq"><b>13.</b> <span class="qtext">Beri nama senyawa berikut sesuai IUPAC.</span>
@@ -1794,7 +1835,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
-  <h4 class="lh" id="lat-b5" style="color:var(--b5)">Bab 5 · Termokimia <span class="lhs">soal 18–23</span></h4>
+  </div>
+  <div class="latbab sb5" id="lat-b5">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 5</div><b>Termokimia</b><a href="#bab5">↑ balik ke materi Bab 5</a> · soal 18–23</div>
   <div class="soal sb5" id="soal18" data-max="4" data-k="[&quot;&quot;, &quot;Yang dirasakan tangan = lingkungan&quot;, &quot;Kalor ke mana?&quot;, &quot;Masuk = Enter&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 5 · 5.2 Eksoterm–endoterm</span><a href="#s5-2">↑ baca materi 5.2</a></div>
     <div class="soalq"><b>18.</b> <span class="qtext">Saat padatan NH₄Cl dilarutkan dalam air, gelasnya terasa dingin. Reaksi ini eksoterm atau endoterm? Bagaimana tanda ΔH dan arah kalornya?</span></div>
@@ -1888,7 +1931,9 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
-  <h4 class="lh" id="lat-b6" style="color:var(--b6)">Bab 6 · Laju Reaksi <span class="lhs">soal 24–27</span></h4>
+  </div>
+  <div class="latbab sb6" id="lat-b6">
+    <div class="latban"><div class="k">Latihan · masih bagian dari Bab 6</div><b>Laju Reaksi</b><a href="#bab6">↑ balik ke materi Bab 6</a> · soal 24–27</div>
   <div class="soal sb6" id="soal24" data-max="5" data-k="[&quot;&quot;, &quot;Orde A: pilih percobaan yang [B]-nya sama&quot;, &quot;Bandingkan kenaikannya&quot;, &quot;Orde B: percobaan 1 dan 3&quot;, &quot;Susun persamaan laju&quot;, &quot;Jawaban&quot;]">
     <div class="stab"><span class="sbab">Bab 6 · 6.5 Orde reaksi</span><a href="#s6-5">↑ baca materi 6.5</a></div>
     <div class="soalq"><b>24.</b> <span class="qtext">Data reaksi A + B → C. Tentukan persamaan laju dan orde totalnya.</span>
@@ -1942,6 +1987,7 @@ table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21
     <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
   </div>
 
+  </div>
   <div class="box tip"><span class="lbl">Strategi pas ujian</span>
     <ul>
       <li>Soal hitungan stoikiometri: <b>ubah ke mol dulu</b>, selalu.</li>
