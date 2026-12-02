@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman Matematika Tingkat Lanjut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff;
+  --b2:#0b8a69; --b2s:#ddf4ec;
+  --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa;
+  --b5:#c2335b; --b5s:#fde6ee;
+  --why:#7449d4; --whys:#efe8ff;
+  --trap:#b97c00; --traps:#fff3d3;
+  --tip:#13865a; --tips:#e3f6ec;
+  --font-d:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-b:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-m:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:17px; line-height:1.62}
+a{color:inherit}
+main{max-width:820px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.2; text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-.01em}
+h2{font-size:clamp(25px,4.6vw,32px); font-weight:800}
+h3{font-size:22px; font-weight:800; margin-top:36px; display:flex; gap:10px; align-items:baseline}
+h3 .no{font-size:15px; padding:2px 9px; border-radius:8px; color:var(--paper); background:var(--muted); flex:none}
+h4{font-size:17px; font-weight:600; margin-top:22px}
+p{margin:12px 0}
+ul,ol{padding-left:22px; margin:10px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.lead{font-size:18px; color:var(--muted); max-width:62ch}
+
+.hero{padding:36px 0 8px}
+.hero .tag{display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 8px}
+.map a{display:block; text-decoration:none; border-radius:14px; padding:14px 16px; border:1.5px solid var(--line); background:var(--paper)}
+.map a b{display:block; font-family:var(--font-d); font-size:18px}
+.map a span{font-size:14.5px; color:var(--muted); display:block; margin-top:4px; line-height:1.45}
+.map .m1{border-top:6px solid var(--b1)} .map .m1 b{color:var(--b1)}
+.map .m2{border-top:6px solid var(--b2)} .map .m2 b{color:var(--b2)}
+.map .m3{border-top:6px solid var(--b3)} .map .m3 b{color:var(--b3)}
+.map .m4{border-top:6px solid var(--b4)} .map .m4 b{color:var(--b4)}
+.map .m5{border-top:6px solid var(--b5)} .map .m5 b{color:var(--b5)}
+.map .m6{border-top:6px solid var(--why)} .map .m6 b{color:var(--why)}
+
+.bab{margin-top:56px; padding:22px 20px; border-radius:18px; color:var(--paper)}
+.bab .k{font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+.bab h2{margin-top:4px}
+.bab p{margin:8px 0 0; opacity:.95; max-width:62ch}
+.bab.x1{background:var(--b1)} .bab.x2{background:var(--b2)} .bab.x3{background:var(--b3)} .bab.x4{background:var(--b4)} .bab.x5{background:var(--b5)}
+.bab.xr{background:var(--why)} .bab.xl{background:var(--trap)}
+.t1 h3 .no{background:var(--b1)} .t2 h3 .no{background:var(--b2)} .t3 h3 .no{background:var(--b3)} .t4 h3 .no{background:var(--b4)} .t5 h3 .no{background:var(--b5)}
+.t1 h3{color:var(--b1)} .t2 h3{color:var(--b2)} .t3 h3{color:var(--b3)} .t4 h3{color:var(--b4)} .t5 h3{color:var(--b5)}
+
+.m{font-family:var(--font-m); font-size:1.08em; white-space:nowrap}
+.m i, .big i{font-style:italic}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr>span:first-child{border-bottom:1.3px solid currentColor; padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq{white-space:nowrap}
+.sq::before{content:"√"; padding-right:.04em}
+.sq>span{display:inline-block; border-top:1.3px solid currentColor; padding:.12em .12em 0; line-height:1.15}
+.sq:has(.fr)::before{font-size:2em; line-height:0; vertical-align:-.28em; font-weight:300}
+sub,sup{font-size:.72em; line-height:0}
+
+.rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
+.rumus .big{font-family:var(--font-m); font-size:22px; text-align:center; padding:6px 0; white-space:nowrap}
+.rumus .cap{font-size:14px; color:var(--muted); text-align:center}
+.t1 .rumus{border-color:var(--b1); background:var(--b1s)}
+.t2 .rumus{border-color:var(--b2); background:var(--b2s)}
+.t3 .rumus{border-color:var(--b3); background:var(--b3s)}
+.t4 .rumus{border-color:var(--b4); background:var(--b4s)}
+.t5 .rumus{border-color:var(--b5); background:var(--b5s)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0}
+.grid2 .rumus, .grid3 .rumus{margin:0}
+.grid3 .rumus .big{font-size:19px}
+
+.box{margin:16px 0; padding:14px 16px 14px 18px; border-radius:12px; border-left:6px solid}
+.box>.lbl{display:block; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px}
+.box p:first-of-type{margin-top:4px}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+.why{background:var(--whys); border-color:var(--why)} .why>.lbl{color:var(--why)}
+.trap{background:var(--traps); border-color:var(--trap)} .trap>.lbl{color:var(--trap)}
+.tip{background:var(--tips); border-color:var(--tip)} .tip>.lbl{color:var(--tip)}
+.step{background:var(--paper); border-color:var(--muted)} .step>.lbl{color:var(--muted)}
+
+.ex{margin:18px 0; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden}
+.ex .q{padding:14px 16px; border-bottom:1.5px dashed var(--line)}
+.ex .q b.n{display:inline-block; font-family:var(--font-d); font-size:14px; padding:1px 9px; border-radius:7px; margin-right:6px; color:var(--paper)}
+.t1 .ex .q b.n{background:var(--b1)} .t2 .ex .q b.n{background:var(--b2)} .t3 .ex .q b.n{background:var(--b3)} .t4 .ex .q b.n{background:var(--b4)} .t5 .ex .q b.n{background:var(--b5)}
+.ex .a{padding:12px 16px 14px}
+.ex .a ol{margin:6px 0}
+.ans{display:inline-block; font-weight:700; padding:2px 10px; border-radius:8px; background:var(--tips); color:var(--tip); margin-top:6px}
+
+figure{margin:20px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px; padding:0 4px}
+.fig text{font-family:var(--font-b); fill:var(--ink); font-size:13px}
+.fig .mt{font-family:var(--font-m); font-style:italic; font-size:15px}
+.fig .sm{font-size:11.5px}
+.fig .bd{font-weight:700}
+.fig .mu{fill:var(--muted)}
+.fig .tw{fill:var(--paper)}
+.fig .c1{fill:var(--b1)} .fig .c2{fill:var(--b2)} .fig .c3{fill:var(--b3)} .fig .c4{fill:var(--b4)} .fig .c5{fill:var(--b5)} .fig .cw{fill:var(--why)} .fig .ct{fill:var(--trap)}
+.f1{fill:var(--b1)} .f1s{fill:var(--b1s)} .f2{fill:var(--b2)} .f2s{fill:var(--b2s)} .f3{fill:var(--b3)} .f3s{fill:var(--b3s)} .f4{fill:var(--b4)} .f4s{fill:var(--b4s)} .f5{fill:var(--b5)} .f5s{fill:var(--b5s)}
+.fw{fill:var(--why)} .fws{fill:var(--whys)} .ft{fill:var(--trap)} .fts{fill:var(--traps)} .fp{fill:var(--paper)} .fi{fill:var(--ink)} .fm{fill:var(--muted)}
+.s1{stroke:var(--b1)} .s2{stroke:var(--b2)} .s3{stroke:var(--b3)} .s4{stroke:var(--b4)} .s5{stroke:var(--b5)} .sw{stroke:var(--why)} .st{stroke:var(--trap)} .si{stroke:var(--ink)} .smu{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none} .w1{stroke-width:1.25} .w2{stroke-width:2} .w3{stroke-width:3} .w4{stroke-width:4.5} .dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.op5{opacity:.55}
+
+.tbl{margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--paper); border-radius:12px; overflow:hidden}
+th,td{padding:8px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{font-family:var(--font-d); font-weight:600; font-size:15px}
+.t1 th{background:var(--b1s)} .t2 th{background:var(--b2s)} .t3 th{background:var(--b3s)} .t4 th{background:var(--b4s)} .t5 th{background:var(--b5s)}
+.tr th{background:var(--whys)}
+
+details{margin:8px 0; border:1.5px solid var(--line); border-radius:12px; background:var(--paper)}
+details summary{padding:12px 14px; font-weight:700; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 14px; border-top:1.5px dashed var(--line); padding-top:10px}
+.qtext{font-weight:400}
+.pill{display:inline-block; font-size:12.5px; font-weight:700; padding:1px 9px; border-radius:999px; border:1.5px solid currentColor; margin-right:6px}
+.p1{color:var(--b1)} .p2{color:var(--b2)} .p3{color:var(--b3)} .p4{color:var(--b4)} .p5{color:var(--b5)}
+.foot{margin-top:50px; font-size:14px; color:var(--muted)}
+.check li{list-style:none; position:relative; padding-left:4px}
+.check li::before{content:""; position:absolute; left:-22px; top:6px; width:14px; height:14px; border:2px solid var(--muted); border-radius:4px}
+
+
+.ex .vis{padding:10px 16px 6px; border-bottom:1.5px dashed var(--line)}
+.ex .vis svg{display:block; width:100%; height:auto}
+.igrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 6px}
+.icard{background:var(--paper); border:1.5px solid var(--t1c, var(--line)); border-radius:12px; padding:8px 10px 10px; text-align:center}
+.icard svg{display:block; width:100%; height:auto}
+.icard b{display:block; font-family:var(--font-d); font-size:14.5px; margin-top:4px; line-height:1.25}
+.icard .m{display:block; margin-top:4px; font-size:18px}
+.icard small{display:block; color:var(--muted); font-size:12.5px}
+
+.nav{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; align-items:center; scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; font-weight:700; font-size:14px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; color:var(--ink)}
+.nav a.n1{border-color:var(--b1); color:var(--b1)} .nav a.n2{border-color:var(--b2); color:var(--b2)} .nav a.n3{border-color:var(--b3); color:var(--b3)}
+.nav a.n4{border-color:var(--b4); color:var(--b4)} .nav a.n5{border-color:var(--b5); color:var(--b5)}
+.nav a.nr{border-color:var(--why); color:var(--why)} .nav a.nl{border-color:var(--trap); color:var(--trap)}
+.nav a.on{background:currentColor} .nav a.on span{color:var(--paper)}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+/* HP */
+.back{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.back a{display:inline-block;max-width:820px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--b1)}
+.tbl{overflow-x:auto}
+details summary{cursor:pointer}
+details summary::before{content:"+";display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:8px;background:var(--whys);color:var(--why)}
+details[open] summary::before{content:"−"}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.grid3,.map{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr 1fr}
+  h3{font-size:20px}
+  .rumus .big{font-size:20px}
+}
+/* cetak / PDF */
+@page{size:A4; margin:14mm 12mm}
+@media print{
+  body{font-size:14.5px}
+  main{max-width:none; padding:0}
+  .hero{padding-top:0}
+  main>section{break-before:page}
+  main>section#bab1{break-before:auto}
+  .bab{margin-top:0; break-after:avoid}
+  .rumus,.ex .q,figure,tr,.map a,.grid2,.grid3,details summary,.box{break-inside:avoid}
+  .tbl{break-inside:avoid}
+  .icard,.ex .vis{break-inside:avoid}
+  .ex .q{break-after:avoid}
+  h3,h4{break-after:avoid}
+  h3{margin-top:28px}
+}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.hero .cd{margin:0 0 10px 6px}
+.lk{display:inline-block; font-family:var(--font-b); font-size:12px; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; border:1.5px solid var(--muted); color:var(--muted); margin-left:4px; vertical-align:middle; white-space:nowrap}
+.ex .q .lk{margin-left:6px}
+.ex .a .m, details .body .m{white-space:normal}
+.kisi details.kd{background:var(--paper); margin:6px 0}
+.kisi details.kd summary{padding:10px 14px; cursor:pointer; font-weight:700}
+.kisi details.kd ul{margin:0; padding:0 16px 12px 34px}
+.kisi details.kd li{margin:5px 0}
+.kisi details.kd a{font-weight:700; white-space:nowrap}
+
+/* tambahan halaman Kimia: warna bab 6 (zaitun), bar, pemisah halaman latihan */
+:root{--b6:#6b7a00;--b6s:#eff4cc}
+:root[data-theme="dark"]{--b6:#c6dc52;--b6s:#2b3210}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--b6:#c6dc52;--b6s:#2b3210}}
+.t6 h3{color:var(--b6)}
+.t6 h3 .no{background:var(--b6)}
+.t6 .rumus{border-color:var(--b6);background:var(--b6s)}
+.t6 th{background:var(--b6s)}
+.bab.x6{background:var(--b6)}
+.map .m7{border-top:6px solid var(--b6)}
+.map .m7 b{color:var(--b6)}
+.nav a.n6{border-color:var(--b6);color:var(--b6)}
+.f6{fill:var(--b6)}
+.f6s{fill:var(--b6s)}
+.s6{stroke:var(--b6)}
+.fig .c6{fill:var(--b6)}
+.p6{color:var(--b6)}
+.bars{display:grid;gap:8px;margin:12px 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bt{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--b3);border-radius:99px}
+.bv{font-weight:700;white-space:nowrap}
+.pagebreak{margin-top:72px;border-top:3px dashed var(--line);text-align:center}
+.pagebreak span{display:inline-block;transform:translateY(-55%);background:var(--bg);padding:0 12px;font-weight:700;color:var(--muted);font-size:14px}
+.latihan .bab{margin-top:8px}
+.lh{margin-top:28px}
+details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;font-weight:400}
+.qtbl{margin:10px 0 0;font-weight:400}
+.tbl{overflow-x:auto}
+
+/* contoh di kertas (tabel M-R-S) */
+:root{--kertas:#fffdf4;--garis:#d8e3f5;--pena:#1f2a5c}
+:root[data-theme="dark"]{--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}}
+.kertas{margin:14px 0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--kertas);padding:12px 12px 14px}
+.kertas svg{display:block;width:100%;height:auto}
+.kertas .garis line{stroke:var(--garis);stroke-width:1}
+.kertas .tabel{fill:none;stroke:var(--ink);stroke-width:1.6}
+.kertas .cetak text{font-family:var(--font-d);font-weight:800;font-size:19px;fill:var(--ink);text-anchor:middle}
+.tulis{font-family:'Caveat','Comic Sans MS',cursive;font-size:21px;font-weight:700;fill:var(--pena)}
+.tc{text-anchor:middle}
+.kertas .kecil{font-size:18px}
+.kertas .cb{fill:var(--b1)}
+.kertas .co{fill:var(--b3)}
+.kertas .cg{fill:var(--b2)}
+.spidol{fill:none;stroke-width:2.5;stroke-linecap:round}
+.sb{stroke:var(--b1)}
+.so{stroke:var(--b3)}
+.sg{stroke:var(--b2)}
+.sk{stroke:var(--b5)}
+.tebal{stroke-width:3.5}
+.stabilo{fill:#ffe45c;opacity:.6}
+:root[data-theme="dark"] .stabilo{fill:#8a7a10}
+.jawab{fill:none;stroke:var(--b2);stroke-width:2;stroke-dasharray:6 5}
+.isiO{fill:var(--b3)}
+.kertas [data-s]{opacity:0;transition:opacity .45s}
+.kertas [data-s].on{opacity:1}
+.langkah{margin:10px 2px 0;font-size:16px}
+.kontrol{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.kbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px var(--font-b);cursor:pointer}
+.kbtn.utama{background:var(--b2);border-color:var(--b2);color:#fff;margin-left:auto}
+.kbtn:disabled{opacity:.4;cursor:default}
+.kbtn:focus-visible{outline:3px solid var(--why);outline-offset:2px}
+.titik{display:flex;gap:6px}
+.titik i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.titik i.on{background:var(--b2)}
+@media (prefers-reduced-motion:reduce){.kertas [data-s]{transition:none}}
+@media print{.kertas [data-s]{opacity:1}.kontrol{display:none}}
+
+/* latihan: kartu soal + kertas coretan per langkah, warna ikut bab */
+.sb1{--bc:var(--b1);--bcs:var(--b1s)}
+.sb2{--bc:var(--b2);--bcs:var(--b2s)}
+.sb3{--bc:var(--b3);--bcs:var(--b3s)}
+.sb4{--bc:var(--b4);--bcs:var(--b4s)}
+.sb5{--bc:var(--b5);--bcs:var(--b5s)}
+.sb6{--bc:var(--b6);--bcs:var(--b6s)}
+.kertas.sb2{border-top:6px solid var(--bc)}
+.soal{margin:16px 0 24px;border:1.5px solid var(--line);border-top:6px solid var(--bc);border-radius:14px;background:var(--paper);padding:12px 14px 14px}
+.stab{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sbab{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bcs);color:var(--bc)}
+.stab a{font-weight:700;font-size:14px;color:var(--bc);text-decoration:none}
+.soalq{margin:4px 0 12px;font-size:16.5px}
+.soalq .qtext{font-weight:400}
+.kertas2{position:relative;border-radius:10px;border:1px solid var(--line);background-color:var(--kertas);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--garis) 33px,var(--garis) 34px);padding:0 12px 8px 46px;font-family:'Caveat','Comic Sans MS',cursive;font-size:22px;line-height:34px;color:var(--pena);min-height:104px;overflow-x:auto}
+.kertas2::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--bc);opacity:.45}
+.kertas2 [data-s]{display:none}
+.kertas2 [data-s].on{display:block;animation:muncul .35s ease-out}
+.kertas2 tr[data-s].on{display:table-row}
+@keyframes muncul{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.blk{position:relative}
+.no2{position:absolute;left:-40px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--bc);color:var(--paper);font:700 12px/22px var(--font-b);text-align:center}
+.ln{min-height:34px}
+.lk{border:2.5px solid var(--bc);border-radius:999px;padding:0 6px;white-space:nowrap}
+.st{background:linear-gradient(transparent 38%,var(--stab) 38%,var(--stab) 86%,transparent 86%);padding:0 3px;white-space:nowrap}
+.rz{font-family:var(--font-b);font-size:15px;font-weight:700;color:var(--bc);background:var(--bcs);border:1.5px solid var(--bc);border-radius:8px;padding:1px 8px;white-space:nowrap;line-height:1.5}
+.mk{color:var(--bc);font-weight:700}
+.cat{font-size:18px;color:var(--why);white-space:nowrap}
+.jawab2{border:2.5px dashed var(--bc);border-radius:10px;padding:0 10px;margin:6px 0 2px;color:var(--bc);font-weight:700}
+.hint{font-family:var(--font-b);font-size:15px;line-height:1.5;color:var(--muted);padding:12px 0}
+.ktw{overflow-x:auto;margin:4px 0 6px}
+table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21px;border-radius:0}
+.kt th,.kt td{border:1.5px solid var(--pena);padding:0 10px;text-align:center;background:transparent!important;font-weight:700;line-height:32px;white-space:nowrap}
+.kelatihan{display:inline-block;margin:26px 0 0;padding:10px 16px;border-radius:12px;border:2px solid var(--bc);color:var(--bc);background:var(--bcs);font-weight:700;text-decoration:none}
+.lhs{font-size:14px;font-weight:600;color:var(--muted)}
+:root{--stab:#ffe45c}
+:root[data-theme="dark"]{--stab:#7a6c10}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stab:#7a6c10}}
+@media print{.kertas2 [data-s]{display:block}.kertas2 tr[data-s]{display:table-row}.kertas2 [data-only]{display:none}}
+@media (prefers-reduced-motion:reduce){.kertas2 [data-s].on{animation:none}}
+
+/* tiap bab = satu kotak warna (materi + latihannya) */
+:root{--merah:#d92d20}
+:root[data-theme="dark"]{--merah:#ff6b5e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--merah:#ff6b5e}}
+section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{border-radius:22px;padding:2px 14px 22px;margin-top:44px;border:1.5px solid color-mix(in srgb,var(--bc) 30%,transparent);background:color-mix(in srgb,var(--bc) 8%,var(--bg))}
+section.t1{--bc:var(--b1)}
+section.t2{--bc:var(--b2)}
+section.t3{--bc:var(--b3)}
+section.t4{--bc:var(--b4)}
+section.t5{--bc:var(--b5)}
+section.t6{--bc:var(--b6)}
+section.t1>.bab,section.t2>.bab,section.t3>.bab,section.t4>.bab,section.t5>.bab,section.t6>.bab{margin-top:12px}
+.latbab{margin-top:28px}
+.latban{margin:12px 0 4px;padding:14px 18px;border-radius:16px;background:var(--bc);color:var(--paper)}
+.latban .k{font-weight:700;font-size:14px;opacity:.9}
+.latban b{display:block;font-family:var(--font-d);font-size:22px;line-height:1.2}
+.latban a{color:var(--paper);font-weight:700;font-size:14px}
+.rmbab{margin-top:18px;padding-bottom:14px}
+.rmbab h4{margin-top:14px}
+.latihan>.bab.xl{background:var(--merah)}
+@media (max-width:640px){section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{padding:2px 10px 18px;margin-left:-6px;margin-right:-6px}}
+
+/* ===== Biologi: gambar ala buku paket (latar terang tetap), kartu organel, stepper zoom ===== */
+.fig.bio{background:#fffdf8;border-radius:10px;--sito:#fff4dc}
+figure:has(.fig.bio){background:#fffdf8}
+:root[data-theme="dark"] figure:has(.fig.bio) figcaption{color:#596178}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) figure:has(.fig.bio) figcaption{color:#596178}}
+.fig.bio text{fill:#1a1f31;font-family:var(--font-b);font-size:13px}
+.fig.bio .lb{font-size:13px;paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round}
+.fig.bio .lb.sm{font-size:11.5px}
+.fig.bio .bd{font-weight:700}
+.fig.bio .tw{fill:#fff;stroke:none}
+.fig.bio .c1{fill:#2c58d0}.fig.bio .c2{fill:#0b7a5d}.fig.bio .c3{fill:#c2410c}.fig.bio .c4{fill:#0a6f94}.fig.bio .c5{fill:#b0234b}.fig.bio .cw{fill:#6b3fd0}.fig.bio .c6{fill:#5f6d00}
+.ld{stroke:#6b7280;stroke-width:1.1}
+.ldd{fill:#374151}
+.kapsul{fill:#e9f5d8;stroke:#9cc27a;stroke-width:2}
+.dinding{fill:none;stroke:#7a9a4f;stroke-width:5}
+.memsel{fill:#fff4dc;stroke:#d98c3a;stroke-width:3}
+.memsel-in{fill:none;stroke:#d98c3a;stroke-width:2.5}
+.memsel-line{fill:none;stroke:#d98c3a;stroke-width:4}
+.flagel{fill:none;stroke:#8a6d3b;stroke-width:2.5}
+.pili{stroke:#8a6d3b;stroke-width:1.6}
+.rib{fill:#2b4c7e}
+.dna,.dna-l,.plasmid{fill:none;stroke:#7b3fb0;stroke-width:2.2}
+.inti-luar{fill:#cdb4ea;stroke:#7b52b3;stroke-width:2}
+.inti-luar-l{fill:none;stroke:#7b52b3;stroke-width:2}
+.inti{fill:#e3d3f6;stroke:#7b52b3;stroke-width:1.5}
+.nukleolus{fill:#6d3fa6}
+.kromatin{fill:none;stroke:#8e63c7;stroke-width:1.8}
+.pori{fill:#fff4dc;stroke:#7b52b3;stroke-width:1}
+.mito{fill:#f6a77f;stroke:#c4512b;stroke-width:2}
+.mito-m{fill:#fde0cf;stroke:#c4512b;stroke-width:1.2}
+.krista{fill:none;stroke:#c4512b;stroke-width:1.8;stroke-linejoin:round}
+.kl{fill:#9fd27e;stroke:#2f7d32;stroke-width:2}
+.kl-s{fill:#c9e8b0}
+.tila{fill:#2f7d32}
+.lamela{stroke:#2f7d32;stroke-width:1.4}
+.amilum{fill:#fff8e1;stroke:#c9a227;stroke-width:1}
+.golgi{fill:#f7c75a;stroke:#c48a12;stroke-width:1.2}
+.ves{fill:#fbe3a2;stroke:#c48a12;stroke-width:1.2}
+.ves-x{fill:none;stroke:#c48a12;stroke-width:1.6}
+.rer{fill:none;stroke:#3d79b8;stroke-width:3;stroke-linecap:round}
+.ser{fill:none;stroke:#6aa6d8;stroke-width:4;stroke-linecap:round}
+.lisosom{fill:#f4a3a3;stroke:#c0392b;stroke-width:1.8}
+.enz{fill:#c0392b}
+.perok{fill:#c8e6c9;stroke:#388e3c;stroke-width:1.6}
+.perok-k{fill:#81c784}
+.sentriol,.sent-t{fill:#ffd180;stroke:#e08a00;stroke-width:1.3}
+.sent-l{stroke:#e08a00;stroke-width:1}
+.dinding-t{fill:#dcebc4;stroke:#7fa356;stroke-width:6}
+.vakuola{fill:#cfe8fb;stroke:#4a90c8;stroke-width:2}
+.plasmo{fill:#fff4dc}
+.rib-b{fill:#6f8fc4;stroke:#2b4c7e;stroke-width:1.5}
+.rib-k{fill:#a9bfe3;stroke:#2b4c7e;stroke-width:1.5}
+.mrna{fill:none;stroke:#e0567b;stroke-width:2.5}
+.fos-k{fill:#f2b24a;stroke:#b8741a;stroke-width:1}
+.fos-e{fill:none;stroke:#b8741a;stroke-width:1.3}
+.protein{fill:#8fb8de;stroke:#2f6aa3;stroke-width:1.8}
+.protein-p{fill:#b5d3ec;stroke:#2f6aa3;stroke-width:1.8}
+.kolesterol{fill:#fff176;stroke:#c9b100;stroke-width:1}
+.gula{fill:#ef9a9a;stroke:#c62828;stroke-width:1}
+.gula-l{stroke:#c62828}
+.luar{fill:#e7f2fb}
+.dalam{fill:#fff4dc}
+.mem-band{fill:#f7d9a8}
+.oks,.zat{fill:#e53935}
+.glu{fill:#43a047}
+.air{fill:#1e88e5}
+.zat-b{fill:#8e24aa}
+.na{fill:#fb8c00;stroke:#e65100;stroke-width:1}
+.k{fill:#8e63c7;stroke:#5e35b1;stroke-width:1}
+.fig.bio .ion{font-size:10px;font-weight:700;fill:#fff}
+.pompa{fill:#7e57c2;stroke:#4527a0;stroke-width:2}
+.panah-b{stroke:#1a1f31;stroke-width:2.2;fill:none}
+.panah-r{stroke:#c2410c;stroke-width:3}
+.panah-u{stroke:#6b3fd0;stroke-width:3}
+.panah{stroke:#1a1f31;stroke-width:2;fill:none}
+.alur{fill:none;stroke:#1a1f31;stroke-width:2;stroke-dasharray:5 4}
+.atp{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.bakteri{fill:#a5d6a7;stroke:#2e7d32;stroke-width:1.5}
+.prot{fill:#e0567b}
+.rbc{fill:#e53935;stroke:#b71c1c;stroke-width:1.5}
+.rbc-c{fill:#ef7a76}
+.pecah{stroke:#b71c1c;stroke-width:2}
+.gelas{fill:none;stroke:#8a93a8;stroke-width:2.5}
+.larutan{fill:#d9eefb}
+.kentang{fill:#f3d98b;stroke:#b88f2a;stroke-width:1.5}
+.ax{stroke:#1a1f31;stroke-width:1.5}
+.grid-l{stroke:#d6dbe6;stroke-width:1}
+.garis-data{fill:none;stroke:#0a6f94;stroke-width:3}
+.titik-d{fill:#0a6f94}
+.iso{fill:none;stroke:#0b7a5d;stroke-width:3}
+.nob{fill:#2c58d0}
+.fig.bio .nobt{fill:#fff;font-weight:700;font-size:13px}
+.ikan{fill:#90a4ae;stroke:#546e7a;stroke-width:1.5}
+.mata{fill:#263238}
+.garam{fill:#fff;stroke:#90a4ae;stroke-width:1}
+.daun-l{fill:#81c784;stroke:#2e7d32;stroke-width:1.5}
+.air-r{fill:#90caf9}
+.infus{fill:#e3f2fd;stroke:#64b5f6;stroke-width:2}
+.selang{fill:none;stroke:#64b5f6;stroke-width:3}
+.dial{fill:#fce4ec;stroke:#ec407a;stroke-width:2}
+.urea{fill:#fdd835}
+.akar{fill:none;stroke:#8d6e63;stroke-width:3;stroke-linecap:round}
+.siput{fill:#bcaaa4}
+.cangkang{fill:#d7a86e;stroke:#8d6e63;stroke-width:2}
+.spiral{fill:none;stroke:#8d6e63;stroke-width:2}
+
+/* kartu */
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.ocard,.tcard,.acard{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 10px;text-align:center}
+.ocard svg,.tcard svg,.acard svg{display:block;width:100%;height:auto;border-radius:8px}
+.ocard>b,.tcard>b,.acard>b{display:block;font-family:var(--font-d);font-size:15px;margin-top:6px;line-height:1.25}
+.prod{display:inline-block;margin:5px 0 2px;padding:2px 9px;border-radius:999px;background:var(--tips);color:var(--tip);font-weight:700;font-size:13px}
+.ocard small,.tcard small,.acard small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tag{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px}
+.tag.pasif{background:var(--tips);color:var(--tip)}
+.tag.aktif{background:var(--traps);color:var(--trap)}
+@media (max-width:640px){.ogrid,.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid{grid-template-columns:minmax(0,1fr)}}
+.timeline{display:grid;gap:8px;margin:16px 0;border-left:3px solid var(--bc,var(--b1));padding-left:14px}
+.timeline div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;font-size:15px}
+.timeline b{font-family:var(--font-d)}
+
+/* stepper (zoom / tahapan) */
+.tahap{margin:16px 0 22px;border:1.5px solid var(--line);border-top:6px solid var(--bc);border-radius:14px;background:var(--paper);padding:12px 14px 14px}
+.tcount{font-weight:700;color:var(--bc);font-size:14px}
+.tpanel{display:none}
+.tpanel.on{display:block;animation:muncul .35s ease-out}
+.tpanel svg{display:block;width:100%;height:auto;border-radius:10px;background:#fffdf8}
+.tjudul{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-weight:800;font-size:18px;margin:2px 0 8px}
+.tno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bc);color:var(--paper);display:grid;place-items:center;font-size:13px}
+.tcap{margin:10px 2px 0;font-size:15.5px}
+@media print{.tpanel{display:block}.tahap .kontrol{display:none}}
+.zoomhint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.kunci{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.kunci div{background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--bc,var(--b1));border-radius:10px;padding:8px 10px;font-size:14.5px}
+.kunci b{display:block;font-family:var(--font-d)}
+section.t1 .timeline{--bc:var(--b1)}
+.sentromer{fill:#263238}
+.spindel{stroke:#90a4ae;stroke-width:1}
+.ekuator{stroke:#6b3fd0;stroke-width:1.5;stroke-dasharray:5 4}
+.inti-hilang{fill:none;stroke:#7b52b3;stroke-width:1.5;stroke-dasharray:4 5}
+.kiasma{fill:none;stroke:#6b3fd0;stroke-width:2}
+.dnah1{fill:none;stroke:#7b3fb0;stroke-width:2}
+.dnah2{fill:none;stroke:#e0567b;stroke-width:2}
+.histon{fill:#ffcc80;stroke:#e08a00;stroke-width:1}
+.serat{fill:none;stroke:#7b3fb0;stroke-width:6;stroke-linecap:round}
+.selakar{fill:#f6eef8;stroke:#c9a7d8;stroke-width:1.5}
+.mikro-bg{fill:#efe2f3}
+.lensa{fill:none;stroke:#37474f;stroke-width:6}
+.inti-ungu{fill:#9b6bc0}
+.inti-ungu-t{fill:#d7c1e8;stroke:#7b52b3;stroke-width:1}
+.kr-ungu{fill:none;stroke:#5e2b8a;stroke-width:3;stroke-linecap:round}
+.kr-ungu-f{fill:#5e2b8a}
+.dinding-baru{stroke:#5e2b8a;stroke-width:1.5;stroke-dasharray:3 2}
+.huruf-b{fill:#0a6f94}
+.akar-b{fill:#f7f0dc;stroke:#a1887f;stroke-width:2}
+.tudung{fill:#d7ccc8;stroke:#a1887f;stroke-width:1.5}
+.sel-kecil{fill:#efe2f3;stroke:#c9a7d8;stroke-width:.8}
+.sel-panjang{fill:#f7f0dc;stroke:#d7c8a8;stroke-width:.8}
+.rambut{stroke:#a1887f;stroke-width:1.5}
+.zoom-l{stroke:#37474f;stroke-width:1.2;stroke-dasharray:4 4}
+.tangkai{stroke:#388e3c;stroke-width:6;fill:none}
+.mahkota{fill:#f8bbd0;stroke:#d81b60;stroke-width:2}
+.bakal-buah{fill:#c5e1a5;stroke:#558b2f;stroke-width:2}
+.bakal-biji{fill:#fff59d;stroke:#f9a825;stroke-width:1.5}
+.putik{stroke:#7cb342;stroke-width:5}
+.kepala-putik{fill:#9ccc65;stroke:#558b2f;stroke-width:1.5}
+.benang-sari{fill:none;stroke:#fbc02d;stroke-width:3}
+.kepala-sari{fill:#ffb300;stroke:#e65100;stroke-width:1.5}
+.kotak-mei{fill:#fde6ee;stroke:#c2335b;stroke-width:1.5}
+.kurva-a{fill:none;stroke:#6b3fd0;stroke-width:3}
+.kurva-e{fill:none;stroke:#0b7a5d;stroke-width:3;stroke-dasharray:7 5}
+.enzim{fill:#7fb3e0;stroke:#2f6aa3;stroke-width:2}
+.substrat{fill:#f6b26b;stroke:#c46a12;stroke-width:2}
+.produk{fill:#ffd966;stroke:#bf9000;stroke-width:2}
+.potong{stroke:#b0234b;stroke-width:2.5;stroke-dasharray:4 3}
+.nf-enz{fill:none;stroke:#2f6aa3;stroke-width:2}
+.inhibitor{fill:#e06666;stroke:#a61c1c;stroke-width:2}
+.kurva-d{fill:none;stroke:#0b7a5d;stroke-width:3}
+.kurva-d2{fill:none;stroke:#2c58d0;stroke-width:3}
+.kurva-d3{fill:none;stroke:#c2410c;stroke-width:3}
+.tabung{fill:none;stroke:#8a93a8;stroke-width:2.2}
+.h2o2{fill:#d9eefb}
+.busa{fill:#ffffff;stroke:#9ec5e8;stroke-width:1.5}
+.hati{fill:#8e2c2c;stroke:#5d1717;stroke-width:1.5}
+.hati-rebus{fill:#a1887f;stroke:#6d4c41;stroke-width:1.5}
+.siklus{fill:none;stroke:#1a1f31;stroke-width:2.2}
+.siklus-bg{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.etc{fill:#7e57c2;stroke:#4527a0;stroke-width:1}
+.glukosa{fill:#c8e6c9;stroke:#2e7d32;stroke-width:1.5}
+.piruvat{fill:#ffe0b2;stroke:#e65100;stroke-width:1.5}
+.asetil{fill:#ffccbc;stroke:#bf360c;stroke-width:1.5}
+.matriks{fill:#fde0cf;stroke:#c4512b;stroke-width:2}
+.laktat{fill:#ffcdd2;stroke:#c62828;stroke-width:1.5}
+.etanol{fill:#e1bee7;stroke:#7b1fa2;stroke-width:1.5}
+.orang{fill:#1a1f31}
+.orang-l{fill:none;stroke:#1a1f31;stroke-width:4;stroke-linecap:round}
+.ragi{fill:#f0e1c0;stroke:#a1887f;stroke-width:1.5}
+.lemak{fill:#fff59d;stroke:#f9a825;stroke-width:1.5}
+.protein-b{fill:#bbdefb;stroke:#1565c0;stroke-width:1.5}
+.jalur-u{stroke:#1a1f31;stroke-width:3}
+.panah-t{fill:none;stroke:#6b7280;stroke-width:1.8;stroke-dasharray:5 4}
+.daun{fill:#66bb6a;stroke:#2e7d32;stroke-width:2}
+.tulang{fill:none;stroke:#c5e1a5;stroke-width:4}
+.tulang-k{fill:none;stroke:#c5e1a5;stroke-width:1.8}
+.kotak-zoom{fill:none;stroke:#1a1f31;stroke-width:2;stroke-dasharray:4 3}
+.kutikula{fill:#fff59d}
+.epi{fill:#f1f8e9;stroke:#8bc34a;stroke-width:1}
+.palisade{fill:#dcedc8;stroke:#689f38;stroke-width:1}
+.kl-dot{fill:#2e7d32}
+.kl-dot-d{fill:#1b5e20}
+.spons{fill:#e8f5e9;stroke:#7cb342;stroke-width:1}
+.pembuluh{fill:#fff8e1;stroke:#a1887f;stroke-width:1.5}
+.xilem{fill:#ffffff;stroke:#5d4037;stroke-width:1.5}
+.floem{fill:#ffcc80;stroke:#e65100;stroke-width:1}
+.putih{fill:#fffdf8}
+.penjaga{fill:#aed581;stroke:#33691e;stroke-width:1.5}
+.lumen{fill:#e8f5e9}
+.memtil{fill:#a5d6a7}
+.stroma{fill:#f1f8e9}
+.sinar{stroke:#f59e0b;stroke-width:3}
+.ps{fill:#2e7d32;stroke:#1b5e20;stroke-width:1.5}
+.cyt{fill:#8d6e63;stroke:#5d4037;stroke-width:1.5}
+.atps{fill:#7e57c2;stroke:#4527a0;stroke-width:1.5}
+.lampu{fill:#fff59d;stroke:#f9a825;stroke-width:2}
+.lampu-b{fill:#9e9e9e}
+.corong{fill:none;stroke:#78909c;stroke-width:2.5}
+.gas{fill:#ffffff;opacity:.85}
+.gelembung{fill:#ffffff;stroke:#64b5f6;stroke-width:1}
+.hydrilla{fill:none;stroke:#2e7d32;stroke-width:4;stroke-linecap:round}
+.foil{fill:#cfd8dc;stroke:#90a4ae;stroke-width:1.5}
+.daun-iod{fill:#1f2a5c;stroke:#0d1440;stroke-width:2}
+.daun-cok{fill:#c8a06a}
+.seludang{fill:#f1f8e9;stroke:#9ccc65;stroke-width:1}
+.seludang-c4{fill:#a5d6a7;stroke:#2e7d32;stroke-width:1.2}
+.mesofil{fill:#dcedc8;stroke:#7cb342;stroke-width:1}
+.malam{fill:#1f2a5c}
+.siang{fill:#fff8e1}
+.bulan{fill:#fff59d}
+.matahari{fill:#ffca28;stroke:#f59e0b;stroke-width:3}
+.kaktus{fill:#43a047;stroke:#1b5e20;stroke-width:2}
+.dendrit{fill:none;stroke:#7e57c2;stroke-width:4;stroke-linecap:round}
+.soma{fill:#b39ddb;stroke:#5e35b1;stroke-width:2}
+.inti-saraf{fill:#7e57c2;stroke:#4527a0;stroke-width:1.5}
+.akson{fill:none;stroke:#7e57c2;stroke-width:5;stroke-linecap:round}
+.mielin{fill:#fff3e0;stroke:#ef6c00;stroke-width:1.8}
+.bonggol{fill:#b39ddb;stroke:#5e35b1;stroke-width:1.5}
+.akson-dalam{fill:#f3e5f5}
+.akson-mem{fill:none;stroke:#7e57c2;stroke-width:4}
+.fig.bio .muatan{font-size:18px;font-weight:800}
+.fig.bio .mp{fill:#c62828}.fig.bio .mn{fill:#1565c0}
+.loncat{fill:none;stroke:#f59e0b;stroke-width:2.5}
+.kurva-saraf{fill:none;stroke:#7e57c2;stroke-width:3}
+.ves-ach{fill:#fff;stroke:#7e57c2;stroke-width:1.5}
+.ach{fill:#43a047}
+.bonggol-b{fill:#ede7f6;stroke:#5e35b1;stroke-width:2}
+.vesl{fill:none;stroke:#7e57c2;stroke-width:1.5}
+.post{stroke:#5e35b1;stroke-width:3}
+.post-f{fill:#f3e5f5}
+.reseptor{fill:#43a047;stroke:#1b5e20;stroke-width:1}
+.ca{fill:#0288d1;stroke:#01579b;stroke-width:1}
+.sumsum{fill:#fafafa;stroke:#9e9e9e;stroke-width:2}
+.abu{fill:#d7ccc8;stroke:#8d6e63;stroke-width:1.5}
+.kanal{fill:#90caf9}
+.ganglion{fill:#ede7f6;stroke:#7e57c2;stroke-width:1.5}
+.n-sens{fill:none;stroke:#1e88e5;stroke-width:3.5}
+.n-inter{fill:none;stroke:#43a047;stroke-width:3.5}
+.n-mot{fill:none;stroke:#e53935;stroke-width:3.5}
+.jari{fill:#ffcc80;stroke:#e65100;stroke-width:1.5}
+.api{fill:none;stroke:#f4511e;stroke-width:3;stroke-linecap:round}
+.otot{fill:#e57373;stroke:#b71c1c;stroke-width:2}
+.otot-k{fill:#e53935;stroke:#8e1b1b;stroke-width:2}
+.otot-r{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.otot-pot{fill:#ef9a9a;stroke:#b71c1c;stroke-width:1.5}
+.tulang-b{fill:none;stroke:#efe6d0;stroke-width:16;stroke-linecap:round}
+.tulang-b2{fill:none;stroke:#e0d4b8;stroke-width:9;stroke-linecap:round}
+.sendi{fill:#d7ccc8;stroke:#8d6e63;stroke-width:1.5}
+.jari-t{fill:none;stroke:#ffcc80;stroke-width:8;stroke-linecap:round}
+.fasikulus{fill:#e57373;stroke:#fff;stroke-width:2.5}
+.pd{fill:#c62828}
+.serabut{fill:#ef9a9a;stroke:#b71c1c;stroke-width:1.5}
+.serabut-r{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.lurik{stroke:#c62828;stroke-width:3;opacity:.55}
+.inti-otot{fill:#6a1b9a}
+.miofibril{fill:#f8bbd0;stroke:#ad1457;stroke-width:1}
+.pita-a{fill:#c2185b;opacity:.75}
+.rs{fill:none;stroke:#0288d1;stroke-width:3}
+.garis-z{stroke:#1a1f31;stroke-width:4}
+.garis-m{stroke:#6b7280;stroke-width:2;stroke-dasharray:4 3}
+.aktin{stroke:#1e88e5;stroke-width:4;stroke-linecap:round}
+.miosin{stroke:#c2185b;stroke-width:8;stroke-linecap:round}
+.kepala{stroke:#c2185b;stroke-width:2.5;stroke-linecap:round}
+.kepala-b{fill:#c2185b}
+.troponin{fill:#fbc02d;stroke:#f57f17;stroke-width:1}
+.impuls-otot{fill:none;stroke:#f59e0b;stroke-width:3}
+.kulit{fill:#ffcc80;stroke:#e65100;stroke-width:1.5}
+.badan-l{stroke:#ffcc80;stroke-width:12;stroke-linecap:round}
+.tulang-g{fill:none;stroke:#8d6e63;stroke-width:7;stroke-linecap:round}
+.op5{opacity:.35}
+.tulang-s{fill:#efe6d0;stroke:#8d6e63;stroke-width:1.8}
+.cincin{fill:none;stroke:#8d6e63;stroke-width:5}
+.silang{stroke:#c62828;stroke-width:5;stroke-linecap:round}
+.botox{fill:#c62828}
+.batas{stroke:#c62828;stroke-width:1.5;stroke-dasharray:6 4}
+.pria{fill:none;stroke:#1e88e5;stroke-width:3}
+.wanita{fill:none;stroke:#d81b60;stroke-width:3}
+.pori-t{fill:#fffdf8;stroke:#bcaaa4;stroke-width:1}
+.alur2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.alur-k{border:2px solid var(--bc,#e8590c);border-radius:12px;padding:10px 12px;background:var(--bcs,transparent)}
+.alur-k b{display:block;margin-bottom:4px}.alur-k span{display:block;font-size:.93em}.alur-k small{display:block;margin-top:6px;opacity:.75}
+.alur-k.ref{border-style:dashed}
+@media(max-width:560px){.alur2{grid-template-columns:1fr}}
+.fig.bio .c1{fill:#1e88e5}
+.plasma{fill:#ffe082}.buffy{fill:#f5f5f5}.eri-l{fill:#c62828}
+.pl-air{fill:#e3f2fd;stroke:#90caf9}.pl-prot{fill:#ffcc80}.pl-lain{fill:#a5d6a7}
+.lapang{fill:#fbeff0;stroke:#e0b4b8;stroke-width:1}
+.rbc{fill:#e57373;stroke:#c24848;stroke-width:1}
+.rbc-c{fill:#f3b0b0}
+.neu-c{fill:#f3d9e6;stroke:#c48aa8;stroke-width:1}
+.limfo-c{fill:#c5d8f5;stroke:#7c9ccf;stroke-width:1}
+.mono-c{fill:#d8d4ee;stroke:#9a92c8;stroke-width:1}
+.inti-u{fill:#5e2d91;stroke:#3f1866;stroke-width:1}
+.inti-u-s{stroke:#5e2d91;stroke-width:3}
+.gr-n{fill:#c08cb0}.gr-e{fill:#ef6c3a}.gr-b{fill:#3b1a6b}
+.trombo{fill:#7b4fa0;stroke:#4a2a6b;stroke-width:.8}
+.kotak-r{fill:#ffcdd2;stroke:#c62828;stroke-width:1.5}
+.kotak-y{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.kotak-b{fill:#e3f2fd;stroke:#1e88e5;stroke-width:1.5}
+.fibrin{stroke:#8d6e63;stroke-width:1.6}
+.ag-a{fill:#fb8c00;stroke:#e65100;stroke-width:1}
+.ag-b{fill:#8e24aa;stroke:#4a148c;stroke-width:1}
+.ab-a{fill:none;stroke:#1e88e5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ab-b{fill:none;stroke:#43a047;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gol-bg{fill:#fff;stroke:#e0d6cc;stroke-width:1.5}
+.fig.bio .gbig{font-size:24px;font-weight:800;fill:#b0234b}
+.fig.bio .gbig2{font-size:22px;font-weight:800;fill:#b0234b}
+.well{fill:#fff;stroke:#bdbdbd;stroke-width:2}
+.rata{fill:#e57373;opacity:.85}
+.gumpal{fill:#b71c1c}
+.pb-luar{fill:#f8e1d4;stroke:#c48b6c;stroke-width:1.5}
+.pb-otot{fill:#e57373;stroke:#b71c1c;stroke-width:1}
+.pb-otot-t{fill:#ef9a9a;stroke:#c62828;stroke-width:1}
+.pb-elas{fill:#f8bbd0}
+.lumen-a{fill:#fff8f8}
+.endo{fill:none;stroke:#ad1457;stroke-width:2}
+.lumen-v{fill:#fff8f8;stroke:#ad1457;stroke-width:1.5}
+.kapiler{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.inti-endo{fill:#6a1b9a}
+.vena-d{fill:#90caf9}
+.vena-w{fill:none;stroke:#1565c0;stroke-width:4}
+.katup-v{stroke:#fff;stroke-width:5;stroke-linecap:round}
+.varises{fill:none;stroke:#3949ab;stroke-width:22;stroke-linecap:round;opacity:.85}
+.jtg{fill:#c96a5f;stroke:#8e3b32;stroke-width:3}
+.c-biru{fill:#7aa6e8;stroke:#3d6fc0;stroke-width:1.5}
+.c-merah{fill:#e65a5a;stroke:#a52020;stroke-width:1.5}
+.aorta{fill:none;stroke:#e53935;stroke-width:36;stroke-linecap:butt}
+.aorta-c{fill:none;stroke:#e53935;stroke-width:12}
+.pt{fill:none;stroke:#5b8fe0;stroke-width:34}
+.pv-a{fill:none;stroke:#5b8fe0;stroke-width:20}
+.vk{fill:none;stroke:#5b8fe0;stroke-width:36}
+.vp{fill:none;stroke:#e53935;stroke-width:16}
+.katup{stroke:#fff;stroke-width:5;stroke-linecap:round}
+.katup-s{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.korda{stroke:#fff;stroke-width:1.2;opacity:.9}
+.koroner{fill:none;stroke:#ffcdd2;stroke-width:4;stroke-dasharray:1 0}
+.alir{fill:none;stroke:#1a1f31;stroke-width:5;stroke-dasharray:10 6;stroke-linecap:round}
+.purkinje{fill:none;stroke:#ffd54f;stroke-width:4;stroke-linecap:round}
+.node{fill:#ffeb3b;stroke:#f57f17;stroke-width:2}
+.node-r{fill:none;stroke:#ffeb3b;stroke-width:2;stroke-dasharray:3 3}
+.paru{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.k-biru{fill:#bbdefb;stroke:#1e88e5;stroke-width:1.5}
+.k-merah{fill:#ffcdd2;stroke:#e53935;stroke-width:1.5}
+.tubuh{fill:#ffe0b2;stroke:#ef6c00;stroke-width:1.5}
+.jl-b{fill:none;stroke:#1e88e5;stroke-width:3.5}
+.jl-m{fill:none;stroke:#e53935;stroke-width:3.5}
+.z-ok{fill:#a5d6a7}.z-pra{fill:#fff59d}.z-h1{fill:#ffb74d}.z-h2{fill:#e57373}
+.dinding-a{fill:#f4a6a6;stroke:#c62828;stroke-width:1.5}
+.ldl{fill:#fbc02d;stroke:#f57f17;stroke-width:.8}
+.plak{fill:#ffe082;stroke:#f9a825;stroke-width:1.5}
+.kolest{fill:#fff8e1}
+.trombus{fill:#8e1b1b;stroke:#5d0f0f;stroke-width:1.5}
+.sil{fill:#eceff1;stroke:#90a4ae;stroke-width:2}
+.otak-m{fill:#f8bbd0;stroke:#ad1457}
+.jtg-m{fill:#e53935;stroke:#8e1b1b}
+.aorta-m{stroke:#e53935;stroke-width:6}
+.aneur{fill:#e53935;stroke:#8e1b1b;stroke-width:1.5}
+.varises-m{fill:none;stroke:#3949ab;stroke-width:6;stroke-linecap:round}
+.hemo{fill:#3949ab}
+.ginjal{fill:#8d4b3b;stroke:#5d2a20}
+.cocok td,.cocok th{text-align:center}
+.otak-l{fill:none;stroke:#ad1457;stroke-width:1.2}
+.plasmid2{fill:none;stroke:#c2185b;stroke-width:1.8}
+.plasmid2.tebal{stroke-width:3}
+.plasmid-r{stroke:#c2185b;stroke-width:1.2}
+.zoom-bg{fill:#fff;stroke:#9aa3b5;stroke-width:1.5;stroke-dasharray:4 3}
+.fig.bio .ldd{fill:#fff;stroke:#1a1f31;stroke-width:1.3}
+.mesosom{fill:#fde7c8;stroke:#e0892e;stroke-width:2.2}.mesosom-l{fill:none;stroke:#e0892e;stroke-width:1.6}
+.fig.bio .sito{fill:#b06a1c;font-style:italic}
+.g-sp{fill:#bbdefb;stroke:#1e88e5;stroke-width:1.5}.g-ov{fill:#f8bbd0;stroke:#d81b60;stroke-width:1.5}.g-bp{fill:#e0e0e0;stroke:#9e9e9e;stroke-width:1.2}.ekor{fill:none;stroke:#1e88e5;stroke-width:2}
+.apoenzim{fill:#7fb3e0;stroke:#2f6aa3;stroke-width:2}.kofaktor{fill:#ffd54f;stroke:#f9a825;stroke-width:1.5}.koenzim{fill:#c5e1a5;stroke:#558b2f;stroke-width:1.5}.fig.bio .gbig3{font-size:28px;font-weight:700;fill:#1a1f31}
+.sumsum-k{fill:#ffe082;stroke:#f9a825;stroke-width:1}.rawan{fill:#cfe8f7;stroke:#64a4c8;stroke-width:1.5}.polos{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.2}.diskus{stroke:#4a148c;stroke-width:3}.ruas{fill:#efe6d0;stroke:#8d6e63;stroke-width:1.2}
+.jelas{border:2px solid var(--bc,#2c58d0);background:var(--bcs,#eef3ff);border-radius:14px;padding:12px 14px;margin:14px 0}
+.jelas .jj{font-weight:800;font-size:1.02em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.jelas .ji{font-size:1.25em}
+.jelas p{margin:6px 0;line-height:1.6}
+.jelas ol,.jelas ul{margin:6px 0 6px 20px;padding:0}.jelas li{margin:4px 0;line-height:1.55}
+.kk{font-weight:700;padding:1px 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.k1{background:#dbeafe;color:#1e40af}.k2{background:#dcfce7;color:#166534}.k3{background:#fee2e2;color:#991b1b}.k4{background:#fef3c7;color:#92400e}.k5{background:#ede9fe;color:#5b21b6}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.chips .c{padding:4px 10px;border-radius:999px;font-weight:700;font-size:.92em;background:#fff;border:1.5px solid currentColor}
+.chips .ar{opacity:.6;font-weight:800}
+:root[data-theme="dark"] .k1{background:#1e3a8a;color:#dbeafe}:root[data-theme="dark"] .k2{background:#14532d;color:#dcfce7}:root[data-theme="dark"] .k3{background:#7f1d1d;color:#fee2e2}:root[data-theme="dark"] .k4{background:#78350f;color:#fef3c7}:root[data-theme="dark"] .k5{background:#4c1d95;color:#ede9fe}:root[data-theme="dark"] .chips .c{background:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k1{background:#1e3a8a;color:#dbeafe}:root:not([data-theme="light"]) .k2{background:#14532d;color:#dcfce7}:root:not([data-theme="light"]) .k3{background:#7f1d1d;color:#fee2e2}:root:not([data-theme="light"]) .k4{background:#78350f;color:#fef3c7}:root:not([data-theme="light"]) .k5{background:#4c1d95;color:#ede9fe}:root:not([data-theme="light"]) .chips .c{background:transparent}}
+.t1 .jelas{border-color:var(--b1);background:var(--b1s)}
+.t2 .jelas{border-color:var(--b2);background:var(--b2s)}
+.t3 .jelas{border-color:var(--b3);background:var(--b3s)}
+.t4 .jelas{border-color:var(--b4);background:var(--b4s)}
+.t5 .jelas{border-color:var(--b5);background:var(--b5s)}
+.t6 .jelas{border-color:var(--b6);background:var(--b6s)}
+.ruang{fill:#fff;stroke:#9aa3b5;stroke-width:1.5}.zat{fill:#e8590c}
+.selulosa{stroke:#7cb342;stroke-width:1.5}
+.kromoplas{fill:#ff8a65;stroke:#d84315;stroke-width:1.5}
+.leukoplas{fill:#fafafa;stroke:#9e9e9e;stroke-width:1.5}
+.amilum{fill:#e0e0e0;stroke:#9e9e9e;stroke-width:1}
+.mikrotubulus{stroke:#7e57c2;stroke-width:2.2}
+.mikrofilamen{fill:none;stroke:#e53935;stroke-width:1.2}
+.glioksisom{fill:#fff9c4;stroke:#f9a825;stroke-width:1.5}
+.lemak-b{fill:#ffe082;stroke:#f9a825}
+.silia{fill:none;stroke:#7e57c2;stroke-width:2.2;stroke-linecap:round}
+.mx{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:9px;padding:1px 5px;margin:3px 4px;line-height:1.3}
+.mx.det{border-radius:0}
+.mx>span{display:flex;justify-content:space-around;gap:.35em}
+.mx i{font-style:normal;min-width:1.5em;text-align:center}
+.kertas2 .mx{line-height:30px}
+.soalq .mx{font-family:var(--font-m)}
+.hafal{border:2px dashed #e0a800;background:#fff8d6;border-radius:14px;padding:10px 14px;margin:14px 0}
+.hafal .hj{font-weight:800;margin-bottom:4px;color:#7a5a00}
+.hafal p{margin:4px 0;line-height:1.6}
+:root[data-theme="dark"] .hafal{background:#3a3110;border-color:#b38900}:root[data-theme="dark"] .hafal .hj{color:#ffd966}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hafal{background:#3a3110;border-color:#b38900}:root:not([data-theme="light"]) .hafal .hj{color:#ffd966}}
+.sjud{font-weight:700;font-size:14px;color:var(--bc)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.jc{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--paper)}
+.jc .jm{font-family:var(--font-m);font-size:15px;min-height:76px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.jc b{display:block;margin-top:4px}.jc small{opacity:.75}
+.fig.bio .poli{font-family:'STIX Two Text',serif;font-size:40px;fill:#1a1f31}
+.ruang-m{fill:#fff;stroke:#d6dbe6;stroke-width:1.5}.kurva-p{fill:none;stroke:#2c58d0;stroke-width:3.5;stroke-linecap:round}
+.bx-p{fill:#dbe6fb;stroke:#2c58d0;stroke-width:1.5}.bx-b{fill:#fdeccf;stroke:#e08a00;stroke-width:1.5}.bx-h{fill:#e3f4d7;stroke:#5b9b2f;stroke-width:1.5}.bx-s{fill:#fde2e2;stroke:#c62828;stroke-width:1.5}
+.fig.bio .big2{font-size:17px}
+.cel{fill:#fff;stroke:#c7cedb;stroke-width:1}.cel-b{fill:#dbe6fb;stroke:#2c58d0;stroke-width:1.2}.cel-k{fill:#fdeccf;stroke:#e08a00;stroke-width:1.2}.cel-x{fill:#fde2e2;stroke:#c62828;stroke-width:2}.cel-copy{fill:#f1f3f8;stroke:#c7cedb;stroke-width:1;stroke-dasharray:4 3}.cel-off{fill:#eceff4;stroke:#c7cedb}
+.kurung{fill:none;stroke:#1a1f31;stroke-width:2.2}
+.dalam{fill:none;stroke:#c62828;stroke-width:2.5}.luar{fill:none;stroke:#2c58d0;stroke-width:2;stroke-dasharray:5 4}
+.diag-p{stroke:#2e9e5b;stroke-width:2.5;opacity:.8}.diag-m{stroke:#c62828;stroke-width:2.5;opacity:.8;stroke-dasharray:6 4}
+.coret{stroke:#c62828;stroke-width:3;opacity:.6}
+.tukar{fill:none;stroke:#c62828;stroke-width:2.2;marker-end:url(#ai)}
+.fig.bio .c1{fill:#2c58d0}
+.kertas2 .lk{font-size:inherit;font-family:inherit;letter-spacing:0;color:inherit;font-weight:700;padding:0 6px;display:inline}
+.cel-g{fill:#d9f2e3;stroke:#2e9e5b;stroke-width:1.5}.cel-r{fill:#fde2e2;stroke:#c62828;stroke-width:1.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f3"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f2"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f1"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f4"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f6"/></marker></defs></svg>
+<nav class="nav" aria-label="Navigasi bab">
+  <div class="nav-in">
+    <a href="index.html">← Semua mapel</a>
+    <a href="#mulai"><span>Mulai</span></a>
+    <a class="n1" href="#bab1"><span>A · Polinomial</span></a>
+    <a class="n2" href="#bab2"><span>B · Matriks</span></a>
+    <a class="n3" href="#rumus"><span>∑ Lembar rumus</span></a>
+  </div>
+</nav>
+<main>
+<header class="hero" id="mulai">
+  <span class="tag">Matematika Tingkat Lanjut · ASAS Ganjil · Jumat, 4 Des · 07.00</span> <span class="cd" data-start="2026-12-04T07:00" data-end="2026-12-04T09:00"></span>
+  <h1>Rangkuman Matematika Tingkat Lanjut</h1>
+  <p class="lead">Tiap tipe soal di kisi-kisi punya <b>contoh dikerjain di kertas, langkah demi langkah</b>. Coba kerjain sendiri dulu, terus ketuk <b>Mulai</b> buat cocokin per langkah. Kotak kuning bergaris putus-putus = <b>cara hafal</b>.</p>
+  <div class="map">
+    <a class="m1" href="#bab1"><b>A · Polinomial</b><span>Nilai, operasi, perilaku ujung, pembagian, teorema sisa & faktor, akar & Vieta. <i>Kisi 1–19</i></span></a>
+    <a class="m2" href="#bab2"><b>B · Matriks</b><span>Elemen, transpose, perkalian, determinan, minor, invers, SPL & Cramer. <i>Kisi 20–40</i></span></a>
+    <a class="m3" href="#rumus"><b>∑ Lembar rumus</b><span>Semua rumus dalam 1 tabel buat dibaca sebelum ujian.</span></a>
+  </div>
+</header>
+
+<section class="t1" id="bab1">
+  <div class="bab x1"><div class="k">Bagian A · Kisi no. 1–19</div><h2>Polinomial</h2>
+  <p>Polinomial = "suku banyak". Semua soal di bagian ini muter di <b>4 senjata</b>: substitusi, Horner, teorema sisa, dan teorema faktor.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">🧮</span>Mulai dari nol: polinomial itu apa?</div><p><span class="kk k1">Polinomial</span> = bentuk aljabar yang isinya banyak suku, dengan <b>pangkat bilangan bulat positif</b>. Contoh: 3x⁴ − 2x² + 5x − 7.</p>
+<p>Kamu udah kenal sebelumnya: <b>persamaan kuadrat</b> (ax² + bx + c) itu polinomial derajat 2. Di bab ini derajatnya cuma lebih tinggi (3, 4, 5, …).</p>
+<p>Bukan polinomial: ada x di penyebut (<span class="kk k3">1/x</span>), ada akar (<span class="kk k3">√x</span>), atau pangkat negatif.</p></div>
+
+  <h3 id="s1-1"><span class="no">1.1</span> Istilah & nilai polinomial</h3>
+  <figure class=""><svg viewBox="0 0 600 200" class="fig bio" role="img" aria-label="Bagian-bagian polinomial"><text x="300" y="80" text-anchor="middle" class="poli">3x⁴ − 2x² + 5x − 7</text><line x1="170" y1="92" x2="90" y2="139" class="ld"/><circle cx="170" cy="92" r="2.2" class="ldd"/><text x="90" y="154" text-anchor="middle" class="lb bd c1">koefisien utama = 3</text><line x1="196" y1="58" x2="196" y2="20" class="ld"/><circle cx="196" cy="58" r="2.2" class="ldd"/><text x="196" y="24" text-anchor="middle" class="lb bd c3">derajat = 4 (pangkat tertinggi)</text><line x1="268" y1="92" x2="280" y2="139" class="ld"/><circle cx="268" cy="92" r="2.2" class="ldd"/><text x="280" y="154" text-anchor="middle" class="lb ">koefisien x² = −2</text><line x1="438" y1="92" x2="470" y2="139" class="ld"/><circle cx="438" cy="92" r="2.2" class="ldd"/><text x="470" y="154" text-anchor="middle" class="lb bd c5">suku tetap (konstanta) = −7</text><text x="300" y="186" text-anchor="middle" class="lb sm">⚠ x³ nggak ada → <tspan class="bd">koefisien x³ = 0</tspan> (penting buat Horner!)</text></svg><figcaption>Gambar 1.1 · Bagian-bagian polinomial. Biasakan nulis dari <b>pangkat tertinggi ke terendah</b>.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 Cara cari nilai P(a)</div><p>Ganti <b>semua</b> x dengan a, terus hitung pakai urutan: <b>pangkat → kali → tambah/kurang</b>. Kalau a negatif, <b>selalu pakai kurung</b>: (−2)² = 4, tapi (−2)³ = −8.</p></div>
+  <div class="soal sb1" id="c1" data-max="4" data-k="[&quot;&quot;, &quot;Tulis ulang, ganti semua x dengan 2&quot;, &quot;Hitung pangkatnya dulu&quot;, &quot;Kali, lalu jumlahkan dari kiri&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 1 · kisi 1</span><span class="sjud">Nilai polinomial</span></div>
+  <div class="soalq">Diketahui P(x) = 2x³ − 3x² + x − 5. Nilai P(2) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">P(2) = 2·<span class="st">2</span>³ − 3·<span class="st">2</span>² + <span class="st">2</span> − 5</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">= 2·<span class="mk">8</span> − 3·<span class="mk">4</span> + 2 − 5</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">= 16 − 12 + 2 − 5</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">P(2) = 1</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c2" data-max="4" data-k="[&quot;&quot;, &quot;Buka kurung. Tanda minus di depan kurung membalik SEMUA tanda di dalamnya&quot;, &quot;Kelompokkan suku sejenis (pangkat sama)&quot;, &quot;Tulis dari pangkat tertinggi&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 2 · kisi 2</span><span class="sjud">Sederhanakan & koefisien utama</span></div>
+  <div class="soalq">(2x³ − x + 4) − (x³ + 3x² − 2x) + 2x(x² − 1). Sederhanakan, lalu tentukan derajat dan koefisien suku tertingginya.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">2x³ − x + 4 <span class="st">− x³ − 3x² + 2x</span> + 2x³ − 2x</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">x³ : 2 − 1 + 2 = <span class="mk">3</span></div><div class="ln">x² : <span class="mk">−3</span></div><div class="ln">x : −1 + 2 − 2 = <span class="mk">−1</span></div><div class="ln">konstanta : <span class="mk">4</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">= 3x³ − 3x² − x + 4</div></div><div class="jawab2" data-s="4">Jawab: derajat <span class="lk">3</span>, koefisien utama <span class="lk">3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-2"><span class="no">1.2</span> Operasi polinomial</h3>
+  <div class="jelas"><div class="jj"><span class="ji">📏</span>Aturan derajat</div><ul><li><span class="kk k1">Tambah / kurang</span>: derajat hasil = derajat <b>paling besar</b> (bisa lebih kecil kalau suku tertingginya saling hilang)</li>
+<li><span class="kk k2">Kali</span>: derajat hasil = <b>derajat P + derajat Q</b>. Koefisien utama hasil = koefisien utama P × koefisien utama Q</li></ul></div>
+  <div class="soal sb1" id="c3" data-max="4" data-k="[&quot;&quot;, &quot;Kalikan pakai tabel: tiap suku × tiap suku&quot;, &quot;Jumlahkan suku sejenis&quot;, &quot;Kurangi (x³ − x). Ingat: minus membalik tanda&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 3 · kisi 3, 6</span><span class="sjud">Perkalian & pengurangan</span></div>
+  <div class="soalq">P(x) = x² − 3x + 2 dan Q(x) = 2x + 1. Tentukan P(x)·Q(x) − (x³ − x).</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ktw"><table class="kt"><tr><th>×</th><th>x²</th><th>−3x</th><th>+2</th></tr><tr data-s="1"><td>2x</td><td>2x³</td><td>−6x²</td><td>+4x</td></tr><tr data-s="1"><td>+1</td><td>x²</td><td>−3x</td><td>+2</td></tr></table></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">P·Q = 2x³ + (−6 + 1)x² + (4 − 3)x + 2</div><div class="ln">= <span class="mk">2x³ − 5x² + x + 2</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">2x³ − 5x² + x + 2 <span class="st">− x³ + x</span></div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">x³ − 5x² + 2x + 2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-3"><span class="no">1.3</span> Perilaku ujung grafik</h3>
+  <figure class=""><svg viewBox="0 0 594 200" class="fig bio" role="img" aria-label="Perilaku ujung grafik polinomial"><g transform="translate(10,0)"><rect x="0" y="0" width="136" height="150" rx="12" class="ruang-m"/><line x1="10" y1="75" x2="126" y2="75" class="ax"/><line x1="68" y1="12" x2="68" y2="138" class="ax"/><path d="M18,18 C40,140 96,140 118,18" class="kurva-p"/><text x="68" y="172" text-anchor="middle" class="lb sm bd">genap, a > 0</text><text x="68" y="190" text-anchor="middle" class="lb sm">↑ kiri · ↑ kanan</text></g><g transform="translate(156,0)"><rect x="0" y="0" width="136" height="150" rx="12" class="ruang-m"/><line x1="10" y1="75" x2="126" y2="75" class="ax"/><line x1="68" y1="12" x2="68" y2="138" class="ax"/><path d="M18,132 C40,10 96,10 118,132" class="kurva-p"/><text x="68" y="172" text-anchor="middle" class="lb sm bd">genap, a < 0</text><text x="68" y="190" text-anchor="middle" class="lb sm">↓ kiri · ↓ kanan</text></g><g transform="translate(302,0)"><rect x="0" y="0" width="136" height="150" rx="12" class="ruang-m"/><line x1="10" y1="75" x2="126" y2="75" class="ax"/><line x1="68" y1="12" x2="68" y2="138" class="ax"/><path d="M18,138 C50,30 86,120 118,12" class="kurva-p"/><text x="68" y="172" text-anchor="middle" class="lb sm bd">ganjil, a > 0</text><text x="68" y="190" text-anchor="middle" class="lb sm">↓ kiri · ↑ kanan</text></g><g transform="translate(448,0)"><rect x="0" y="0" width="136" height="150" rx="12" class="ruang-m"/><line x1="10" y1="75" x2="126" y2="75" class="ax"/><line x1="68" y1="12" x2="68" y2="138" class="ax"/><path d="M18,12 C50,120 86,30 118,138" class="kurva-p"/><text x="68" y="172" text-anchor="middle" class="lb sm bd">ganjil, a < 0</text><text x="68" y="190" text-anchor="middle" class="lb sm">↑ kiri · ↓ kanan</text></g></svg><figcaption>Gambar 1.2 · Perilaku ujung cuma ditentukan <b>derajat</b> (genap/ganjil) dan <b>tanda koefisien utama</b> (a). Suku-suku lain nggak ngaruh ke ujungnya.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 "Tangan" grafik</div><p><b>Genap = dua tangan searah</b> (kayak huruf U atau ∩). <b>Ganjil = tangan beda arah</b> (kayak huruf N miring). <b>Koefisien positif = tangan KANAN naik</b>. Dari dua itu, tangan kiri tinggal nyesuain.</p></div>
+  <div class="soal sb1" id="c4" data-max="4" data-k="[&quot;&quot;, &quot;Cari derajat: jumlahkan pangkat x dari tiap faktor&quot;, &quot;Cari koefisien utama: kalikan angka di depan x tiap faktor&quot;, &quot;Genap + negatif&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 4 · kisi 4</span><span class="sjud">Perilaku ujung (bentuk faktor)</span></div>
+  <div class="soalq">Perilaku ujung grafik f(x) = −(x − 1)²(x + 3)(2x − 1) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">(x − 1)² → 2 , (x + 3) → 1 , (2x − 1) → 1</div><div class="ln">derajat = 2 + 1 + 1 = <span class="mk">4</span> → <span class="st">genap</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">−1 × 1² × 1 × 2 = <span class="mk">−2</span> → <span class="st">negatif</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">dua ujung ke arah yang sama, dan karena negatif → ke bawah</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">kiri turun ↓, kanan turun ↓</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-4"><span class="no">1.4</span> Pembagian polinomial</h3>
+  <figure class=""><svg viewBox="0 0 584 144" class="fig bio" role="img" aria-label="Identitas pembagian polinomial"><rect x="10" y="20" width="110" height="56" rx="12" class="bx-p"/><text x="65" y="54" text-anchor="middle" class="lb bd big2">P(x)</text><text x="140" y="56" text-anchor="middle" class="lb bd big2">=</text><rect x="160" y="20" width="120" height="56" rx="12" class="bx-b"/><text x="220" y="54" text-anchor="middle" class="lb bd big2">pembagi</text><text x="296" y="56" text-anchor="middle" class="lb bd big2">×</text><rect x="312" y="20" width="120" height="56" rx="12" class="bx-h"/><text x="372" y="54" text-anchor="middle" class="lb bd big2">H(x)</text><text x="448" y="56" text-anchor="middle" class="lb bd big2">+</text><rect x="464" y="20" width="110" height="56" rx="12" class="bx-s"/><text x="519" y="54" text-anchor="middle" class="lb bd big2">S(x)</text><text x="65" y="100" text-anchor="middle" class="lb sm">yang dibagi</text><text x="372" y="100" text-anchor="middle" class="lb sm">hasil bagi</text><text x="519" y="100" text-anchor="middle" class="lb sm">sisa</text><text x="290" y="132" text-anchor="middle" class="lb sm"><tspan class="bd">derajat S &lt; derajat pembagi</tspan> · derajat H = derajat P − derajat pembagi</text></svg><figcaption>Gambar 1.3 · Rumus induk semua soal pembagian. Mirip 17 = 5 × 3 + 2 di angka biasa.</figcaption></figure>
+  <div class="jelas"><div class="jj"><span class="ji">➗</span>Kapan pakai cara apa?</div><ul><li>Pembagi <span class="kk k1">linear</span> (x − a) → paling cepat pakai <b>Horner</b></li>
+<li>Pembagi <span class="kk k2">kuadrat</span> (x² + …) → pakai <b>bersusun (porogapit)</b>, caranya sama kayak bagi angka di SD: <b>bagi suku depan → kali → kurang → turunkan</b></li></ul>
+<p>Penilaian pernyataan (kisi 5): yang selalu benar → <b>derajat sisa &lt; derajat pembagi</b>, dan <b>derajat hasil bagi = derajat P − derajat pembagi</b>.</p></div>
+  <div class="hafal"><div class="hj">🧠 Mantra Horner</div><p><b>"Turun – Kali – Jumlah"</b>, ulangi sampai habis. Koefisien yang nggak ada (misal x³ hilang) <b>wajib ditulis 0</b>.</p></div>
+  <div class="soal sb1" id="c5" data-max="5" data-k="[&quot;&quot;, &quot;Pembagi = 0 → x = 2. Tulis koefisien lengkap (jangan ada yang ketinggalan)&quot;, &quot;Turunkan koefisien pertama, lalu \&quot;kali 2 → tulis di bawah suku berikutnya → jumlah\&quot; terus&quot;, &quot;Baca hasilnya: angka terakhir = sisa, sisanya = koefisien hasil bagi (derajat turun 1)&quot;, &quot;Cek pakai teorema sisa&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 5 · kisi 5</span><span class="sjud">Pembagian Horner (oleh x − a)</span></div>
+  <div class="soalq">(2x³ − 3x² + 4x − 5) : (x − 2). Tentukan hasil bagi dan sisanya.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ktw"><table class="kt"><tr><th>x = 2</th><th>2</th><th>−3</th><th>4</th><th>−5</th></tr></table></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ktw"><table class="kt"><tr><th>x = 2</th><th>2</th><th>−3</th><th>4</th><th>−5</th></tr><tr data-s="2"><td></td><td></td><td>4</td><td>2</td><td>12</td></tr><tr data-s="2"><td></td><td><span class="mk">2</span></td><td><span class="mk">1</span></td><td><span class="mk">6</span></td><td><span class="st">7</span></td></tr></table></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">H(x) = 2x² + x + 6</div><div class="ln">S = 7</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">P(2) = 16 − 12 + 8 − 5 = 7 ✓</div></div><div class="jawab2" data-s="5">Jawab: H(x) = <span class="lk">2x² + x + 6</span>, sisa <span class="lk">7</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c6" data-max="5" data-k="[&quot;&quot;, &quot;Bagi suku depan: x⁴ : x² = !!x²!!. Kalikan ke pembagi, lalu KURANGI&quot;, &quot;Ulangi: −2x³ : x² = !!−2x!!&quot;, &quot;Ulangi: 2x² : x² = !!2!!&quot;, &quot;Berhenti karena derajat sisa (1) &lt; derajat pembagi (2)&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 6 · kisi 7</span><span class="sjud">Pembagian oleh kuadrat (bersusun)</span></div>
+  <div class="soalq">(x⁴ − 3x³ + 2x² + x − 1) : (x² − x − 2). Tentukan hasil bagi dan sisanya.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">x²(x² − x − 2) = x⁴ − x³ − 2x²</div><div class="ln">(x⁴ − 3x³ + 2x²) − (x⁴ − x³ − 2x²) = <span class="st">−2x³ + 4x²</span></div><div class="ln">turunkan sisanya → −2x³ + 4x² + x − 1</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">−2x(x² − x − 2) = −2x³ + 2x² + 4x</div><div class="ln">(−2x³ + 4x² + x) − (−2x³ + 2x² + 4x) = <span class="st">2x² − 3x</span></div><div class="ln">turunkan → 2x² − 3x − 1</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">2(x² − x − 2) = 2x² − 2x − 4</div><div class="ln">(2x² − 3x − 1) − (2x² − 2x − 4) = <span class="st">−x + 3</span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">H(x) = x² − 2x + 2</div><div class="ln">S(x) = −x + 3</div></div><div class="jawab2" data-s="5">Jawab: H(x) = <span class="lk">x² − 2x + 2</span>, S(x) = <span class="lk">−x + 3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-5"><span class="no">1.5</span> Teorema sisa</h3>
+  <div class="rumus"><div class="big">P(x) : (x − a) → sisa = P(a)</div><div class="cap">pembagi (ax − b) → sisa = P(b/a)</div></div>
+  <div class="hafal"><div class="hj">🧠 Satu kalimat</div><p><b>"Pembagi sama dengan nol, cari x-nya, masukin ke P."</b> Udah, itu sisanya. Nggak perlu bagi beneran.</p></div>
+  <div class="soal sb1" id="c7" data-max="4" data-k="[&quot;&quot;, &quot;Pembagi = 0 → cari x&quot;, &quot;Sisa = P(−2). Hati-hati tanda minus saat dipangkatkan&quot;, &quot;Hitung&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 7 · kisi 8</span><span class="sjud">Teorema sisa</span></div>
+  <div class="soalq">Sisa pembagian P(x) = x⁴ − 2x³ + 3x − 5 oleh (x + 2) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">x + 2 = 0 → x = <span class="mk">−2</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">(−2)⁴ = 16 , (−2)³ = −8</div><div class="ln">P(−2) = 16 − 2(−8) + 3(−2) − 5</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">= 16 + 16 − 6 − 5</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">sisa = 21</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c8" data-max="4" data-k="[&quot;&quot;, &quot;Pembagi = 0&quot;, &quot;Sisa = P(½)&quot;, &quot;Hitung&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 8 · kisi 10</span><span class="sjud">Teorema sisa, pembagi (ax − b)</span></div>
+  <div class="soalq">Sisa pembagian P(x) = 4x³ − 2x² + x + 3 oleh (2x − 1) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">2x − 1 = 0 → x = <span class="mk">½</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">P(½) = 4·⅛ − 2·¼ + ½ + 3</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">= ½ − ½ + ½ + 3 = 3½</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">sisa = 7/2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c9" data-max="4" data-k="[&quot;&quot;, &quot;Terjemahkan: \&quot;dibagi (x − 2) sisa 9\&quot; artinya&quot;, &quot;Masukkan x = 2&quot;, &quot;Selesaikan&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 9 · kisi 9</span><span class="sjud">Cari parameter dari sisa</span></div>
+  <div class="soalq">P(x) = x³ + ax² − 4x + 5 dibagi (x − 2) bersisa 9. Nilai a = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="rz">P(2) = 9</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">8 + 4a − 8 + 5 = 9</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">4a + 5 = 9 → 4a = 4</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">a = 1</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-6"><span class="no">1.6</span> Teorema faktor & menyusun polinomial</h3>
+  <div class="rumus"><div class="big">(x − a) faktor P(x) ⟺ P(a) = 0</div><div class="cap">faktor = pembagi yang sisanya nol = x = a adalah akar</div></div>
+  <div class="hafal"><div class="hj">🧠 Tiga kata yang artinya sama</div><p><b>"(x − a) faktor"</b> = <b>"x = a akar"</b> = <b>"P(a) = 0"</b>. Begitu lihat salah satunya di soal, langsung tulis P(a) = 0.</p></div>
+  <div class="soal sb1" id="c10" data-max="5" data-k="[&quot;&quot;, &quot;\&quot;Faktor\&quot; artinya sisanya NOL&quot;, &quot;Masukkan x = −3&quot;, &quot;Selesaikan&quot;, &quot;Periksa (x − 1): hitung P(1) pakai p = −4&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 10 · kisi 12</span><span class="sjud">Teorema faktor</span></div>
+  <div class="soalq">(x + 3) adalah faktor dari P(x) = 2x³ + 5x² + px − 3. Tentukan p, lalu periksa apakah (x − 1) juga faktor.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">x + 3 = 0 → x = −3</div><div class="ln"><span class="rz">P(−3) = 0</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">2(−27) + 5(9) + p(−3) − 3 = 0</div><div class="ln">−54 + 45 − 3p − 3 = 0</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">−12 − 3p = 0 → <span class="mk">p = −4</span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">P(1) = 2 + 5 − 4 − 3 = <span class="st">0</span> → (x − 1) juga faktor ✓</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">p = −4</span>, dan (x − 1) faktor</div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c11" data-max="5" data-k="[&quot;&quot;, &quot;Derajat 3 → ada 3 faktor. 2 udah diketahui, 1 belum&quot;, &quot;Pakai info sisa: P(2) = 12&quot;, &quot;Faktor ketiga = (x + 1). Kalikan semua&quot;, &quot;Cek&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 11 · kisi 11</span><span class="sjud">Tentukan polinomial dari faktor + sisa</span></div>
+  <div class="soalq">Polinomial P(x) berderajat 3 dengan koefisien utama 1 punya faktor (x − 1) dan (x + 2). Jika dibagi (x − 2) bersisa 12, tentukan P(x).</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">P(x) = (x − 1)(x + 2)(x − <span class="mk">k</span>)</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">(2 − 1)(2 + 2)(2 − k) = 12</div><div class="ln">4(2 − k) = 12 → 2 − k = 3 → <span class="mk">k = −1</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">(x − 1)(x + 2) = x² + x − 2</div><div class="ln">(x² + x − 2)(x + 1) = x³ + 2x² − x − 2</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">P(2) = 8 + 8 − 2 − 2 = 12 ✓</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">P(x) = x³ + 2x² − x − 2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c12" data-max="4" data-k="[&quot;&quot;, &quot;Derajat 2 artinya suku x³ harus HILANG&quot;, &quot;…dan suku x² harus ADA&quot;, &quot;Suku tetap = 5&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 12 · kisi 15</span><span class="sjud">Syarat derajat & konstanta</span></div>
+  <div class="soalq">P(x) = (a − 2)x³ + (b + 1)x² + 3x + (a + b) berderajat 2 dan suku tetapnya 5. Pasangan (a, b) = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">a − 2 = 0 → <span class="mk">a = 2</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">b + 1 ≠ 0 → b ≠ −1</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">a + b = 5 → 2 + b = 5 → <span class="mk">b = 3</span> (≠ −1 ✓)</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">(a, b) = (2, 3)</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-7"><span class="no">1.7</span> Sisa oleh pembagi kuadrat</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🎯</span>Triknya</div><p>Pembagi derajat 2 → sisanya pasti derajat 1, jadi tulis <span class="kk k1">S(x) = px + q</span>. Pembaginya difaktorkan jadi (x − a)(x − b), terus pakai teorema sisa di <b>dua titik</b>: <span class="kk k2">P(a) = pa + q</span> dan <span class="kk k2">P(b) = pb + q</span>. Dapat 2 persamaan → eliminasi.</p></div>
+  <div class="soal sb1" id="c13" data-max="4" data-k="[&quot;&quot;, &quot;Faktorkan pembagi. Pembagi derajat 2 → sisa derajat 1&quot;, &quot;Pakai tiap info sisa&quot;, &quot;Eliminasi (kurangkan)&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 13 · kisi 13</span><span class="sjud">Sisa oleh kuadrat dari info sisa</span></div>
+  <div class="soalq">P(x) dibagi (x − 1) bersisa 5, dibagi (x + 2) bersisa −4. Sisa P(x) dibagi (x² + x − 2) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">x² + x − 2 = (x − 1)(x + 2)</div><div class="ln">misal <span class="rz">S(x) = px + q</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">P(1) = 5 → p + q = 5</div><div class="ln">P(−2) = −4 → −2p + q = −4</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ktw"><table class="kt"><tr><th></th><th></th></tr><tr data-s="3"><td>p + q</td><td>= 5</td></tr><tr data-s="3"><td>−2p + q</td><td>= −4</td></tr><tr data-s="3"><td>3p</td><td>= 9 → <span class="mk">p = 3</span></td></tr></table></div><div class="ln">q = 5 − 3 = <span class="mk">2</span></div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">S(x) = 3x + 2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c14" data-max="4" data-k="[&quot;&quot;, &quot;Misal sisa&quot;, &quot;Hitung P di tiap akar pembagi&quot;, &quot;Eliminasi&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 14 · kisi 16</span><span class="sjud">Sisa oleh hasil kali dua faktor linear</span></div>
+  <div class="soalq">Sisa pembagian P(x) = x⁴ − 2x³ + x − 3 oleh (x − 1)(x − 2) adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="rz">S(x) = px + q</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">P(1) = 1 − 2 + 1 − 3 = −3 → p + q = −3</div><div class="ln">P(2) = 16 − 16 + 2 − 3 = −1 → 2p + q = −1</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">(2p + q) − (p + q) = −1 − (−3) → <span class="mk">p = 2</span></div><div class="ln">q = −3 − 2 = <span class="mk">−5</span></div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">S(x) = 2x − 5</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s1-8"><span class="no">1.8</span> Akar-akar & hubungan akar–koefisien</h3>
+  <div class="rumus"><div class="big">ax³ + bx² + cx + d = 0</div><div class="cap">x₁ + x₂ + x₃ = −b/a · x₁x₂ + x₁x₃ + x₂x₃ = c/a · x₁x₂x₃ = −d/a</div></div>
+  <div class="hafal"><div class="hj">🧠 Rumus Vieta</div><p>Pembilangnya urut <b>b, c, d</b>, penyebutnya selalu <b>a</b>, tandanya selang-seling <b>"min – plus – min"</b>. Buat kuadrat (ax² + bx + c) sama aja: x₁ + x₂ = −b/a, x₁x₂ = c/a.</p></div>
+  <div class="soal sb1" id="c15" data-max="5" data-k="[&quot;&quot;, &quot;Calon akar = faktor dari konstanta (6)&quot;, &quot;Coba satu-satu sampai P = 0&quot;, &quot;Bagi pakai Horner dengan 1&quot;, &quot;Faktorkan kuadratnya&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 15 · kisi 18</span><span class="sjud">Akar-akar lewat pemfaktoran</span></div>
+  <div class="soalq">Tentukan akar-akar x³ − 2x² − 5x + 6 = 0.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">±1, ±2, ±3, ±6</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">P(1) = 1 − 2 − 5 + 6 = <span class="st">0</span> → x = 1 akar ✓</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ktw"><table class="kt"><tr><th>x = 1</th><th>1</th><th>−2</th><th>−5</th><th>6</th></tr><tr data-s="3"><td></td><td></td><td>1</td><td>−1</td><td>−6</td></tr><tr data-s="3"><td></td><td><span class="mk">1</span></td><td><span class="mk">−1</span></td><td><span class="mk">−6</span></td><td>0</td></tr></table></div><div class="ln">sisa: x² − x − 6</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">x² − x − 6 = (x − 3)(x + 2)</div></div><div class="jawab2" data-s="5">Jawab: akar-akarnya <span class="lk">1, 3, dan −2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c16" data-max="5" data-k="[&quot;&quot;, &quot;Akar artinya P(3) = 0&quot;, &quot;Horner dengan 3&quot;, &quot;Faktorkan sisanya&quot;, &quot;Cek pakai Vieta&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 16 · kisi 17</span><span class="sjud">Akar diketahui → cari parameter</span></div>
+  <div class="soalq">Salah satu akar x³ − 4x² + px + 6 = 0 adalah 3. Tentukan p dan akar-akar lainnya.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">27 − 36 + 3p + 6 = 0 → 3p − 3 = 0 → <span class="mk">p = 1</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ktw"><table class="kt"><tr><th>x = 3</th><th>1</th><th>−4</th><th>1</th><th>6</th></tr><tr data-s="2"><td></td><td></td><td>3</td><td>−3</td><td>−6</td></tr><tr data-s="2"><td></td><td><span class="mk">1</span></td><td><span class="mk">−1</span></td><td><span class="mk">−2</span></td><td>0</td></tr></table></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">x² − x − 2 = (x − 2)(x + 1)</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">jumlah akar = 3 + 2 − 1 = 4 = −(−4)/1 ✓</div><div class="ln">hasil kali = 3·2·(−1) = −6 = −6/1 ✓</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">p = 1</span>, akar lain <span class="lk">2 dan −1</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb1" id="c17" data-max="5" data-k="[&quot;&quot;, &quot;Catat a, b, c, d&quot;, &quot;Pakai rumus Vieta (tanda: − + −)&quot;, &quot;Kuadrat: pakai bentuk «(jumlah)² − 2(pasangan)»&quot;, &quot;Kebalikan: samakan penyebut&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 17 · kisi 19</span><span class="sjud">Hubungan akar & koefisien</span></div>
+  <div class="soalq">α, β, γ akar-akar 2x³ − 6x² + 4x − 5 = 0. Tentukan α² + β² + γ² dan 1/α + 1/β + 1/γ.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">a = 2 , b = −6 , c = 4 , d = −5</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">α + β + γ = −b/a = <span class="mk">3</span></div><div class="ln">αβ + αγ + βγ = c/a = <span class="mk">2</span></div><div class="ln">αβγ = −d/a = <span class="mk">5/2</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">α² + β² + γ² = 3² − 2(2) = 9 − 4 = <span class="st">5</span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">1/α + 1/β + 1/γ = (αβ + αγ + βγ) / αβγ</div><div class="ln">= 2 : 5/2 = <span class="st">4/5</span></div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">5</span> dan <span class="lk">4/5</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="box tip"><span class="lbl">Bentuk-bentuk yang sering ditanya</span><p>x₁² + x₂² + x₃² = (jumlah)² − 2(pasangan) · 1/x₁ + 1/x₂ + 1/x₃ = (pasangan) / (hasil kali)</p></div>
+
+  <h3 id="s1-9"><span class="no">1.9</span> Soal cerita (volume)</h3>
+  <div class="soal sb1" id="c18" data-max="5" data-k="[&quot;&quot;, &quot;Model: volume = p × l × t&quot;, &quot;Jabarkan &amp; pindahkan 56 ke kiri&quot;, &quot;Coba faktor 56 (mulai dari yang kecil, positif karena panjang)&quot;, &quot;Cek ada akar lain? Horner dengan 2 → x² + 9x + 28&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 18 · kisi 14</span><span class="sjud">Soal cerita volume</span></div>
+  <div class="soalq">Sebuah kotak berukuran tinggi x cm, lebar (x + 2) cm, panjang (x + 5) cm. Volumenya 56 cm³. Tentukan ukuran kotak.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">x(x + 2)(x + 5) = 56</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">x³ + 7x² + 10x − 56 = 0</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">x = 2 → 8 + 28 + 20 − 56 = <span class="st">0</span> ✓</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">diskriminan = 81 − 112 < 0 → nggak ada akar lain</div><div class="ln">jadi cuma <span class="mk">x = 2</span></div></div><div class="jawab2" data-s="5">Jawab: ukuran <span class="lk">2 cm × 4 cm × 7 cm</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+</section>
+
+<section class="t2" id="bab2">
+  <div class="bab x2"><div class="k">Bagian B · Kisi no. 20–40</div><h2>Matriks</h2>
+  <p>Matriks = angka-angka yang disusun dalam baris dan kolom. Kuncinya cuma 4 skill: <b>baca elemen</b>, <b>kali baris × kolom</b>, <b>determinan</b>, <b>invers</b>. Semua soal lain gabungan dari 4 ini.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">🔢</span>Mulai dari nol: matriks itu apa?</div><p>Bayangin <span class="kk k1">tabel nilai</span> di rapor: baris = nama siswa, kolom = mapel. Kalau tabelnya diambil angkanya aja dan dikasih kurung siku, itulah <b>matriks</b>.</p>
+<p><span class="kk k2">Baris</span> = mendatar (kayak baris tempat duduk di kelas). <span class="kk k3">Kolom</span> = tegak (kayak kolom/tiang). Urutannya <b>selalu baris dulu, baru kolom</b>.</p></div>
+
+  <h3 id="s2-1"><span class="no">2.1</span> Ordo, elemen & jenis matriks</h3>
+  <figure class=""><svg viewBox="0 0 600 200" class="fig bio" role="img" aria-label="Anatomi matriks"><rect x="150" y="40" width="52" height="40" class="cel"/><text x="176.0" y="66.0" text-anchor="middle" class="lb bd">2</text><rect x="202" y="40" width="52" height="40" class="cel"/><text x="228.0" y="66.0" text-anchor="middle" class="lb bd">−1</text><rect x="254" y="40" width="52" height="40" class="cel-k"/><text x="280.0" y="66.0" text-anchor="middle" class="lb bd">4</text><rect x="306" y="40" width="52" height="40" class="cel"/><text x="332.0" y="66.0" text-anchor="middle" class="lb bd">0</text><rect x="150" y="80" width="52" height="40" class="cel-b"/><text x="176.0" y="106.0" text-anchor="middle" class="lb bd">3</text><rect x="202" y="80" width="52" height="40" class="cel-b"/><text x="228.0" y="106.0" text-anchor="middle" class="lb bd">0</text><rect x="254" y="80" width="52" height="40" class="cel-x"/><text x="280.0" y="106.0" text-anchor="middle" class="lb bd">−5</text><rect x="306" y="80" width="52" height="40" class="cel-b"/><text x="332.0" y="106.0" text-anchor="middle" class="lb bd">7</text><rect x="150" y="120" width="52" height="40" class="cel"/><text x="176.0" y="146.0" text-anchor="middle" class="lb bd">1</text><rect x="202" y="120" width="52" height="40" class="cel"/><text x="228.0" y="146.0" text-anchor="middle" class="lb bd">6</text><rect x="254" y="120" width="52" height="40" class="cel-k"/><text x="280.0" y="146.0" text-anchor="middle" class="lb bd">2</text><rect x="306" y="120" width="52" height="40" class="cel"/><text x="332.0" y="146.0" text-anchor="middle" class="lb bd">8</text><path d="M156,36 L146,36 L146,164 L156,164" class="kurung"/><path d="M352,36 L362,36 L362,164 L352,164" class="kurung"/><text x="120" y="106" text-anchor="end" class="lb bd c1">baris 2 →</text><text x="280" y="28" text-anchor="middle" class="lb bd c3">kolom 3 ↓</text><line x1="302" y1="116" x2="420" y2="180" class="ld"/><circle cx="302" cy="116" r="2.2" class="ldd"/><text x="424" y="184" text-anchor="start" class="lb bd c5">a₂₃ = −5 (baris 2, kolom 3)</text><text x="254" y="190" text-anchor="middle" class="lb sm">ordo 3 × 4 (3 baris, 4 kolom)</text></svg><figcaption>Gambar 2.1 · Elemen <b>a<sub>ij</sub></b>: <b>i = baris</b> (mendatar), <b>j = kolom</b> (tegak). Ordo ditulis <b>baris × kolom</b>.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 Baris dulu, baru kolom: "BaKo"</div><p><b>Ba</b>ris → <b>Ko</b>lom, kayak <b>BAKsO</b>: "Ba" duluan. Berlaku buat ordo (3 × 4 = 3 baris, 4 kolom) dan elemen (a₂₃ = baris 2, kolom 3).</p></div>
+  <div class="jgrid"><div class="jc"><div class="jm"><span class="mx "><span><i>2</i><i>1</i></span><span><i>5</i><i>3</i></span></span></div><b>Persegi</b><small>baris = kolom</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>4</i><i>0</i><i>0</i></span><span><i>0</i><i>−1</i><i>0</i></span><span><i>0</i><i>0</i><i>7</i></span></span></div><b>Diagonal</b><small>selain diagonal utama = 0</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>1</i><i>0</i></span><span><i>0</i><i>1</i></span></span></div><b>Identitas (I)</b><small>diagonal 1, sisanya 0</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>0</i><i>0</i></span><span><i>0</i><i>0</i></span></span></div><b>Nol (O)</b><small>semua 0</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>3</i><i>5</i><i>1</i></span><span><i>0</i><i>2</i><i>4</i></span><span><i>0</i><i>0</i><i>6</i></span></span></div><b>Segitiga atas</b><small>di bawah diagonal = 0</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>5</i><i>0</i></span><span><i>0</i><i>5</i></span></span></div><b>Skalar</b><small>diagonal angkanya sama</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>1</i><i>7</i></span><span><i>7</i><i>2</i></span></span></div><b>Simetris</b><small>A = Aᵀ (cermin di diagonal)</small></div><div class="jc"><div class="jm"><span class="mx "><span><i>2</i><i>−1</i><i>3</i></span></span> <span class="mx "><span><i>4</i></span><span><i>0</i></span></span></div><b>Baris / kolom</b><small>cuma 1 baris / 1 kolom</small></div></div>
+  <div class="box tip"><span class="lbl">Kisi 20: kenali matriks diagonal</span><p>Lihat elemen yang <b>bukan</b> di diagonal utama (↘). Kalau semuanya <b>0</b> → diagonal. Kalau diagonalnya semua <b>1</b> → identitas. Kalau diagonalnya angka sama → skalar.</p></div>
+  <div class="soal sb2" id="c19" data-max="4" data-k="[&quot;&quot;, &quot;Cari tiap elemen: angka pertama = baris, kedua = kolom&quot;, &quot;Masukkan ke soal&quot;, &quot;Hitung&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 19 · kisi 21</span><span class="sjud">Operasi elemen matriks</span></div>
+  <div class="soalq">Diketahui A = <span class="mx "><span><i>2</i><i>−1</i><i>4</i></span><span><i>3</i><i>0</i><i>−5</i></span><span><i>1</i><i>6</i><i>2</i></span></span>. Nilai a₁₂ + 2a₂₃ − a₃₁·a₃₃ = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">a₁₂ → baris 1, kolom 2 = <span class="mk">−1</span></div><div class="ln">a₂₃ → baris 2, kolom 3 = <span class="mk">−5</span></div><div class="ln">a₃₁ = <span class="mk">1</span> , a₃₃ = <span class="mk">2</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">(−1) + 2(−5) − (1)(2)</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">= −1 − 10 − 2</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">−13</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-2"><span class="no">2.2</span> Transpose & kesamaan matriks</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🔄</span>Transpose (Aᵀ)</div><p><span class="kk k1">Baris jadi kolom</span>: baris 1 ditulis tegak jadi kolom 1, baris 2 jadi kolom 2, dst. Ordo m × n berubah jadi n × m. Dua matriks <span class="kk k2">sama</span> kalau ordonya sama dan <b>tiap elemen yang posisinya sama juga sama</b>.</p></div>
+  <div class="soal sb2" id="c20" data-max="3" data-k="[&quot;&quot;, &quot;Transpose: baris jadi kolom (baris 1 A jadi kolom 1)&quot;, &quot;Samakan elemen yang posisinya sama&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 20 · kisi 22</span><span class="sjud">Persamaan dengan transpose</span></div>
+  <div class="soalq">Diketahui A = <span class="mx "><span><i>2x</i><i>3</i></span><span><i>y − 1</i><i>4</i></span></span> dan B = <span class="mx "><span><i>6</i><i>5</i></span><span><i>3</i><i>4</i></span></span>. Jika Aᵀ = B, nilai x + y = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Aᵀ = <span class="mx "><span><i>2x</i><i>y − 1</i></span><span><i>3</i><i>4</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="mx "><span><i>2x</i><i>y − 1</i></span><span><i>3</i><i>4</i></span></span> = <span class="mx "><span><i>6</i><i>5</i></span><span><i>3</i><i>4</i></span></span></div><div class="ln">2x = 6 → <span class="mk">x = 3</span></div><div class="ln">y − 1 = 5 → <span class="mk">y = 6</span></div></div><div class="jawab2" data-s="3">Jawab: <span class="lk">x + y = 9</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-3"><span class="no">2.3</span> Operasi matriks</h3>
+  <div class="jelas"><div class="jj"><span class="ji">➕</span>Tambah, kali skalar, kali matriks</div><ul><li><span class="kk k1">Tambah / kurang</span>: ordo harus <b>sama</b>, jumlahkan elemen yang posisinya sama</li>
+<li><span class="kk k4">Kali skalar</span> (angka × matriks): <b>semua</b> elemen dikali angka itu</li>
+<li><span class="kk k2">Kali matriks</span>: baris × kolom (lihat tombol tahapan di bawah). <b>AB ≠ BA</b> pada umumnya, jadi urutan penting!</li></ul></div>
+  <figure class=""><svg viewBox="0 0 460 176" class="fig bio" role="img" aria-label="Syarat ordo perkalian matriks"><text x="60" y="60" text-anchor="middle" class="lb bd big2">A</text><text x="200" y="60" text-anchor="middle" class="lb bd big2">B</text><text x="370" y="60" text-anchor="middle" class="lb bd big2">AB</text><rect x="20" y="76" width="80" height="40" rx="10" class="bx-p"/><text x="60" y="102" text-anchor="middle" class="lb bd big2">2 × <tspan class="c5">3</tspan></text><text x="130" y="102" text-anchor="middle" class="lb bd big2">·</text><rect x="160" y="76" width="80" height="40" rx="10" class="bx-b"/><text x="200" y="102" text-anchor="middle" class="lb bd big2"><tspan class="c5">3</tspan> × 4</text><text x="280" y="102" text-anchor="middle" class="lb bd big2">=</text><rect x="320" y="76" width="100" height="40" rx="10" class="bx-s"/><text x="370" y="102" text-anchor="middle" class="lb bd big2">2 × 4</text><path d="M84,122 C100,150 160,150 176,122" class="dalam"/><text x="130" y="166" text-anchor="middle" class="lb sm bd c5">DALAM harus sama</text><path d="M44,72 C60,20 340,10 350,72" class="luar"/><path d="M218,72 C240,40 370,36 392,72" class="luar"/><text x="300" y="20" text-anchor="middle" class="lb sm bd c1">LUAR jadi ordo hasil</text></svg><figcaption>Gambar 2.2 · Syarat perkalian. Kalau angka dalamnya beda → <b>nggak bisa dikali</b>. Penjumlahan beda lagi: ordonya harus <b>sama persis</b>.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 Syarat kali</div><p><b>"Dalam sama, luar jadi hasil."</b> (2×<b>3</b>)(<b>3</b>×4): dalamnya 3 = 3 ✓ → hasil 2×4.</p></div>
+  <div class="tahap sb2" id="stepBK" data-n="4"><div class="stab"><span class="sbab">✋ Perkalian matriks: baris × kolom</span><span class="tcount">1 / 4</span></div><div class="tpanel" data-i="0"><div class="tjudul"><span class="tno">1</span>Elemen baris 1 kolom 1</div><svg viewBox="0 0 460 176" class="fig bio" role="img" aria-label="baris kali kolom"><rect x="40" y="30" width="44" height="40" class="cel-b"/><text x="62.0" y="56.0" text-anchor="middle" class="lb bd">1</text><rect x="84" y="30" width="44" height="40" class="cel-b"/><text x="106.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="40" y="70" width="44" height="40" class="cel"/><text x="62.0" y="96.0" text-anchor="middle" class="lb bd">3</text><rect x="84" y="70" width="44" height="40" class="cel"/><text x="106.0" y="96.0" text-anchor="middle" class="lb bd">−1</text><path d="M46,26 L36,26 L36,114 L46,114" class="kurung"/><path d="M122,26 L132,26 L132,114 L122,114" class="kurung"/><text x="150" y="80" text-anchor="middle" class="lb bd big2">×</text><rect x="180" y="30" width="44" height="40" class="cel-k"/><text x="202.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="224" y="30" width="44" height="40" class="cel"/><text x="246.0" y="56.0" text-anchor="middle" class="lb bd">0</text><rect x="180" y="70" width="44" height="40" class="cel-k"/><text x="202.0" y="96.0" text-anchor="middle" class="lb bd">1</text><rect x="224" y="70" width="44" height="40" class="cel"/><text x="246.0" y="96.0" text-anchor="middle" class="lb bd">4</text><path d="M186,26 L176,26 L176,114 L186,114" class="kurung"/><path d="M262,26 L272,26 L272,114 L262,114" class="kurung"/><text x="290" y="80" text-anchor="middle" class="lb bd big2">=</text><rect x="320" y="30" width="52" height="40" class="cel-x"/><text x="346.0" y="56.0" text-anchor="middle" class="lb bd">4</text><rect x="372" y="30" width="52" height="40" class="cel"/><text x="398.0" y="56.0" text-anchor="middle" class="lb bd"></text><rect x="320" y="70" width="52" height="40" class="cel"/><text x="346.0" y="96.0" text-anchor="middle" class="lb bd"></text><rect x="372" y="70" width="52" height="40" class="cel"/><text x="398.0" y="96.0" text-anchor="middle" class="lb bd"></text><path d="M326,26 L316,26 L316,114 L326,114" class="kurung"/><path d="M418,26 L428,26 L428,114 L418,114" class="kurung"/><text x="230" y="140" text-anchor="middle" class="lb bd">baris 1 A × kolom 1 B</text><text x="230" y="164" text-anchor="middle" class="lb">1·2 + 2·1 = 4</text></svg><p class="tcap"><b>Baris 1</b> A "jalan" mendatar, <b>kolom 1</b> B "jalan" ke bawah. Kalikan yang berpasangan, lalu <b>jumlahkan</b>.</p></div><div class="tpanel" data-i="1"><div class="tjudul"><span class="tno">2</span>Elemen baris 1 kolom 2</div><svg viewBox="0 0 460 176" class="fig bio" role="img" aria-label="baris kali kolom"><rect x="40" y="30" width="44" height="40" class="cel-b"/><text x="62.0" y="56.0" text-anchor="middle" class="lb bd">1</text><rect x="84" y="30" width="44" height="40" class="cel-b"/><text x="106.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="40" y="70" width="44" height="40" class="cel"/><text x="62.0" y="96.0" text-anchor="middle" class="lb bd">3</text><rect x="84" y="70" width="44" height="40" class="cel"/><text x="106.0" y="96.0" text-anchor="middle" class="lb bd">−1</text><path d="M46,26 L36,26 L36,114 L46,114" class="kurung"/><path d="M122,26 L132,26 L132,114 L122,114" class="kurung"/><text x="150" y="80" text-anchor="middle" class="lb bd big2">×</text><rect x="180" y="30" width="44" height="40" class="cel"/><text x="202.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="224" y="30" width="44" height="40" class="cel-k"/><text x="246.0" y="56.0" text-anchor="middle" class="lb bd">0</text><rect x="180" y="70" width="44" height="40" class="cel"/><text x="202.0" y="96.0" text-anchor="middle" class="lb bd">1</text><rect x="224" y="70" width="44" height="40" class="cel-k"/><text x="246.0" y="96.0" text-anchor="middle" class="lb bd">4</text><path d="M186,26 L176,26 L176,114 L186,114" class="kurung"/><path d="M262,26 L272,26 L272,114 L262,114" class="kurung"/><text x="290" y="80" text-anchor="middle" class="lb bd big2">=</text><rect x="320" y="30" width="52" height="40" class="cel"/><text x="346.0" y="56.0" text-anchor="middle" class="lb bd">4</text><rect x="372" y="30" width="52" height="40" class="cel-x"/><text x="398.0" y="56.0" text-anchor="middle" class="lb bd">8</text><rect x="320" y="70" width="52" height="40" class="cel"/><text x="346.0" y="96.0" text-anchor="middle" class="lb bd"></text><rect x="372" y="70" width="52" height="40" class="cel"/><text x="398.0" y="96.0" text-anchor="middle" class="lb bd"></text><path d="M326,26 L316,26 L316,114 L326,114" class="kurung"/><path d="M418,26 L428,26 L428,114 L418,114" class="kurung"/><text x="230" y="140" text-anchor="middle" class="lb bd">baris 1 A × kolom 2 B</text><text x="230" y="164" text-anchor="middle" class="lb">1·0 + 2·4 = 8</text></svg><p class="tcap">Masih <b>baris 1</b> A, sekarang pasangkan dengan <b>kolom 2</b> B.</p></div><div class="tpanel" data-i="2"><div class="tjudul"><span class="tno">3</span>Elemen baris 2 kolom 1</div><svg viewBox="0 0 460 176" class="fig bio" role="img" aria-label="baris kali kolom"><rect x="40" y="30" width="44" height="40" class="cel"/><text x="62.0" y="56.0" text-anchor="middle" class="lb bd">1</text><rect x="84" y="30" width="44" height="40" class="cel"/><text x="106.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="40" y="70" width="44" height="40" class="cel-b"/><text x="62.0" y="96.0" text-anchor="middle" class="lb bd">3</text><rect x="84" y="70" width="44" height="40" class="cel-b"/><text x="106.0" y="96.0" text-anchor="middle" class="lb bd">−1</text><path d="M46,26 L36,26 L36,114 L46,114" class="kurung"/><path d="M122,26 L132,26 L132,114 L122,114" class="kurung"/><text x="150" y="80" text-anchor="middle" class="lb bd big2">×</text><rect x="180" y="30" width="44" height="40" class="cel-k"/><text x="202.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="224" y="30" width="44" height="40" class="cel"/><text x="246.0" y="56.0" text-anchor="middle" class="lb bd">0</text><rect x="180" y="70" width="44" height="40" class="cel-k"/><text x="202.0" y="96.0" text-anchor="middle" class="lb bd">1</text><rect x="224" y="70" width="44" height="40" class="cel"/><text x="246.0" y="96.0" text-anchor="middle" class="lb bd">4</text><path d="M186,26 L176,26 L176,114 L186,114" class="kurung"/><path d="M262,26 L272,26 L272,114 L262,114" class="kurung"/><text x="290" y="80" text-anchor="middle" class="lb bd big2">=</text><rect x="320" y="30" width="52" height="40" class="cel"/><text x="346.0" y="56.0" text-anchor="middle" class="lb bd">4</text><rect x="372" y="30" width="52" height="40" class="cel"/><text x="398.0" y="56.0" text-anchor="middle" class="lb bd">8</text><rect x="320" y="70" width="52" height="40" class="cel-x"/><text x="346.0" y="96.0" text-anchor="middle" class="lb bd">5</text><rect x="372" y="70" width="52" height="40" class="cel"/><text x="398.0" y="96.0" text-anchor="middle" class="lb bd"></text><path d="M326,26 L316,26 L316,114 L326,114" class="kurung"/><path d="M418,26 L428,26 L428,114 L418,114" class="kurung"/><text x="230" y="140" text-anchor="middle" class="lb bd">baris 2 A × kolom 1 B</text><text x="230" y="164" text-anchor="middle" class="lb">3·2 + (−1)·1 = 5</text></svg><p class="tcap">Pindah ke <b>baris 2</b> A, mulai lagi dari <b>kolom 1</b> B.</p></div><div class="tpanel" data-i="3"><div class="tjudul"><span class="tno">4</span>Elemen baris 2 kolom 2</div><svg viewBox="0 0 460 176" class="fig bio" role="img" aria-label="baris kali kolom"><rect x="40" y="30" width="44" height="40" class="cel"/><text x="62.0" y="56.0" text-anchor="middle" class="lb bd">1</text><rect x="84" y="30" width="44" height="40" class="cel"/><text x="106.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="40" y="70" width="44" height="40" class="cel-b"/><text x="62.0" y="96.0" text-anchor="middle" class="lb bd">3</text><rect x="84" y="70" width="44" height="40" class="cel-b"/><text x="106.0" y="96.0" text-anchor="middle" class="lb bd">−1</text><path d="M46,26 L36,26 L36,114 L46,114" class="kurung"/><path d="M122,26 L132,26 L132,114 L122,114" class="kurung"/><text x="150" y="80" text-anchor="middle" class="lb bd big2">×</text><rect x="180" y="30" width="44" height="40" class="cel"/><text x="202.0" y="56.0" text-anchor="middle" class="lb bd">2</text><rect x="224" y="30" width="44" height="40" class="cel-k"/><text x="246.0" y="56.0" text-anchor="middle" class="lb bd">0</text><rect x="180" y="70" width="44" height="40" class="cel"/><text x="202.0" y="96.0" text-anchor="middle" class="lb bd">1</text><rect x="224" y="70" width="44" height="40" class="cel-k"/><text x="246.0" y="96.0" text-anchor="middle" class="lb bd">4</text><path d="M186,26 L176,26 L176,114 L186,114" class="kurung"/><path d="M262,26 L272,26 L272,114 L262,114" class="kurung"/><text x="290" y="80" text-anchor="middle" class="lb bd big2">=</text><rect x="320" y="30" width="52" height="40" class="cel"/><text x="346.0" y="56.0" text-anchor="middle" class="lb bd">4</text><rect x="372" y="30" width="52" height="40" class="cel"/><text x="398.0" y="56.0" text-anchor="middle" class="lb bd">8</text><rect x="320" y="70" width="52" height="40" class="cel"/><text x="346.0" y="96.0" text-anchor="middle" class="lb bd">5</text><rect x="372" y="70" width="52" height="40" class="cel-x"/><text x="398.0" y="96.0" text-anchor="middle" class="lb bd">−4</text><path d="M326,26 L316,26 L316,114 L326,114" class="kurung"/><path d="M418,26 L428,26 L428,114 L418,114" class="kurung"/><text x="230" y="140" text-anchor="middle" class="lb bd">baris 2 A × kolom 2 B</text><text x="230" y="164" text-anchor="middle" class="lb">3·0 + (−1)·4 = −4</text></svg><p class="tcap"><b>Baris 2</b> × <b>kolom 2</b>. Selesai, hasilnya matriks 2 × 2.</p></div><div class="kontrol"><button type="button" class="kbtn tprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama tnext">Berikutnya →</button></div></div>
+  <div class="soal sb2" id="c21" data-max="4" data-k="[&quot;&quot;, &quot;Cek ordo: (2×2)(2×2) → dalam sama ✓, hasil 2×2&quot;, &quot;Baris 1 × tiap kolom&quot;, &quot;Baris 2 × tiap kolom&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 21 · kisi 23</span><span class="sjud">Perkalian matriks</span></div>
+  <div class="soalq"><span class="mx "><span><i>1</i><i>2</i></span><span><i>3</i><i>−1</i></span></span> · <span class="mx "><span><i>2</i><i>0</i></span><span><i>1</i><i>4</i></span></span> = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">(2 × <span class="st">2</span>)(<span class="st">2</span> × 2) → 2 × 2</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">1·2 + 2·1 = <span class="mk">4</span></div><div class="ln">1·0 + 2·4 = <span class="mk">8</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">3·2 + (−1)·1 = <span class="mk">5</span></div><div class="ln">3·0 + (−1)·4 = <span class="mk">−4</span></div></div><div class="jawab2" data-s="4">Jawab: <span class="mx "><span><i>4</i><i>8</i></span><span><i>5</i><i>−4</i></span></span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c22" data-max="4" data-k="[&quot;&quot;, &quot;Baris 2 × kolom = total Budi&quot;, &quot;Selesaikan&quot;, &quot;Baris 1 × kolom = total Ani&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 22 · kisi 28</span><span class="sjud">Matriks kontekstual</span></div>
+  <div class="soalq">Ani membeli 3 pensil dan 2 buku, Budi membeli 2 pensil dan 5 buku. Harga pensil Rp2.000 dan harga buku p rupiah. Ditulis <span class="mx "><span><i>3</i><i>2</i></span><span><i>2</i><i>5</i></span></span><span class="mx "><span><i>2.000</i></span><span><i>p</i></span></span> = <span class="mx "><span><i>x</i></span><span><i>29.000</i></span></span>. Tentukan p dan x.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">2·2.000 + 5p = 29.000</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">4.000 + 5p = 29.000 → 5p = 25.000 → <span class="mk">p = 5.000</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">x = 3·2.000 + 2·5.000 = 6.000 + 10.000</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">p = 5.000</span>, <span class="lk">x = 16.000</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-4"><span class="no">2.4</span> Determinan, minor & kofaktor</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🎯</span>Determinan itu apa?</div><p><span class="kk k1">Determinan</span> = <b>satu angka</b> yang dihitung dari matriks persegi. Gunanya: ngecek matriks punya invers atau nggak (det ≠ 0), dan buat cari invers & selesaikan SPL. Ditulis det A atau |A| (kurung lurus).</p></div>
+  <figure class=""><svg viewBox="0 0 460 140" class="fig bio" role="img" aria-label="Determinan matriks 2x2"><rect x="60" y="30" width="50" height="44" class="cel-g"/><text x="85.0" y="58.0" text-anchor="middle" class="lb bd">a</text><rect x="110" y="30" width="50" height="44" class="cel-r"/><text x="135.0" y="58.0" text-anchor="middle" class="lb bd">b</text><rect x="60" y="74" width="50" height="44" class="cel-r"/><text x="85.0" y="102.0" text-anchor="middle" class="lb bd">c</text><rect x="110" y="74" width="50" height="44" class="cel-g"/><text x="135.0" y="102.0" text-anchor="middle" class="lb bd">d</text><path d="M66,26 L56,26 L56,122 L66,122" class="kurung"/><path d="M154,26 L164,26 L164,122 L154,122" class="kurung"/><text x="230" y="64" class="lb bd big2 c2">a·d</text><text x="298" y="64" class="lb bd big2">−</text><text x="320" y="64" class="lb bd big2 c5">b·c</text><text x="230" y="100" class="lb sm">hijau (diagonal utama ↘) dikurangi</text><text x="230" y="118" class="lb sm">merah (diagonal samping ↙)</text></svg><figcaption>Gambar 2.3 · Determinan 2 × 2: <b>det A = ad − bc</b>.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 Determinan 2 × 2</div><p><b>"Utama dikurang samping"</b>: kali diagonal yang turun ↘ dikurangi kali diagonal yang naik ↙.</p></div>
+  <div class="soal sb2" id="c23" data-max="4" data-k="[&quot;&quot;, &quot;Kali diagonal utama ↘&quot;, &quot;Kali diagonal samping ↙&quot;, &quot;Utama − samping&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 23 · kisi 24</span><span class="sjud">Determinan 2 × 2</span></div>
+  <div class="soalq">Determinan <span class="mx "><span><i>5</i><i>3</i></span><span><i>4</i><i>2</i></span></span> adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">5 · 2 = <span class="mk">10</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">3 · 4 = <span class="mk">12</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">10 − 12</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">−2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <figure class=""><svg viewBox="0 0 500 210" class="fig bio" role="img" aria-label="Minor dan kofaktor"><rect x="60" y="30" width="50" height="44" class="cel"/><text x="85.0" y="58.0" text-anchor="middle" class="lb bd">2</text><rect x="110" y="30" width="50" height="44" class="cel"/><text x="135.0" y="58.0" text-anchor="middle" class="lb bd">1</text><rect x="160" y="30" width="50" height="44" class="cel-off"/><text x="185.0" y="58.0" text-anchor="middle" class="lb bd">3</text><rect x="60" y="74" width="50" height="44" class="cel-off"/><text x="85.0" y="102.0" text-anchor="middle" class="lb bd">0</text><rect x="110" y="74" width="50" height="44" class="cel-off"/><text x="135.0" y="102.0" text-anchor="middle" class="lb bd">4</text><rect x="160" y="74" width="50" height="44" class="cel-off"/><text x="185.0" y="102.0" text-anchor="middle" class="lb bd">−1</text><rect x="60" y="118" width="50" height="44" class="cel"/><text x="85.0" y="146.0" text-anchor="middle" class="lb bd">5</text><rect x="110" y="118" width="50" height="44" class="cel"/><text x="135.0" y="146.0" text-anchor="middle" class="lb bd">−2</text><rect x="160" y="118" width="50" height="44" class="cel-off"/><text x="185.0" y="146.0" text-anchor="middle" class="lb bd">6</text><path d="M66,26 L56,26 L56,166 L66,166" class="kurung"/><path d="M204,26 L214,26 L214,166 L204,166" class="kurung"/><line x1="50" y1="96" x2="220" y2="96" class="coret"/><line x1="185" y1="22" x2="185" y2="170" class="coret"/><text x="250" y="70" class="lb bd">M₂₃ = tutup baris 2 & kolom 3</text><text x="250" y="96" class="lb">sisa: | 2  1 ; 5  −2 |</text><text x="250" y="122" class="lb">= 2(−2) − 1·5 = −9</text><rect x="300" y="140" width="26" height="22" class="cel"/><text x="313.0" y="157.0" text-anchor="middle" class="lb bd">+</text><rect x="326" y="140" width="26" height="22" class="cel"/><text x="339.0" y="157.0" text-anchor="middle" class="lb bd">−</text><rect x="352" y="140" width="26" height="22" class="cel"/><text x="365.0" y="157.0" text-anchor="middle" class="lb bd">+</text><rect x="300" y="162" width="26" height="22" class="cel"/><text x="313.0" y="179.0" text-anchor="middle" class="lb bd">−</text><rect x="326" y="162" width="26" height="22" class="cel"/><text x="339.0" y="179.0" text-anchor="middle" class="lb bd">+</text><rect x="352" y="162" width="26" height="22" class="cel"/><text x="365.0" y="179.0" text-anchor="middle" class="lb bd">−</text><rect x="300" y="184" width="26" height="22" class="cel"/><text x="313.0" y="201.0" text-anchor="middle" class="lb bd">+</text><rect x="326" y="184" width="26" height="22" class="cel"/><text x="339.0" y="201.0" text-anchor="middle" class="lb bd">−</text><rect x="352" y="184" width="26" height="22" class="cel"/><text x="365.0" y="201.0" text-anchor="middle" class="lb bd">+</text><path d="M306,136 L296,136 L296,210 L306,210" class="kurung"/><path d="M372,136 L382,136 L382,210 L372,210" class="kurung"/><text x="390" y="160" class="lb sm">tanda kofaktor</text><text x="390" y="176" class="lb sm">(papan catur)</text></svg><figcaption>Gambar 2.5 · <b>Minor M<sub>ij</sub></b> = determinan setelah baris i dan kolom j ditutup. <b>Kofaktor C<sub>ij</sub></b> = minor dikasih tanda papan catur (+ − +).</figcaption></figure>
+  <div class="soal sb2" id="c24" data-max="3" data-k="[&quot;&quot;, &quot;Tutup baris 2 dan kolom 3&quot;, &quot;Hitung determinan sisanya&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 24 · kisi 39</span><span class="sjud">Minor</span></div>
+  <div class="soalq">Diketahui A = <span class="mx "><span><i>2</i><i>1</i><i>3</i></span><span><i>0</i><i>4</i><i>−1</i></span><span><i>5</i><i>−2</i><i>6</i></span></span>. Minor M₂₃ = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">yang tersisa:</div><div class="ln"><span class="mx det "><span><i>2</i><i>1</i></span><span><i>5</i><i>−2</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">2·(−2) − 1·5 = −4 − 5</div></div><div class="jawab2" data-s="3">Jawab: <span class="lk">M₂₃ = −9</span> (kofaktor C₂₃ = (−1)²⁺³·(−9) = 9)</div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <figure class=""><svg viewBox="0 0 460 240" class="fig bio" role="img" aria-label="Aturan Sarrus determinan 3x3"><rect x="60" y="40" width="56" height="46" class="cel"/><text x="88" y="70" text-anchor="middle" class="lb bd big2">a</text><rect x="116" y="40" width="56" height="46" class="cel"/><text x="144" y="70" text-anchor="middle" class="lb bd big2">b</text><rect x="172" y="40" width="56" height="46" class="cel"/><text x="200" y="70" text-anchor="middle" class="lb bd big2">c</text><rect x="228" y="40" width="56" height="46" class="cel-copy"/><text x="256" y="70" text-anchor="middle" class="lb bd big2">a</text><rect x="284" y="40" width="56" height="46" class="cel-copy"/><text x="312" y="70" text-anchor="middle" class="lb bd big2">b</text><rect x="60" y="86" width="56" height="46" class="cel"/><text x="88" y="116" text-anchor="middle" class="lb bd big2">d</text><rect x="116" y="86" width="56" height="46" class="cel"/><text x="144" y="116" text-anchor="middle" class="lb bd big2">e</text><rect x="172" y="86" width="56" height="46" class="cel"/><text x="200" y="116" text-anchor="middle" class="lb bd big2">f</text><rect x="228" y="86" width="56" height="46" class="cel-copy"/><text x="256" y="116" text-anchor="middle" class="lb bd big2">d</text><rect x="284" y="86" width="56" height="46" class="cel-copy"/><text x="312" y="116" text-anchor="middle" class="lb bd big2">e</text><rect x="60" y="132" width="56" height="46" class="cel"/><text x="88" y="162" text-anchor="middle" class="lb bd big2">g</text><rect x="116" y="132" width="56" height="46" class="cel"/><text x="144" y="162" text-anchor="middle" class="lb bd big2">h</text><rect x="172" y="132" width="56" height="46" class="cel"/><text x="200" y="162" text-anchor="middle" class="lb bd big2">i</text><rect x="228" y="132" width="56" height="46" class="cel-copy"/><text x="256" y="162" text-anchor="middle" class="lb bd big2">g</text><rect x="284" y="132" width="56" height="46" class="cel-copy"/><text x="312" y="162" text-anchor="middle" class="lb bd big2">h</text><line x1="70" y1="48" x2="190" y2="172" class="diag-p"/><line x1="190" y1="48" x2="70" y2="172" class="diag-m"/><line x1="126" y1="48" x2="246" y2="172" class="diag-p"/><line x1="246" y1="48" x2="126" y2="172" class="diag-m"/><line x1="182" y1="48" x2="302" y2="172" class="diag-p"/><line x1="302" y1="48" x2="182" y2="172" class="diag-m"/><text x="368" y="30" text-anchor="middle" class="lb sm">salin 2 kolom pertama</text><text x="230" y="208" text-anchor="middle" class="lb bd"><tspan class="c2">(aei + bfg + cdh)</tspan> − <tspan class="c5">(ceg + afh + bdi)</tspan></text><text x="230" y="228" text-anchor="middle" class="lb sm">hijau ↘ dijumlah · merah ↙ dikurangi</text></svg><figcaption>Gambar 2.4 · <b>Aturan Sarrus</b> untuk determinan 3 × 3.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 Sarrus</div><p><b>"Salin 2, tiga turun plus, tiga naik minus."</b> Salin 2 kolom pertama ke kanan → 3 garis ↘ dijumlah → 3 garis ↙ dikurangkan.</p></div>
+  <div class="soal sb2" id="c25" data-max="5" data-k="[&quot;&quot;, &quot;Salin 2 kolom pertama di kanan&quot;, &quot;3 diagonal ↘ (dijumlah)&quot;, &quot;3 diagonal ↙ (dikurangkan)&quot;, &quot;det = ↘ − ↙&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 25 · kisi 40</span><span class="sjud">Determinan 3 × 3 (Sarrus)</span></div>
+  <div class="soalq">Jika det <span class="mx "><span><i>x</i><i>2</i><i>1</i></span><span><i>3</i><i>1</i><i>0</i></span><span><i>2</i><i>1</i><i>1</i></span></span> = 4, nilai x = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="mx "><span><i>x</i><i>2</i><i>1</i><i>x</i><i>2</i></span><span><i>3</i><i>1</i><i>0</i><i>3</i><i>1</i></span><span><i>2</i><i>1</i><i>1</i><i>2</i><i>1</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">x·1·1 + 2·0·2 + 1·3·1 = <span class="mk">x + 3</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">1·1·2 + x·0·1 + 2·3·1 = <span class="mk">8</span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">(x + 3) − 8 = 4 → x − 5 = 4</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">x = 9</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-5"><span class="no">2.5</span> Sifat-sifat determinan</h3>
+  <div class="tbl"><table>
+    <tr><th>Sifat</th><th>Rumus</th><th>Cara ingat</th></tr>
+    <tr><td>Hasil kali</td><td>det(AB) = det A · det B</td><td>kali tetap kali</td></tr>
+    <tr><td>Transpose</td><td>det(Aᵀ) = det A</td><td>dibalik nggak ngaruh</td></tr>
+    <tr><td>Invers</td><td>det(A⁻¹) = 1 / det A</td><td>invers = kebalikan</td></tr>
+    <tr><td>Skalar</td><td>det(kA) = kⁿ · det A</td><td>n = ordo (2×2 → k², 3×3 → k³)</td></tr>
+    <tr><td>Pangkat</td><td>det(Aⁿ) = (det A)ⁿ</td><td>pangkat ikut keluar</td></tr>
+    <tr><td><b>⚠ Jumlah</b></td><td>det(A + B) <b>≠</b> det A + det B</td><td>harus dijumlah dulu, baru det</td></tr>
+  </table></div>
+  <div class="soal sb2" id="c26" data-max="4" data-k="[&quot;&quot;, &quot;Jumlahkan dulu elemen yang posisinya sama&quot;, &quot;Baru hitung determinannya&quot;, &quot;⚠ Jebakan: det(A + B) ≠ det A + det B&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 26 · kisi 27</span><span class="sjud">Determinan hasil penjumlahan</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>2</i><i>1</i></span><span><i>3</i><i>4</i></span></span>, B = <span class="mx "><span><i>1</i><i>−1</i></span><span><i>0</i><i>2</i></span></span>. det(A + B) = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">A + B = <span class="mx "><span><i>3</i><i>0</i></span><span><i>3</i><i>6</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">3·6 − 0·3 = 18</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">det A + det B = 5 + 2 = 7 ≠ 18 ✗</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">18</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c27" data-max="4" data-k="[&quot;&quot;, &quot;Pakai sifat&quot;, &quot;Hitung masing-masing&quot;, &quot;Susun persamaan&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 27 · kisi 29</span><span class="sjud">Sifat det(AB)</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>x</i><i>2</i></span><span><i>1</i><i>3</i></span></span>, B = <span class="mx "><span><i>2</i><i>1</i></span><span><i>4</i><i>5</i></span></span>. Jika det(AB) = 42, nilai x = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="rz">det(AB) = det A · det B</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">det A = 3x − 2</div><div class="ln">det B = 10 − 4 = <span class="mk">6</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">(3x − 2) · 6 = 42 → 3x − 2 = 7 → 3x = 9</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">x = 3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c28" data-max="4" data-k="[&quot;&quot;, &quot;det(kA) = kⁿ · det A, dengan n = ordo (di sini 2)&quot;, &quot;Invers → kebalikan&quot;, &quot;Gabungan → kalikan&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 28 · kisi 30, 33, 35</span><span class="sjud">Sifat-sifat determinan</span></div>
+  <div class="soalq">A dan B matriks 2 × 2 dengan det A = 3 dan det B = 6. Tentukan det(2Aᵀ), det(A⁻¹), dan det(A⁻¹B).</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">det(2Aᵀ) = 2² · det Aᵀ = 4 · 3 = <span class="mk">12</span></div><div class="ln">(det Aᵀ = det A)</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">det(A⁻¹) = 1/det A = <span class="mk">1/3</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">det(A⁻¹B) = (1/3) · 6 = <span class="mk">2</span></div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">12</span>, <span class="lk">1/3</span>, <span class="lk">2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c29" data-max="4" data-k="[&quot;&quot;, &quot;Ambil determinan kedua ruas&quot;, &quot;Hitung&quot;, &quot;Invers → kebalikan&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 29 · kisi 34</span><span class="sjud">AC = B, determinan yang melibatkan invers</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>2</i><i>1</i></span><span><i>1</i><i>1</i></span></span>, B = <span class="mx "><span><i>3</i><i>5</i></span><span><i>1</i><i>4</i></span></span>, dan AC = B. Tentukan det C dan det(C⁻¹).</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">det(AC) = det B → det A · det C = det B</div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">det A = 2 − 1 = <span class="mk">1</span></div><div class="ln">det B = 12 − 5 = <span class="mk">7</span></div><div class="ln">det C = 7 : 1 = <span class="mk">7</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">det(C⁻¹) = 1/7</div></div><div class="jawab2" data-s="4">Jawab: det C = <span class="lk">7</span>, det C⁻¹ = <span class="lk">1/7</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-6"><span class="no">2.6</span> Invers matriks</h3>
+  <div class="jelas"><div class="jj"><span class="ji">↩️</span>Invers itu apa?</div><p><span class="kk k1">Invers</span> (A⁻¹) = matriks "kebalikan": A · A⁻¹ = I (identitas), mirip 5 × ⅕ = 1. Matriks yang <span class="kk k3">det = 0</span> disebut <b>singular</b> → <b>nggak punya invers</b>.</p></div>
+  <figure class=""><svg viewBox="0 0 560 160" class="fig bio" role="img" aria-label="Rumus invers matriks 2x2"><rect x="30" y="40" width="50" height="44" class="cel"/><text x="55.0" y="68.0" text-anchor="middle" class="lb bd">a</text><rect x="80" y="40" width="50" height="44" class="cel"/><text x="105.0" y="68.0" text-anchor="middle" class="lb bd">b</text><rect x="30" y="84" width="50" height="44" class="cel"/><text x="55.0" y="112.0" text-anchor="middle" class="lb bd">c</text><rect x="80" y="84" width="50" height="44" class="cel"/><text x="105.0" y="112.0" text-anchor="middle" class="lb bd">d</text><path d="M36,36 L26,36 L26,132 L36,132" class="kurung"/><path d="M124,36 L134,36 L134,132 L124,132" class="kurung"/><text x="160" y="92" text-anchor="middle" class="lb bd big2">→</text><text x="214" y="92" text-anchor="middle" class="lb bd big2">1</text><line x1="196" y1="98" x2="232" y2="98" class="ax"/><text x="214" y="122" text-anchor="middle" class="lb bd">ad − bc</text><rect x="250" y="40" width="50" height="44" class="cel-x"/><text x="275.0" y="68.0" text-anchor="middle" class="lb bd">d</text><rect x="300" y="40" width="50" height="44" class="cel-k"/><text x="325.0" y="68.0" text-anchor="middle" class="lb bd">−b</text><rect x="250" y="84" width="50" height="44" class="cel-k"/><text x="275.0" y="112.0" text-anchor="middle" class="lb bd">−c</text><rect x="300" y="84" width="50" height="44" class="cel-x"/><text x="325.0" y="112.0" text-anchor="middle" class="lb bd">a</text><path d="M256,36 L246,36 L246,132 L256,132" class="kurung"/><path d="M344,36 L354,36 L354,132 L344,132" class="kurung"/><path d="M55,36 C80,6 110,6 104,36" class="tukar"/><text x="80" y="14" text-anchor="middle" class="lb sm bd c5">TUKAR</text><text x="420" y="74" class="lb sm bd c5">diagonal utama</text><text x="420" y="90" class="lb sm c5">ditukar</text><text x="420" y="122" class="lb sm bd c3">diagonal samping</text><text x="420" y="138" class="lb sm c3">dikasih minus</text></svg><figcaption>Gambar 2.6 · Invers 2 × 2. Kalau <b>det = 0</b> → matriksnya <b>singular</b>, nggak punya invers.</figcaption></figure>
+  <div class="hafal"><div class="hj">🧠 "Tu-Mi-Ba"</div><p><b>Tu</b>kar diagonal utama → <b>Mi</b>nus-kan diagonal samping → <b>Ba</b>gi determinan. Selalu hitung determinan <b>duluan</b>, biar ketahuan singular atau nggak.</p></div>
+  <div class="soal sb2" id="c30" data-max="4" data-k="[&quot;&quot;, &quot;Hitung determinan dulu (kalau 0 → nggak ada invers)&quot;, &quot;TUKAR diagonal utama, MINUS diagonal samping&quot;, &quot;BAGI dengan determinan&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 30 · kisi 32</span><span class="sjud">Invers 2 × 2</span></div>
+  <div class="soalq">Invers dari A = <span class="mx "><span><i>4</i><i>3</i></span><span><i>2</i><i>2</i></span></span> adalah …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">det A = 4·2 − 3·2 = <span class="mk">2</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="mx "><span><i>2</i><i>−3</i></span><span><i>−2</i><i>4</i></span></span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">A⁻¹ = ½ · <span class="mx "><span><i>2</i><i>−3</i></span><span><i>−2</i><i>4</i></span></span></div></div><div class="jawab2" data-s="4">Jawab: A⁻¹ = <span class="mx "><span><i>1</i><i>−3/2</i></span><span><i>−1</i><i>2</i></span></span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c31" data-max="4" data-k="[&quot;&quot;, &quot;Tulis invers pakai rumus&quot;, &quot;Cocokkan dengan yang diketahui&quot;, &quot;Cek skalarnya: 1/det harus = ½&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 31 · kisi 25</span><span class="sjud">Pasangan nilai dari invers</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>3</i><i>a</i></span><span><i>b</i><i>2</i></span></span> dan A⁻¹ = ½ <span class="mx "><span><i>2</i><i>−4</i></span><span><i>−1</i><i>3</i></span></span>. Pasangan (a, b) = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">A⁻¹ = (1/det A) · <span class="mx "><span><i>2</i><i>−a</i></span><span><i>−b</i><i>3</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">−a = −4 → <span class="mk">a = 4</span></div><div class="ln">−b = −1 → <span class="mk">b = 1</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">det A = 3·2 − 4·1 = 2 → 1/det = ½ ✓</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">(a, b) = (4, 1)</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="soal sb2" id="c32" data-max="4" data-k="[&quot;&quot;, &quot;Ubah ke bentuk AX = B, ambil matriks koefisiennya&quot;, &quot;\&quot;Tidak tunggal\&quot; artinya A singular&quot;, &quot;Hitung&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 32 · kisi 31</span><span class="sjud">Matriks singular dalam SPL</span></div>
+  <div class="soalq">Sistem 2x + ky = 5 dan 4x + 6y = 1 tidak punya penyelesaian tunggal. Nilai k = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">A = <span class="mx "><span><i>2</i><i>k</i></span><span><i>4</i><i>6</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">det A = 0</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">2·6 − k·4 = 0 → 12 − 4k = 0</div></div><div class="jawab2" data-s="4">Jawab: <span class="lk">k = 3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="box why"><span class="lbl">Sifat invers & transpose (kisi 36)</span><p>(AB)⁻¹ = <b>B⁻¹A⁻¹</b> (urutannya kebalik, kayak lepas sepatu: kaos kaki dipakai duluan, dilepas belakangan) · (Aᵀ)⁻¹ = (A⁻¹)ᵀ · (AB)ᵀ = BᵀAᵀ · (A⁻¹)⁻¹ = A</p></div>
+  <div class="soal sb2" id="c34" data-max="5" data-k="[&quot;&quot;, &quot;Transpose dulu&quot;, &quot;Determinan&quot;, &quot;Tukar – minus – bagi 1&quot;, &quot;Cek sifat: hasilnya = (A⁻¹)ᵀ&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 34 · kisi 36</span><span class="sjud">Invers & transpose</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>3</i><i>1</i></span><span><i>5</i><i>2</i></span></span>. Tentukan (Aᵀ)⁻¹.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">Aᵀ = <span class="mx "><span><i>3</i><i>5</i></span><span><i>1</i><i>2</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">det = 3·2 − 5·1 = <span class="mk">1</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">(Aᵀ)⁻¹ = <span class="mx "><span><i>2</i><i>−5</i></span><span><i>−1</i><i>3</i></span></span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">A⁻¹ = <span class="mx "><span><i>2</i><i>−1</i></span><span><i>−5</i><i>3</i></span></span> → transpose-nya sama ✓</div></div><div class="jawab2" data-s="5">Jawab: <span class="mx "><span><i>2</i><i>−5</i></span><span><i>−1</i><i>3</i></span></span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-7"><span class="no">2.7</span> A², identitas & kombinasi linear</h3>
+  <div class="soal sb2" id="c33" data-max="5" data-k="[&quot;&quot;, &quot;Hitung A² = A · A (baris × kolom)&quot;, &quot;Tulis ruas kanan&quot;, &quot;Samakan elemen&quot;, &quot;Jalan pintas (Cayley–Hamilton)&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 33 · kisi 26</span><span class="sjud">Kuadrat matriks & identitas</span></div>
+  <div class="soalq">A = <span class="mx "><span><i>1</i><i>2</i></span><span><i>3</i><i>4</i></span></span>. Jika A² = pA + qI, nilai p dan q = …</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">A² = <span class="mx "><span><i>1+6</i><i>2+8</i></span><span><i>3+12</i><i>6+16</i></span></span> = <span class="mx "><span><i>7</i><i>10</i></span><span><i>15</i><i>22</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">pA + qI = <span class="mx "><span><i>p + q</i><i>2p</i></span><span><i>3p</i><i>4p + q</i></span></span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">2p = 10 → <span class="mk">p = 5</span></div><div class="ln">p + q = 7 → <span class="mk">q = 2</span></div><div class="ln">cek: 4(5) + 2 = 22 ✓</div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">p = a + d = 1 + 4 = 5</div><div class="ln">q = −(ad − bc) = −(4 − 6) = 2</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">p = 5, q = 2</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+
+  <h3 id="s2-8"><span class="no">2.8</span> Persamaan matriks & SPL</h3>
+  <div class="grid2"><div class="rumus"><div class="big">AX = B → X = A⁻¹B</div><div class="cap">A di kiri X → A⁻¹ di kiri</div></div><div class="rumus"><div class="big">XA = B → X = BA⁻¹</div><div class="cap">A di kanan X → A⁻¹ di kanan</div></div></div>
+  <div class="hafal"><div class="hj">🧠 Posisi invers</div><p><b>"A nempel di mana, A⁻¹ ditaruh di situ."</b> Kalau ditaruh di sisi yang salah, hasilnya salah karena AB ≠ BA.</p></div>
+  <div class="soal sb2" id="c35" data-max="5" data-k="[&quot;&quot;, &quot;Tulis bentuk AX = B&quot;, &quot;Rumus&quot;, &quot;Invers A&quot;, &quot;Kalikan A⁻¹ dengan B&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 35 · kisi 37</span><span class="sjud">SPL dengan invers matriks</span></div>
+  <div class="soalq">Selesaikan 2x + y = 7 dan x + 3y = 11 menggunakan invers matriks.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln"><span class="mx "><span><i>2</i><i>1</i></span><span><i>1</i><i>3</i></span></span><span class="mx "><span><i>x</i></span><span><i>y</i></span></span> = <span class="mx "><span><i>7</i></span><span><i>11</i></span></span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln"><span class="rz">X = A⁻¹ B</span>  (A⁻¹ di KIRI)</div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">det = 6 − 1 = 5</div><div class="ln">A⁻¹ = ⅕ <span class="mx "><span><i>3</i><i>−1</i></span><span><i>−1</i><i>2</i></span></span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">⅕ <span class="mx "><span><i>3·7 − 1·11</i></span><span><i>−1·7 + 2·11</i></span></span> = ⅕ <span class="mx "><span><i>10</i></span><span><i>15</i></span></span> = <span class="mx "><span><i>2</i></span><span><i>3</i></span></span></div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">x = 2, y = 3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+  <div class="jelas"><div class="jj"><span class="ji">⚖️</span>Aturan Cramer & syarat solusi tunggal (kisi 38)</div><ul><li>SPL punya <span class="kk k2">solusi tunggal</span> kalau <b>D = det(matriks koefisien) ≠ 0</b></li>
+<li>Kalau <span class="kk k3">D = 0</span>: nggak punya solusi tunggal (bisa <b>nggak ada</b> solusi, atau <b>tak hingga</b> banyaknya). Cramer <b>nggak boleh</b> dipakai</li>
+<li>Cramer: <span class="kk k1">x = Dₓ / D</span>, <span class="kk k1">y = Dᵧ / D</span>. Dₓ = kolom x diganti angka hasil, Dᵧ = kolom y diganti angka hasil</li></ul></div>
+  <div class="soal sb2" id="c36" data-max="5" data-k="[&quot;&quot;, &quot;D = determinan matriks koefisien. Cek dulu: D ≠ 0 → solusi tunggal, Cramer boleh dipakai&quot;, &quot;Dₓ: kolom x diganti angka hasil (7, 11)&quot;, &quot;Dᵧ: kolom y diganti angka hasil&quot;, &quot;Bagi dengan D&quot;, &quot;Jawaban&quot;]">
+  <div class="stab"><span class="sbab">Contoh 36 · kisi 38</span><span class="sjud">Aturan Cramer</span></div>
+  <div class="soalq">Selesaikan SPL yang sama (2x + y = 7, x + 3y = 11) dengan aturan Cramer.</div>
+  <div class="kertas2"><div class="hint" data-s="0" data-only>✍ Coba kerjain dulu di kertasmu. Kalau udah, ketuk <b>Mulai</b> buat cocokin langkah demi langkah.</div><div class="blk" data-s="1"><span class="no2">1</span><div class="ln">D = <span class="mx det "><span><i>2</i><i>1</i></span><span><i>1</i><i>3</i></span></span> = 6 − 1 = <span class="mk">5</span></div></div><div class="blk" data-s="2"><span class="no2">2</span><div class="ln">Dₓ = <span class="mx det "><span><i>7</i><i>1</i></span><span><i>11</i><i>3</i></span></span> = 21 − 11 = <span class="mk">10</span></div></div><div class="blk" data-s="3"><span class="no2">3</span><div class="ln">Dᵧ = <span class="mx det "><span><i>2</i><i>7</i></span><span><i>1</i><i>11</i></span></span> = 22 − 7 = <span class="mk">15</span></div></div><div class="blk" data-s="4"><span class="no2">4</span><div class="ln">x = 10/5 = 2 , y = 15/5 = 3</div></div><div class="jawab2" data-s="5">Jawab: <span class="lk">x = 2, y = 3</span></div></div>
+  <div class="langkah"><b class="kno">Belum mulai</b> <span class="ktx"></span></div>
+  <div class="kontrol"><button type="button" class="kbtn kprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama knext">Mulai langkah 1 →</button></div>
+</div>
+</section>
+
+<section class="t3" id="rumus">
+  <div class="bab x3"><div class="k">Lembar rumus</div><h2>Semua Rumus dalam 1 Layar</h2>
+  <p>Buka ini 10 menit sebelum ujian.</p></div>
+  <div class="tbl"><table>
+    <tr><th colspan="2">Polinomial</th></tr>
+    <tr><td>Pembagian</td><td>P(x) = pembagi × H(x) + S(x), derajat S &lt; derajat pembagi</td></tr>
+    <tr><td>Teorema sisa</td><td>÷ (x − a) → sisa P(a) · ÷ (ax − b) → sisa P(b/a)</td></tr>
+    <tr><td>Teorema faktor</td><td>(x − a) faktor ⟺ P(a) = 0 ⟺ x = a akar</td></tr>
+    <tr><td>Sisa ÷ (x − a)(x − b)</td><td>S(x) = px + q, dengan P(a) = pa + q dan P(b) = pb + q</td></tr>
+    <tr><td>Vieta (kubik)</td><td>Σx = −b/a · Σx₁x₂ = c/a · x₁x₂x₃ = −d/a</td></tr>
+    <tr><td>Bentuk turunan</td><td>Σx² = (Σx)² − 2Σx₁x₂ · Σ1/x = Σx₁x₂ / x₁x₂x₃</td></tr>
+    <tr><td>Perilaku ujung</td><td>genap → searah · ganjil → beda arah · a &gt; 0 → kanan naik</td></tr>
+    <tr><th colspan="2">Matriks</th></tr>
+    <tr><td>Syarat operasi</td><td>tambah: ordo sama · kali: (m×<b>n</b>)(<b>n</b>×p) = m×p</td></tr>
+    <tr><td>det 2×2</td><td>ad − bc</td></tr>
+    <tr><td>det 3×3</td><td>Sarrus: (aei + bfg + cdh) − (ceg + afh + bdi)</td></tr>
+    <tr><td>Minor / kofaktor</td><td>Mᵢⱼ = det setelah baris i & kolom j ditutup · Cᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ</td></tr>
+    <tr><td>Sifat det</td><td>det(AB) = detA·detB · det(Aᵀ) = detA · det(A⁻¹) = 1/detA · det(kA) = kⁿ detA</td></tr>
+    <tr><td>Invers 2×2</td><td>A⁻¹ = 1/(ad − bc) · [d −b; −c a] (Tu-Mi-Ba) · det = 0 → singular</td></tr>
+    <tr><td>Sifat invers</td><td>(AB)⁻¹ = B⁻¹A⁻¹ · (Aᵀ)⁻¹ = (A⁻¹)ᵀ</td></tr>
+    <tr><td>A² = pA + qI</td><td>p = a + d · q = −(ad − bc)</td></tr>
+    <tr><td>Persamaan</td><td>AX = B → X = A⁻¹B · XA = B → X = BA⁻¹</td></tr>
+    <tr><td>Cramer</td><td>x = Dₓ/D, y = Dᵧ/D, hanya kalau D ≠ 0</td></tr>
+  </table></div>
+</section>
+<p class="foot">Disusun dari kisi-kisi ASAS Matematika Tingkat Lanjut. Ini waktunya comeback. Semangat!</p>
+</main>
+
+<script>
+(function(){try{
+var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var a=links[cur];if(a){var box=a.parentNode;var l=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'})}}
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
+}catch(e){}})();
+</script>
+<script>
+(function(){try{
+function lbl(st,en){var now=new Date(),s=new Date(st+':00+07:00'),e=new Date(en+':00+07:00');
+ if(now>=e)return['Selesai ✓','ok'];if(now>=s)return['Lagi ujian','now'];
+ var dd=function(d){return Date.UTC(+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',year:'numeric'}),+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',month:'numeric'})-1,+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',day:'numeric'}))};
+ var n=Math.round((dd(s)-dd(now))/864e5);
+ if(n<=0){var h=Math.floor((s-now)/36e5),m=Math.ceil((s-now)%36e5/6e4);if(m===60){h++;m=0}return['Hari ini · '+(h?h+' jam ':'')+(m?m+' mnt':'')+' lagi','soon']}
+ if(n===1)return['Besok','soon'];return[n+' hari lagi','']}
+function run(){[].forEach.call(document.querySelectorAll('[data-start]'),function(el){var r=lbl(el.dataset.start,el.dataset.end);
+ var t=el.classList.contains('cd')?el:el.querySelector('.cd');if(t){t.textContent=r[0];t.className='cd '+r[1]}
+ if(el.tagName==='LI'||el.dataset.mark){el.classList.toggle('isdone',r[1]==='ok')}});
+ [].forEach.call(document.querySelectorAll('.sched li'),function(li){var it=li.querySelectorAll('[data-start]');var all=it.length&&[].every.call(it,function(x){return x.classList.contains('isdone')});li.classList.toggle('done',!!all)})}
+run();setInterval(run,30000);
+}catch(e){}})();
+</script>
+<script>
+{
+const cards=[].slice.call(document.querySelectorAll('.soal'));
+cards.forEach(function(c){
+  const items=[].slice.call(c.querySelectorAll('.kertas2 [data-s]'));
+  const max=+c.dataset.max;
+  let caps=[];try{caps=JSON.parse(c.dataset.k)}catch(e){}
+  const no=c.querySelector('.kno'),tx=c.querySelector('.ktx'),prev=c.querySelector('.kprev'),next=c.querySelector('.knext');
+  const dots=[].slice.call(c.querySelectorAll('.titik i'));
+  let cur=0;
+  const show=function(){
+    items.forEach(function(el){const s=+el.dataset.s;el.classList.toggle('on',el.hasAttribute('data-only')?s===cur:s<=cur)});
+    no.textContent=cur===0?'Belum mulai':(cur===max?'Selesai ✓':'Langkah '+cur+' dari '+max);
+    tx.textContent=cur===0||cur===max?(cur===max?'Cocokin sama jawabanmu.':''):(caps[cur]||'');
+    prev.disabled=cur===0;
+    next.textContent=cur===0?'Mulai langkah 1 →':(cur===max?'Ulang dari awal ↺':'Langkah berikutnya →');
+    dots.forEach(function(d,i){d.classList.toggle('on',i<cur)});
+  };
+  prev.addEventListener('click',function(){if(cur>0){cur--;show()}});
+  next.addEventListener('click',function(){cur=cur===max?0:cur+1;show()});
+  show();
+});
+}
+</script>
+<script>
+{
+const boxes=[].slice.call(document.querySelectorAll('.tahap'));
+boxes.forEach(function(b){
+  const ps=[].slice.call(b.querySelectorAll('.tpanel'));
+  const n=ps.length;
+  const cnt=b.querySelector('.tcount'),prev=b.querySelector('.tprev'),next=b.querySelector('.tnext');
+  const dots=[].slice.call(b.querySelectorAll('.titik i'));
+  let cur=0;
+  const show=function(){
+    ps.forEach(function(p,i){p.classList.toggle('on',i===cur)});
+    cnt.textContent=(cur+1)+' / '+n;
+    prev.disabled=cur===0;
+    next.textContent=cur===n-1?'Ulang dari awal ↺':'Berikutnya →';
+    dots.forEach(function(d,i){d.classList.toggle('on',i<=cur)});
+  };
+  prev.addEventListener('click',function(){if(cur>0){cur--;show()}});
+  next.addEventListener('click',function(){cur=cur===n-1?0:cur+1;show()});
+  dots.forEach(function(d,i){d.style.cursor='pointer';d.addEventListener('click',function(){cur=i;show()})});
+  show();
+});
+}
+</script>
+</body>
+</html>
