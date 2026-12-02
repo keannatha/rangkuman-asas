@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman Pendidikan Pancasila Kelas 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Satu kolom baca, warna per bab: biru = Rotasi, hijau = Elastisitas & GHS, oranye = Fluida Statis, biru laut = Fluida Dinamis, merah muda = Kalor */
+:root{
+  --bg:#f3f5fa; --paper:#ffffff; --ink:#1a1f31; --muted:#596178; --line:#dce1ec;
+  --b1:#2c58d0; --b1s:#e5ecff;
+  --b2:#0b8a69; --b2s:#ddf4ec;
+  --b3:#d9502a; --b3s:#fde8e0;
+  --b4:#0a7ea8; --b4s:#dff2fa;
+  --b5:#c2335b; --b5s:#fde6ee;
+  --why:#7449d4; --whys:#efe8ff;
+  --trap:#b97c00; --traps:#fff3d3;
+  --tip:#13865a; --tips:#e3f6ec;
+  --font-d:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-b:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-m:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10131b; --paper:#191e2a; --ink:#e7eaf3; --muted:#a2a9bc; --line:#2b3243;
+  --b1:#86a2ff; --b1s:#1d2849; --b2:#45d3a8; --b2s:#11372d; --b3:#ff9068; --b3s:#40221a;
+  --b4:#5cc8f0; --b4s:#0f2f3d; --b5:#ff7fa3; --b5s:#3d1a27;
+  --why:#bba0ff; --whys:#29213f; --trap:#ffca52; --traps:#372c10; --tip:#5fd69c; --tips:#123425;
+  color-scheme: dark;
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:17px; line-height:1.62}
+a{color:inherit}
+main{max-width:820px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.2; text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-.01em}
+h2{font-size:clamp(25px,4.6vw,32px); font-weight:800}
+h3{font-size:22px; font-weight:800; margin-top:36px; display:flex; gap:10px; align-items:baseline}
+h3 .no{font-size:15px; padding:2px 9px; border-radius:8px; color:var(--paper); background:var(--muted); flex:none}
+h4{font-size:17px; font-weight:600; margin-top:22px}
+p{margin:12px 0}
+ul,ol{padding-left:22px; margin:10px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.lead{font-size:18px; color:var(--muted); max-width:62ch}
+
+.hero{padding:36px 0 8px}
+.hero .tag{display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 8px}
+.map a{display:block; text-decoration:none; border-radius:14px; padding:14px 16px; border:1.5px solid var(--line); background:var(--paper)}
+.map a b{display:block; font-family:var(--font-d); font-size:18px}
+.map a span{font-size:14.5px; color:var(--muted); display:block; margin-top:4px; line-height:1.45}
+.map .m1{border-top:6px solid var(--b1)} .map .m1 b{color:var(--b1)}
+.map .m2{border-top:6px solid var(--b2)} .map .m2 b{color:var(--b2)}
+.map .m3{border-top:6px solid var(--b3)} .map .m3 b{color:var(--b3)}
+.map .m4{border-top:6px solid var(--b4)} .map .m4 b{color:var(--b4)}
+.map .m5{border-top:6px solid var(--b5)} .map .m5 b{color:var(--b5)}
+.map .m6{border-top:6px solid var(--why)} .map .m6 b{color:var(--why)}
+
+.bab{margin-top:56px; padding:22px 20px; border-radius:18px; color:var(--paper)}
+.bab .k{font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.9}
+.bab h2{margin-top:4px}
+.bab p{margin:8px 0 0; opacity:.95; max-width:62ch}
+.bab.x1{background:var(--b1)} .bab.x2{background:var(--b2)} .bab.x3{background:var(--b3)} .bab.x4{background:var(--b4)} .bab.x5{background:var(--b5)}
+.bab.xr{background:var(--why)} .bab.xl{background:var(--trap)}
+.t1 h3 .no{background:var(--b1)} .t2 h3 .no{background:var(--b2)} .t3 h3 .no{background:var(--b3)} .t4 h3 .no{background:var(--b4)} .t5 h3 .no{background:var(--b5)}
+.t1 h3{color:var(--b1)} .t2 h3{color:var(--b2)} .t3 h3{color:var(--b3)} .t4 h3{color:var(--b4)} .t5 h3{color:var(--b5)}
+
+.m{font-family:var(--font-m); font-size:1.08em; white-space:nowrap}
+.m i, .big i{font-style:italic}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr>span:first-child{border-bottom:1.3px solid currentColor; padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq{white-space:nowrap}
+.sq::before{content:"√"; padding-right:.04em}
+.sq>span{display:inline-block; border-top:1.3px solid currentColor; padding:.12em .12em 0; line-height:1.15}
+.sq:has(.fr)::before{font-size:2em; line-height:0; vertical-align:-.28em; font-weight:300}
+sub,sup{font-size:.72em; line-height:0}
+
+.rumus{margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--paper); border:2px solid var(--line); overflow-x:auto}
+.rumus .big{font-family:var(--font-m); font-size:22px; text-align:center; padding:6px 0; white-space:nowrap}
+.rumus .cap{font-size:14px; color:var(--muted); text-align:center}
+.t1 .rumus{border-color:var(--b1); background:var(--b1s)}
+.t2 .rumus{border-color:var(--b2); background:var(--b2s)}
+.t3 .rumus{border-color:var(--b3); background:var(--b3s)}
+.t4 .rumus{border-color:var(--b4); background:var(--b4s)}
+.t5 .rumus{border-color:var(--b5); background:var(--b5s)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0}
+.grid2 .rumus, .grid3 .rumus{margin:0}
+.grid3 .rumus .big{font-size:19px}
+
+.box{margin:16px 0; padding:14px 16px 14px 18px; border-radius:12px; border-left:6px solid}
+.box>.lbl{display:block; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px}
+.box p:first-of-type{margin-top:4px}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+.why{background:var(--whys); border-color:var(--why)} .why>.lbl{color:var(--why)}
+.trap{background:var(--traps); border-color:var(--trap)} .trap>.lbl{color:var(--trap)}
+.tip{background:var(--tips); border-color:var(--tip)} .tip>.lbl{color:var(--tip)}
+.step{background:var(--paper); border-color:var(--muted)} .step>.lbl{color:var(--muted)}
+
+.ex{margin:18px 0; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden}
+.ex .q{padding:14px 16px; border-bottom:1.5px dashed var(--line)}
+.ex .q b.n{display:inline-block; font-family:var(--font-d); font-size:14px; padding:1px 9px; border-radius:7px; margin-right:6px; color:var(--paper)}
+.t1 .ex .q b.n{background:var(--b1)} .t2 .ex .q b.n{background:var(--b2)} .t3 .ex .q b.n{background:var(--b3)} .t4 .ex .q b.n{background:var(--b4)} .t5 .ex .q b.n{background:var(--b5)}
+.ex .a{padding:12px 16px 14px}
+.ex .a ol{margin:6px 0}
+.ans{display:inline-block; font-weight:700; padding:2px 10px; border-radius:8px; background:var(--tips); color:var(--tip); margin-top:6px}
+
+figure{margin:20px 0; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px; padding:0 4px}
+.fig text{font-family:var(--font-b); fill:var(--ink); font-size:13px}
+.fig .mt{font-family:var(--font-m); font-style:italic; font-size:15px}
+.fig .sm{font-size:11.5px}
+.fig .bd{font-weight:700}
+.fig .mu{fill:var(--muted)}
+.fig .tw{fill:var(--paper)}
+.fig .c1{fill:var(--b1)} .fig .c2{fill:var(--b2)} .fig .c3{fill:var(--b3)} .fig .c4{fill:var(--b4)} .fig .c5{fill:var(--b5)} .fig .cw{fill:var(--why)} .fig .ct{fill:var(--trap)}
+.f1{fill:var(--b1)} .f1s{fill:var(--b1s)} .f2{fill:var(--b2)} .f2s{fill:var(--b2s)} .f3{fill:var(--b3)} .f3s{fill:var(--b3s)} .f4{fill:var(--b4)} .f4s{fill:var(--b4s)} .f5{fill:var(--b5)} .f5s{fill:var(--b5s)}
+.fw{fill:var(--why)} .fws{fill:var(--whys)} .ft{fill:var(--trap)} .fts{fill:var(--traps)} .fp{fill:var(--paper)} .fi{fill:var(--ink)} .fm{fill:var(--muted)}
+.s1{stroke:var(--b1)} .s2{stroke:var(--b2)} .s3{stroke:var(--b3)} .s4{stroke:var(--b4)} .s5{stroke:var(--b5)} .sw{stroke:var(--why)} .st{stroke:var(--trap)} .si{stroke:var(--ink)} .smu{stroke:var(--muted)} .sl{stroke:var(--line)}
+.nf{fill:none} .w1{stroke-width:1.25} .w2{stroke-width:2} .w3{stroke-width:3} .w4{stroke-width:4.5} .dash{stroke-dasharray:6 5} .dot{stroke-dasharray:2 4}
+.op5{opacity:.55}
+
+.tbl{margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--paper); border-radius:12px; overflow:hidden}
+th,td{padding:8px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{font-family:var(--font-d); font-weight:600; font-size:15px}
+.t1 th{background:var(--b1s)} .t2 th{background:var(--b2s)} .t3 th{background:var(--b3s)} .t4 th{background:var(--b4s)} .t5 th{background:var(--b5s)}
+.tr th{background:var(--whys)}
+
+details{margin:8px 0; border:1.5px solid var(--line); border-radius:12px; background:var(--paper)}
+details summary{padding:12px 14px; font-weight:700; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 14px; border-top:1.5px dashed var(--line); padding-top:10px}
+.qtext{font-weight:400}
+.pill{display:inline-block; font-size:12.5px; font-weight:700; padding:1px 9px; border-radius:999px; border:1.5px solid currentColor; margin-right:6px}
+.p1{color:var(--b1)} .p2{color:var(--b2)} .p3{color:var(--b3)} .p4{color:var(--b4)} .p5{color:var(--b5)}
+.foot{margin-top:50px; font-size:14px; color:var(--muted)}
+.check li{list-style:none; position:relative; padding-left:4px}
+.check li::before{content:""; position:absolute; left:-22px; top:6px; width:14px; height:14px; border:2px solid var(--muted); border-radius:4px}
+
+
+.ex .vis{padding:10px 16px 6px; border-bottom:1.5px dashed var(--line)}
+.ex .vis svg{display:block; width:100%; height:auto}
+.igrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 6px}
+.icard{background:var(--paper); border:1.5px solid var(--t1c, var(--line)); border-radius:12px; padding:8px 10px 10px; text-align:center}
+.icard svg{display:block; width:100%; height:auto}
+.icard b{display:block; font-family:var(--font-d); font-size:14.5px; margin-top:4px; line-height:1.25}
+.icard .m{display:block; margin-top:4px; font-size:18px}
+.icard small{display:block; color:var(--muted); font-size:12.5px}
+
+.nav{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; align-items:center; scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; font-weight:700; font-size:14px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; color:var(--ink)}
+.nav a.n1{border-color:var(--b1); color:var(--b1)} .nav a.n2{border-color:var(--b2); color:var(--b2)} .nav a.n3{border-color:var(--b3); color:var(--b3)}
+.nav a.n4{border-color:var(--b4); color:var(--b4)} .nav a.n5{border-color:var(--b5); color:var(--b5)}
+.nav a.nr{border-color:var(--why); color:var(--why)} .nav a.nl{border-color:var(--trap); color:var(--trap)}
+.nav a.on{background:currentColor} .nav a.on span{color:var(--paper)}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+/* HP */
+.back{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.back a{display:inline-block;max-width:820px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--b1)}
+.tbl{overflow-x:auto}
+details summary{cursor:pointer}
+details summary::before{content:"+";display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:8px;background:var(--whys);color:var(--why)}
+details[open] summary::before{content:"−"}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.grid3,.map{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr 1fr}
+  h3{font-size:20px}
+  .rumus .big{font-size:20px}
+}
+/* cetak / PDF */
+@page{size:A4; margin:14mm 12mm}
+@media print{
+  body{font-size:14.5px}
+  main{max-width:none; padding:0}
+  .hero{padding-top:0}
+  main>section{break-before:page}
+  main>section#bab1{break-before:auto}
+  .bab{margin-top:0; break-after:avoid}
+  .rumus,.ex .q,figure,tr,.map a,.grid2,.grid3,details summary,.box{break-inside:avoid}
+  .tbl{break-inside:avoid}
+  .icard,.ex .vis{break-inside:avoid}
+  .ex .q{break-after:avoid}
+  h3,h4{break-after:avoid}
+  h3{margin-top:28px}
+}
+.cd{display:inline-flex; align-items:center; gap:5px; font-family:var(--font-b,inherit); font-size:12px; font-weight:800; letter-spacing:.02em; text-transform:none; padding:3px 10px; border-radius:999px; color:#fff; background:#e11d48; box-shadow:0 0 0 2px rgba(225,29,72,.25); white-space:nowrap; vertical-align:middle}
+.cd.soon{background:#e11d48; animation:cdp 1.6s ease-in-out infinite}
+.cd.now{background:#f59e0b; color:#1a1300; box-shadow:0 0 0 2px rgba(245,158,11,.35); animation:cdp 1.2s ease-in-out infinite}
+.cd.ok{background:#16a34a; box-shadow:0 0 0 2px rgba(22,163,74,.25); animation:none}
+.cd:empty{display:none}
+@keyframes cdp{50%{box-shadow:0 0 0 5px rgba(225,29,72,0)}}
+@media (prefers-reduced-motion:reduce){.cd{animation:none!important}}
+.hero .cd{margin:0 0 10px 6px}
+.lk{display:inline-block; font-family:var(--font-b); font-size:12px; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; border:1.5px solid var(--muted); color:var(--muted); margin-left:4px; vertical-align:middle; white-space:nowrap}
+.ex .q .lk{margin-left:6px}
+.ex .a .m, details .body .m{white-space:normal}
+.kisi details.kd{background:var(--paper); margin:6px 0}
+.kisi details.kd summary{padding:10px 14px; cursor:pointer; font-weight:700}
+.kisi details.kd ul{margin:0; padding:0 16px 12px 34px}
+.kisi details.kd li{margin:5px 0}
+.kisi details.kd a{font-weight:700; white-space:nowrap}
+
+/* tambahan halaman Kimia: warna bab 6 (zaitun), bar, pemisah halaman latihan */
+:root{--b6:#6b7a00;--b6s:#eff4cc}
+:root[data-theme="dark"]{--b6:#c6dc52;--b6s:#2b3210}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--b6:#c6dc52;--b6s:#2b3210}}
+.t6 h3{color:var(--b6)}
+.t6 h3 .no{background:var(--b6)}
+.t6 .rumus{border-color:var(--b6);background:var(--b6s)}
+.t6 th{background:var(--b6s)}
+.bab.x6{background:var(--b6)}
+.map .m7{border-top:6px solid var(--b6)}
+.map .m7 b{color:var(--b6)}
+.nav a.n6{border-color:var(--b6);color:var(--b6)}
+.f6{fill:var(--b6)}
+.f6s{fill:var(--b6s)}
+.s6{stroke:var(--b6)}
+.fig .c6{fill:var(--b6)}
+.p6{color:var(--b6)}
+.bars{display:grid;gap:8px;margin:12px 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bt{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--b3);border-radius:99px}
+.bv{font-weight:700;white-space:nowrap}
+.pagebreak{margin-top:72px;border-top:3px dashed var(--line);text-align:center}
+.pagebreak span{display:inline-block;transform:translateY(-55%);background:var(--bg);padding:0 12px;font-weight:700;color:var(--muted);font-size:14px}
+.latihan .bab{margin-top:8px}
+.lh{margin-top:28px}
+details summary svg.qfig{display:block;width:100%;height:auto;margin-top:10px;font-weight:400}
+.qtbl{margin:10px 0 0;font-weight:400}
+.tbl{overflow-x:auto}
+
+/* contoh di kertas (tabel M-R-S) */
+:root{--kertas:#fffdf4;--garis:#d8e3f5;--pena:#1f2a5c}
+:root[data-theme="dark"]{--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kertas:#1c2130;--garis:#2c3550;--pena:#dfe6ff}}
+.kertas{margin:14px 0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--kertas);padding:12px 12px 14px}
+.kertas svg{display:block;width:100%;height:auto}
+.kertas .garis line{stroke:var(--garis);stroke-width:1}
+.kertas .tabel{fill:none;stroke:var(--ink);stroke-width:1.6}
+.kertas .cetak text{font-family:var(--font-d);font-weight:800;font-size:19px;fill:var(--ink);text-anchor:middle}
+.tulis{font-family:'Caveat','Comic Sans MS',cursive;font-size:21px;font-weight:700;fill:var(--pena)}
+.tc{text-anchor:middle}
+.kertas .kecil{font-size:18px}
+.kertas .cb{fill:var(--b1)}
+.kertas .co{fill:var(--b3)}
+.kertas .cg{fill:var(--b2)}
+.spidol{fill:none;stroke-width:2.5;stroke-linecap:round}
+.sb{stroke:var(--b1)}
+.so{stroke:var(--b3)}
+.sg{stroke:var(--b2)}
+.sk{stroke:var(--b5)}
+.tebal{stroke-width:3.5}
+.stabilo{fill:#ffe45c;opacity:.6}
+:root[data-theme="dark"] .stabilo{fill:#8a7a10}
+.jawab{fill:none;stroke:var(--b2);stroke-width:2;stroke-dasharray:6 5}
+.isiO{fill:var(--b3)}
+.kertas [data-s]{opacity:0;transition:opacity .45s}
+.kertas [data-s].on{opacity:1}
+.langkah{margin:10px 2px 0;font-size:16px}
+.kontrol{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.kbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px var(--font-b);cursor:pointer}
+.kbtn.utama{background:var(--b2);border-color:var(--b2);color:#fff;margin-left:auto}
+.kbtn:disabled{opacity:.4;cursor:default}
+.kbtn:focus-visible{outline:3px solid var(--why);outline-offset:2px}
+.titik{display:flex;gap:6px}
+.titik i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.titik i.on{background:var(--b2)}
+@media (prefers-reduced-motion:reduce){.kertas [data-s]{transition:none}}
+@media print{.kertas [data-s]{opacity:1}.kontrol{display:none}}
+
+/* latihan: kartu soal + kertas coretan per langkah, warna ikut bab */
+.sb1{--bc:var(--b1);--bcs:var(--b1s)}
+.sb2{--bc:var(--b2);--bcs:var(--b2s)}
+.sb3{--bc:var(--b3);--bcs:var(--b3s)}
+.sb4{--bc:var(--b4);--bcs:var(--b4s)}
+.sb5{--bc:var(--b5);--bcs:var(--b5s)}
+.sb6{--bc:var(--b6);--bcs:var(--b6s)}
+.kertas.sb2{border-top:6px solid var(--bc)}
+.soal{margin:16px 0 24px;border:1.5px solid var(--line);border-top:6px solid var(--bc);border-radius:14px;background:var(--paper);padding:12px 14px 14px}
+.stab{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sbab{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bcs);color:var(--bc)}
+.stab a{font-weight:700;font-size:14px;color:var(--bc);text-decoration:none}
+.soalq{margin:4px 0 12px;font-size:16.5px}
+.soalq .qtext{font-weight:400}
+.kertas2{position:relative;border-radius:10px;border:1px solid var(--line);background-color:var(--kertas);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--garis) 33px,var(--garis) 34px);padding:0 12px 8px 46px;font-family:'Caveat','Comic Sans MS',cursive;font-size:22px;line-height:34px;color:var(--pena);min-height:104px;overflow-x:auto}
+.kertas2::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--bc);opacity:.45}
+.kertas2 [data-s]{display:none}
+.kertas2 [data-s].on{display:block;animation:muncul .35s ease-out}
+.kertas2 tr[data-s].on{display:table-row}
+@keyframes muncul{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.blk{position:relative}
+.no2{position:absolute;left:-40px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--bc);color:var(--paper);font:700 12px/22px var(--font-b);text-align:center}
+.ln{min-height:34px}
+.lk{border:2.5px solid var(--bc);border-radius:999px;padding:0 6px;white-space:nowrap}
+.st{background:linear-gradient(transparent 38%,var(--stab) 38%,var(--stab) 86%,transparent 86%);padding:0 3px;white-space:nowrap}
+.rz{font-family:var(--font-b);font-size:15px;font-weight:700;color:var(--bc);background:var(--bcs);border:1.5px solid var(--bc);border-radius:8px;padding:1px 8px;white-space:nowrap;line-height:1.5}
+.mk{color:var(--bc);font-weight:700}
+.cat{font-size:18px;color:var(--why);white-space:nowrap}
+.jawab2{border:2.5px dashed var(--bc);border-radius:10px;padding:0 10px;margin:6px 0 2px;color:var(--bc);font-weight:700}
+.hint{font-family:var(--font-b);font-size:15px;line-height:1.5;color:var(--muted);padding:12px 0}
+.ktw{overflow-x:auto;margin:4px 0 6px}
+table.kt{border-collapse:collapse;width:auto;background:transparent;font-size:21px;border-radius:0}
+.kt th,.kt td{border:1.5px solid var(--pena);padding:0 10px;text-align:center;background:transparent!important;font-weight:700;line-height:32px;white-space:nowrap}
+.kelatihan{display:inline-block;margin:26px 0 0;padding:10px 16px;border-radius:12px;border:2px solid var(--bc);color:var(--bc);background:var(--bcs);font-weight:700;text-decoration:none}
+.lhs{font-size:14px;font-weight:600;color:var(--muted)}
+:root{--stab:#ffe45c}
+:root[data-theme="dark"]{--stab:#7a6c10}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stab:#7a6c10}}
+@media print{.kertas2 [data-s]{display:block}.kertas2 tr[data-s]{display:table-row}.kertas2 [data-only]{display:none}}
+@media (prefers-reduced-motion:reduce){.kertas2 [data-s].on{animation:none}}
+
+/* tiap bab = satu kotak warna (materi + latihannya) */
+:root{--merah:#d92d20}
+:root[data-theme="dark"]{--merah:#ff6b5e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--merah:#ff6b5e}}
+section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{border-radius:22px;padding:2px 14px 22px;margin-top:44px;border:1.5px solid color-mix(in srgb,var(--bc) 30%,transparent);background:color-mix(in srgb,var(--bc) 8%,var(--bg))}
+section.t1{--bc:var(--b1)}
+section.t2{--bc:var(--b2)}
+section.t3{--bc:var(--b3)}
+section.t4{--bc:var(--b4)}
+section.t5{--bc:var(--b5)}
+section.t6{--bc:var(--b6)}
+section.t1>.bab,section.t2>.bab,section.t3>.bab,section.t4>.bab,section.t5>.bab,section.t6>.bab{margin-top:12px}
+.latbab{margin-top:28px}
+.latban{margin:12px 0 4px;padding:14px 18px;border-radius:16px;background:var(--bc);color:var(--paper)}
+.latban .k{font-weight:700;font-size:14px;opacity:.9}
+.latban b{display:block;font-family:var(--font-d);font-size:22px;line-height:1.2}
+.latban a{color:var(--paper);font-weight:700;font-size:14px}
+.rmbab{margin-top:18px;padding-bottom:14px}
+.rmbab h4{margin-top:14px}
+.latihan>.bab.xl{background:var(--merah)}
+@media (max-width:640px){section.t1,section.t2,section.t3,section.t4,section.t5,section.t6,.latbab,.rmbab{padding:2px 10px 18px;margin-left:-6px;margin-right:-6px}}
+
+/* ===== Biologi: gambar ala buku paket (latar terang tetap), kartu organel, stepper zoom ===== */
+.fig.bio{background:#fffdf8;border-radius:10px;--sito:#fff4dc}
+figure:has(.fig.bio){background:#fffdf8}
+:root[data-theme="dark"] figure:has(.fig.bio) figcaption{color:#596178}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) figure:has(.fig.bio) figcaption{color:#596178}}
+.fig.bio text{fill:#1a1f31;font-family:var(--font-b);font-size:13px}
+.fig.bio .lb{font-size:13px;paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round}
+.fig.bio .lb.sm{font-size:11.5px}
+.fig.bio .bd{font-weight:700}
+.fig.bio .tw{fill:#fff;stroke:none}
+.fig.bio .c1{fill:#2c58d0}.fig.bio .c2{fill:#0b7a5d}.fig.bio .c3{fill:#c2410c}.fig.bio .c4{fill:#0a6f94}.fig.bio .c5{fill:#b0234b}.fig.bio .cw{fill:#6b3fd0}.fig.bio .c6{fill:#5f6d00}
+.ld{stroke:#6b7280;stroke-width:1.1}
+.ldd{fill:#374151}
+.kapsul{fill:#e9f5d8;stroke:#9cc27a;stroke-width:2}
+.dinding{fill:none;stroke:#7a9a4f;stroke-width:5}
+.memsel{fill:#fff4dc;stroke:#d98c3a;stroke-width:3}
+.memsel-in{fill:none;stroke:#d98c3a;stroke-width:2.5}
+.memsel-line{fill:none;stroke:#d98c3a;stroke-width:4}
+.flagel{fill:none;stroke:#8a6d3b;stroke-width:2.5}
+.pili{stroke:#8a6d3b;stroke-width:1.6}
+.rib{fill:#2b4c7e}
+.dna,.dna-l,.plasmid{fill:none;stroke:#7b3fb0;stroke-width:2.2}
+.inti-luar{fill:#cdb4ea;stroke:#7b52b3;stroke-width:2}
+.inti-luar-l{fill:none;stroke:#7b52b3;stroke-width:2}
+.inti{fill:#e3d3f6;stroke:#7b52b3;stroke-width:1.5}
+.nukleolus{fill:#6d3fa6}
+.kromatin{fill:none;stroke:#8e63c7;stroke-width:1.8}
+.pori{fill:#fff4dc;stroke:#7b52b3;stroke-width:1}
+.mito{fill:#f6a77f;stroke:#c4512b;stroke-width:2}
+.mito-m{fill:#fde0cf;stroke:#c4512b;stroke-width:1.2}
+.krista{fill:none;stroke:#c4512b;stroke-width:1.8;stroke-linejoin:round}
+.kl{fill:#9fd27e;stroke:#2f7d32;stroke-width:2}
+.kl-s{fill:#c9e8b0}
+.tila{fill:#2f7d32}
+.lamela{stroke:#2f7d32;stroke-width:1.4}
+.amilum{fill:#fff8e1;stroke:#c9a227;stroke-width:1}
+.golgi{fill:#f7c75a;stroke:#c48a12;stroke-width:1.2}
+.ves{fill:#fbe3a2;stroke:#c48a12;stroke-width:1.2}
+.ves-x{fill:none;stroke:#c48a12;stroke-width:1.6}
+.rer{fill:none;stroke:#3d79b8;stroke-width:3;stroke-linecap:round}
+.ser{fill:none;stroke:#6aa6d8;stroke-width:4;stroke-linecap:round}
+.lisosom{fill:#f4a3a3;stroke:#c0392b;stroke-width:1.8}
+.enz{fill:#c0392b}
+.perok{fill:#c8e6c9;stroke:#388e3c;stroke-width:1.6}
+.perok-k{fill:#81c784}
+.sentriol,.sent-t{fill:#ffd180;stroke:#e08a00;stroke-width:1.3}
+.sent-l{stroke:#e08a00;stroke-width:1}
+.dinding-t{fill:#dcebc4;stroke:#7fa356;stroke-width:6}
+.vakuola{fill:#cfe8fb;stroke:#4a90c8;stroke-width:2}
+.plasmo{fill:#fff4dc}
+.rib-b{fill:#6f8fc4;stroke:#2b4c7e;stroke-width:1.5}
+.rib-k{fill:#a9bfe3;stroke:#2b4c7e;stroke-width:1.5}
+.mrna{fill:none;stroke:#e0567b;stroke-width:2.5}
+.fos-k{fill:#f2b24a;stroke:#b8741a;stroke-width:1}
+.fos-e{fill:none;stroke:#b8741a;stroke-width:1.3}
+.protein{fill:#8fb8de;stroke:#2f6aa3;stroke-width:1.8}
+.protein-p{fill:#b5d3ec;stroke:#2f6aa3;stroke-width:1.8}
+.kolesterol{fill:#fff176;stroke:#c9b100;stroke-width:1}
+.gula{fill:#ef9a9a;stroke:#c62828;stroke-width:1}
+.gula-l{stroke:#c62828}
+.luar{fill:#e7f2fb}
+.dalam{fill:#fff4dc}
+.mem-band{fill:#f7d9a8}
+.oks,.zat{fill:#e53935}
+.glu{fill:#43a047}
+.air{fill:#1e88e5}
+.zat-b{fill:#8e24aa}
+.na{fill:#fb8c00;stroke:#e65100;stroke-width:1}
+.k{fill:#8e63c7;stroke:#5e35b1;stroke-width:1}
+.fig.bio .ion{font-size:10px;font-weight:700;fill:#fff}
+.pompa{fill:#7e57c2;stroke:#4527a0;stroke-width:2}
+.panah-b{stroke:#1a1f31;stroke-width:2.2;fill:none}
+.panah-r{stroke:#c2410c;stroke-width:3}
+.panah-u{stroke:#6b3fd0;stroke-width:3}
+.panah{stroke:#1a1f31;stroke-width:2;fill:none}
+.alur{fill:none;stroke:#1a1f31;stroke-width:2;stroke-dasharray:5 4}
+.atp{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.bakteri{fill:#a5d6a7;stroke:#2e7d32;stroke-width:1.5}
+.prot{fill:#e0567b}
+.rbc{fill:#e53935;stroke:#b71c1c;stroke-width:1.5}
+.rbc-c{fill:#ef7a76}
+.pecah{stroke:#b71c1c;stroke-width:2}
+.gelas{fill:none;stroke:#8a93a8;stroke-width:2.5}
+.larutan{fill:#d9eefb}
+.kentang{fill:#f3d98b;stroke:#b88f2a;stroke-width:1.5}
+.ax{stroke:#1a1f31;stroke-width:1.5}
+.grid-l{stroke:#d6dbe6;stroke-width:1}
+.garis-data{fill:none;stroke:#0a6f94;stroke-width:3}
+.titik-d{fill:#0a6f94}
+.iso{fill:none;stroke:#0b7a5d;stroke-width:3}
+.nob{fill:#2c58d0}
+.fig.bio .nobt{fill:#fff;font-weight:700;font-size:13px}
+.ikan{fill:#90a4ae;stroke:#546e7a;stroke-width:1.5}
+.mata{fill:#263238}
+.garam{fill:#fff;stroke:#90a4ae;stroke-width:1}
+.daun-l{fill:#81c784;stroke:#2e7d32;stroke-width:1.5}
+.air-r{fill:#90caf9}
+.infus{fill:#e3f2fd;stroke:#64b5f6;stroke-width:2}
+.selang{fill:none;stroke:#64b5f6;stroke-width:3}
+.dial{fill:#fce4ec;stroke:#ec407a;stroke-width:2}
+.urea{fill:#fdd835}
+.akar{fill:none;stroke:#8d6e63;stroke-width:3;stroke-linecap:round}
+.siput{fill:#bcaaa4}
+.cangkang{fill:#d7a86e;stroke:#8d6e63;stroke-width:2}
+.spiral{fill:none;stroke:#8d6e63;stroke-width:2}
+
+/* kartu */
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.ocard,.tcard,.acard{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 10px;text-align:center}
+.ocard svg,.tcard svg,.acard svg{display:block;width:100%;height:auto;border-radius:8px}
+.ocard>b,.tcard>b,.acard>b{display:block;font-family:var(--font-d);font-size:15px;margin-top:6px;line-height:1.25}
+.prod{display:inline-block;margin:5px 0 2px;padding:2px 9px;border-radius:999px;background:var(--tips);color:var(--tip);font-weight:700;font-size:13px}
+.ocard small,.tcard small,.acard small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tag{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px}
+.tag.pasif{background:var(--tips);color:var(--tip)}
+.tag.aktif{background:var(--traps);color:var(--trap)}
+@media (max-width:640px){.ogrid,.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid{grid-template-columns:minmax(0,1fr)}}
+.timeline{display:grid;gap:8px;margin:16px 0;border-left:3px solid var(--bc,var(--b1));padding-left:14px}
+.timeline div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;font-size:15px}
+.timeline b{font-family:var(--font-d)}
+
+/* stepper (zoom / tahapan) */
+.tahap{margin:16px 0 22px;border:1.5px solid var(--line);border-top:6px solid var(--bc);border-radius:14px;background:var(--paper);padding:12px 14px 14px}
+.tcount{font-weight:700;color:var(--bc);font-size:14px}
+.tpanel{display:none}
+.tpanel.on{display:block;animation:muncul .35s ease-out}
+.tpanel svg{display:block;width:100%;height:auto;border-radius:10px;background:#fffdf8}
+.tjudul{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-weight:800;font-size:18px;margin:2px 0 8px}
+.tno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bc);color:var(--paper);display:grid;place-items:center;font-size:13px}
+.tcap{margin:10px 2px 0;font-size:15.5px}
+@media print{.tpanel{display:block}.tahap .kontrol{display:none}}
+.zoomhint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.kunci{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.kunci div{background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--bc,var(--b1));border-radius:10px;padding:8px 10px;font-size:14.5px}
+.kunci b{display:block;font-family:var(--font-d)}
+section.t1 .timeline{--bc:var(--b1)}
+.sentromer{fill:#263238}
+.spindel{stroke:#90a4ae;stroke-width:1}
+.ekuator{stroke:#6b3fd0;stroke-width:1.5;stroke-dasharray:5 4}
+.inti-hilang{fill:none;stroke:#7b52b3;stroke-width:1.5;stroke-dasharray:4 5}
+.kiasma{fill:none;stroke:#6b3fd0;stroke-width:2}
+.dnah1{fill:none;stroke:#7b3fb0;stroke-width:2}
+.dnah2{fill:none;stroke:#e0567b;stroke-width:2}
+.histon{fill:#ffcc80;stroke:#e08a00;stroke-width:1}
+.serat{fill:none;stroke:#7b3fb0;stroke-width:6;stroke-linecap:round}
+.selakar{fill:#f6eef8;stroke:#c9a7d8;stroke-width:1.5}
+.mikro-bg{fill:#efe2f3}
+.lensa{fill:none;stroke:#37474f;stroke-width:6}
+.inti-ungu{fill:#9b6bc0}
+.inti-ungu-t{fill:#d7c1e8;stroke:#7b52b3;stroke-width:1}
+.kr-ungu{fill:none;stroke:#5e2b8a;stroke-width:3;stroke-linecap:round}
+.kr-ungu-f{fill:#5e2b8a}
+.dinding-baru{stroke:#5e2b8a;stroke-width:1.5;stroke-dasharray:3 2}
+.huruf-b{fill:#0a6f94}
+.akar-b{fill:#f7f0dc;stroke:#a1887f;stroke-width:2}
+.tudung{fill:#d7ccc8;stroke:#a1887f;stroke-width:1.5}
+.sel-kecil{fill:#efe2f3;stroke:#c9a7d8;stroke-width:.8}
+.sel-panjang{fill:#f7f0dc;stroke:#d7c8a8;stroke-width:.8}
+.rambut{stroke:#a1887f;stroke-width:1.5}
+.zoom-l{stroke:#37474f;stroke-width:1.2;stroke-dasharray:4 4}
+.tangkai{stroke:#388e3c;stroke-width:6;fill:none}
+.mahkota{fill:#f8bbd0;stroke:#d81b60;stroke-width:2}
+.bakal-buah{fill:#c5e1a5;stroke:#558b2f;stroke-width:2}
+.bakal-biji{fill:#fff59d;stroke:#f9a825;stroke-width:1.5}
+.putik{stroke:#7cb342;stroke-width:5}
+.kepala-putik{fill:#9ccc65;stroke:#558b2f;stroke-width:1.5}
+.benang-sari{fill:none;stroke:#fbc02d;stroke-width:3}
+.kepala-sari{fill:#ffb300;stroke:#e65100;stroke-width:1.5}
+.kotak-mei{fill:#fde6ee;stroke:#c2335b;stroke-width:1.5}
+.kurva-a{fill:none;stroke:#6b3fd0;stroke-width:3}
+.kurva-e{fill:none;stroke:#0b7a5d;stroke-width:3;stroke-dasharray:7 5}
+.enzim{fill:#7fb3e0;stroke:#2f6aa3;stroke-width:2}
+.substrat{fill:#f6b26b;stroke:#c46a12;stroke-width:2}
+.produk{fill:#ffd966;stroke:#bf9000;stroke-width:2}
+.potong{stroke:#b0234b;stroke-width:2.5;stroke-dasharray:4 3}
+.nf-enz{fill:none;stroke:#2f6aa3;stroke-width:2}
+.inhibitor{fill:#e06666;stroke:#a61c1c;stroke-width:2}
+.kurva-d{fill:none;stroke:#0b7a5d;stroke-width:3}
+.kurva-d2{fill:none;stroke:#2c58d0;stroke-width:3}
+.kurva-d3{fill:none;stroke:#c2410c;stroke-width:3}
+.tabung{fill:none;stroke:#8a93a8;stroke-width:2.2}
+.h2o2{fill:#d9eefb}
+.busa{fill:#ffffff;stroke:#9ec5e8;stroke-width:1.5}
+.hati{fill:#8e2c2c;stroke:#5d1717;stroke-width:1.5}
+.hati-rebus{fill:#a1887f;stroke:#6d4c41;stroke-width:1.5}
+.siklus{fill:none;stroke:#1a1f31;stroke-width:2.2}
+.siklus-bg{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.etc{fill:#7e57c2;stroke:#4527a0;stroke-width:1}
+.glukosa{fill:#c8e6c9;stroke:#2e7d32;stroke-width:1.5}
+.piruvat{fill:#ffe0b2;stroke:#e65100;stroke-width:1.5}
+.asetil{fill:#ffccbc;stroke:#bf360c;stroke-width:1.5}
+.matriks{fill:#fde0cf;stroke:#c4512b;stroke-width:2}
+.laktat{fill:#ffcdd2;stroke:#c62828;stroke-width:1.5}
+.etanol{fill:#e1bee7;stroke:#7b1fa2;stroke-width:1.5}
+.orang{fill:#1a1f31}
+.orang-l{fill:none;stroke:#1a1f31;stroke-width:4;stroke-linecap:round}
+.ragi{fill:#f0e1c0;stroke:#a1887f;stroke-width:1.5}
+.lemak{fill:#fff59d;stroke:#f9a825;stroke-width:1.5}
+.protein-b{fill:#bbdefb;stroke:#1565c0;stroke-width:1.5}
+.jalur-u{stroke:#1a1f31;stroke-width:3}
+.panah-t{fill:none;stroke:#6b7280;stroke-width:1.8;stroke-dasharray:5 4}
+.daun{fill:#66bb6a;stroke:#2e7d32;stroke-width:2}
+.tulang{fill:none;stroke:#c5e1a5;stroke-width:4}
+.tulang-k{fill:none;stroke:#c5e1a5;stroke-width:1.8}
+.kotak-zoom{fill:none;stroke:#1a1f31;stroke-width:2;stroke-dasharray:4 3}
+.kutikula{fill:#fff59d}
+.epi{fill:#f1f8e9;stroke:#8bc34a;stroke-width:1}
+.palisade{fill:#dcedc8;stroke:#689f38;stroke-width:1}
+.kl-dot{fill:#2e7d32}
+.kl-dot-d{fill:#1b5e20}
+.spons{fill:#e8f5e9;stroke:#7cb342;stroke-width:1}
+.pembuluh{fill:#fff8e1;stroke:#a1887f;stroke-width:1.5}
+.xilem{fill:#ffffff;stroke:#5d4037;stroke-width:1.5}
+.floem{fill:#ffcc80;stroke:#e65100;stroke-width:1}
+.putih{fill:#fffdf8}
+.penjaga{fill:#aed581;stroke:#33691e;stroke-width:1.5}
+.lumen{fill:#e8f5e9}
+.memtil{fill:#a5d6a7}
+.stroma{fill:#f1f8e9}
+.sinar{stroke:#f59e0b;stroke-width:3}
+.ps{fill:#2e7d32;stroke:#1b5e20;stroke-width:1.5}
+.cyt{fill:#8d6e63;stroke:#5d4037;stroke-width:1.5}
+.atps{fill:#7e57c2;stroke:#4527a0;stroke-width:1.5}
+.lampu{fill:#fff59d;stroke:#f9a825;stroke-width:2}
+.lampu-b{fill:#9e9e9e}
+.corong{fill:none;stroke:#78909c;stroke-width:2.5}
+.gas{fill:#ffffff;opacity:.85}
+.gelembung{fill:#ffffff;stroke:#64b5f6;stroke-width:1}
+.hydrilla{fill:none;stroke:#2e7d32;stroke-width:4;stroke-linecap:round}
+.foil{fill:#cfd8dc;stroke:#90a4ae;stroke-width:1.5}
+.daun-iod{fill:#1f2a5c;stroke:#0d1440;stroke-width:2}
+.daun-cok{fill:#c8a06a}
+.seludang{fill:#f1f8e9;stroke:#9ccc65;stroke-width:1}
+.seludang-c4{fill:#a5d6a7;stroke:#2e7d32;stroke-width:1.2}
+.mesofil{fill:#dcedc8;stroke:#7cb342;stroke-width:1}
+.malam{fill:#1f2a5c}
+.siang{fill:#fff8e1}
+.bulan{fill:#fff59d}
+.matahari{fill:#ffca28;stroke:#f59e0b;stroke-width:3}
+.kaktus{fill:#43a047;stroke:#1b5e20;stroke-width:2}
+.dendrit{fill:none;stroke:#7e57c2;stroke-width:4;stroke-linecap:round}
+.soma{fill:#b39ddb;stroke:#5e35b1;stroke-width:2}
+.inti-saraf{fill:#7e57c2;stroke:#4527a0;stroke-width:1.5}
+.akson{fill:none;stroke:#7e57c2;stroke-width:5;stroke-linecap:round}
+.mielin{fill:#fff3e0;stroke:#ef6c00;stroke-width:1.8}
+.bonggol{fill:#b39ddb;stroke:#5e35b1;stroke-width:1.5}
+.akson-dalam{fill:#f3e5f5}
+.akson-mem{fill:none;stroke:#7e57c2;stroke-width:4}
+.fig.bio .muatan{font-size:18px;font-weight:800}
+.fig.bio .mp{fill:#c62828}.fig.bio .mn{fill:#1565c0}
+.loncat{fill:none;stroke:#f59e0b;stroke-width:2.5}
+.kurva-saraf{fill:none;stroke:#7e57c2;stroke-width:3}
+.ves-ach{fill:#fff;stroke:#7e57c2;stroke-width:1.5}
+.ach{fill:#43a047}
+.bonggol-b{fill:#ede7f6;stroke:#5e35b1;stroke-width:2}
+.vesl{fill:none;stroke:#7e57c2;stroke-width:1.5}
+.post{stroke:#5e35b1;stroke-width:3}
+.post-f{fill:#f3e5f5}
+.reseptor{fill:#43a047;stroke:#1b5e20;stroke-width:1}
+.ca{fill:#0288d1;stroke:#01579b;stroke-width:1}
+.sumsum{fill:#fafafa;stroke:#9e9e9e;stroke-width:2}
+.abu{fill:#d7ccc8;stroke:#8d6e63;stroke-width:1.5}
+.kanal{fill:#90caf9}
+.ganglion{fill:#ede7f6;stroke:#7e57c2;stroke-width:1.5}
+.n-sens{fill:none;stroke:#1e88e5;stroke-width:3.5}
+.n-inter{fill:none;stroke:#43a047;stroke-width:3.5}
+.n-mot{fill:none;stroke:#e53935;stroke-width:3.5}
+.jari{fill:#ffcc80;stroke:#e65100;stroke-width:1.5}
+.api{fill:none;stroke:#f4511e;stroke-width:3;stroke-linecap:round}
+.otot{fill:#e57373;stroke:#b71c1c;stroke-width:2}
+.otot-k{fill:#e53935;stroke:#8e1b1b;stroke-width:2}
+.otot-r{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.otot-pot{fill:#ef9a9a;stroke:#b71c1c;stroke-width:1.5}
+.tulang-b{fill:none;stroke:#efe6d0;stroke-width:16;stroke-linecap:round}
+.tulang-b2{fill:none;stroke:#e0d4b8;stroke-width:9;stroke-linecap:round}
+.sendi{fill:#d7ccc8;stroke:#8d6e63;stroke-width:1.5}
+.jari-t{fill:none;stroke:#ffcc80;stroke-width:8;stroke-linecap:round}
+.fasikulus{fill:#e57373;stroke:#fff;stroke-width:2.5}
+.pd{fill:#c62828}
+.serabut{fill:#ef9a9a;stroke:#b71c1c;stroke-width:1.5}
+.serabut-r{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.lurik{stroke:#c62828;stroke-width:3;opacity:.55}
+.inti-otot{fill:#6a1b9a}
+.miofibril{fill:#f8bbd0;stroke:#ad1457;stroke-width:1}
+.pita-a{fill:#c2185b;opacity:.75}
+.rs{fill:none;stroke:#0288d1;stroke-width:3}
+.garis-z{stroke:#1a1f31;stroke-width:4}
+.garis-m{stroke:#6b7280;stroke-width:2;stroke-dasharray:4 3}
+.aktin{stroke:#1e88e5;stroke-width:4;stroke-linecap:round}
+.miosin{stroke:#c2185b;stroke-width:8;stroke-linecap:round}
+.kepala{stroke:#c2185b;stroke-width:2.5;stroke-linecap:round}
+.kepala-b{fill:#c2185b}
+.troponin{fill:#fbc02d;stroke:#f57f17;stroke-width:1}
+.impuls-otot{fill:none;stroke:#f59e0b;stroke-width:3}
+.kulit{fill:#ffcc80;stroke:#e65100;stroke-width:1.5}
+.badan-l{stroke:#ffcc80;stroke-width:12;stroke-linecap:round}
+.tulang-g{fill:none;stroke:#8d6e63;stroke-width:7;stroke-linecap:round}
+.op5{opacity:.35}
+.tulang-s{fill:#efe6d0;stroke:#8d6e63;stroke-width:1.8}
+.cincin{fill:none;stroke:#8d6e63;stroke-width:5}
+.silang{stroke:#c62828;stroke-width:5;stroke-linecap:round}
+.botox{fill:#c62828}
+.batas{stroke:#c62828;stroke-width:1.5;stroke-dasharray:6 4}
+.pria{fill:none;stroke:#1e88e5;stroke-width:3}
+.wanita{fill:none;stroke:#d81b60;stroke-width:3}
+.pori-t{fill:#fffdf8;stroke:#bcaaa4;stroke-width:1}
+.alur2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.alur-k{border:2px solid var(--bc,#e8590c);border-radius:12px;padding:10px 12px;background:var(--bcs,transparent)}
+.alur-k b{display:block;margin-bottom:4px}.alur-k span{display:block;font-size:.93em}.alur-k small{display:block;margin-top:6px;opacity:.75}
+.alur-k.ref{border-style:dashed}
+@media(max-width:560px){.alur2{grid-template-columns:1fr}}
+.fig.bio .c1{fill:#1e88e5}
+.plasma{fill:#ffe082}.buffy{fill:#f5f5f5}.eri-l{fill:#c62828}
+.pl-air{fill:#e3f2fd;stroke:#90caf9}.pl-prot{fill:#ffcc80}.pl-lain{fill:#a5d6a7}
+.lapang{fill:#fbeff0;stroke:#e0b4b8;stroke-width:1}
+.rbc{fill:#e57373;stroke:#c24848;stroke-width:1}
+.rbc-c{fill:#f3b0b0}
+.neu-c{fill:#f3d9e6;stroke:#c48aa8;stroke-width:1}
+.limfo-c{fill:#c5d8f5;stroke:#7c9ccf;stroke-width:1}
+.mono-c{fill:#d8d4ee;stroke:#9a92c8;stroke-width:1}
+.inti-u{fill:#5e2d91;stroke:#3f1866;stroke-width:1}
+.inti-u-s{stroke:#5e2d91;stroke-width:3}
+.gr-n{fill:#c08cb0}.gr-e{fill:#ef6c3a}.gr-b{fill:#3b1a6b}
+.trombo{fill:#7b4fa0;stroke:#4a2a6b;stroke-width:.8}
+.kotak-r{fill:#ffcdd2;stroke:#c62828;stroke-width:1.5}
+.kotak-y{fill:#fff3c4;stroke:#c9a227;stroke-width:1.5}
+.kotak-b{fill:#e3f2fd;stroke:#1e88e5;stroke-width:1.5}
+.fibrin{stroke:#8d6e63;stroke-width:1.6}
+.ag-a{fill:#fb8c00;stroke:#e65100;stroke-width:1}
+.ag-b{fill:#8e24aa;stroke:#4a148c;stroke-width:1}
+.ab-a{fill:none;stroke:#1e88e5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ab-b{fill:none;stroke:#43a047;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gol-bg{fill:#fff;stroke:#e0d6cc;stroke-width:1.5}
+.fig.bio .gbig{font-size:24px;font-weight:800;fill:#b0234b}
+.fig.bio .gbig2{font-size:22px;font-weight:800;fill:#b0234b}
+.well{fill:#fff;stroke:#bdbdbd;stroke-width:2}
+.rata{fill:#e57373;opacity:.85}
+.gumpal{fill:#b71c1c}
+.pb-luar{fill:#f8e1d4;stroke:#c48b6c;stroke-width:1.5}
+.pb-otot{fill:#e57373;stroke:#b71c1c;stroke-width:1}
+.pb-otot-t{fill:#ef9a9a;stroke:#c62828;stroke-width:1}
+.pb-elas{fill:#f8bbd0}
+.lumen-a{fill:#fff8f8}
+.endo{fill:none;stroke:#ad1457;stroke-width:2}
+.lumen-v{fill:#fff8f8;stroke:#ad1457;stroke-width:1.5}
+.kapiler{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.inti-endo{fill:#6a1b9a}
+.vena-d{fill:#90caf9}
+.vena-w{fill:none;stroke:#1565c0;stroke-width:4}
+.katup-v{stroke:#fff;stroke-width:5;stroke-linecap:round}
+.varises{fill:none;stroke:#3949ab;stroke-width:22;stroke-linecap:round;opacity:.85}
+.jtg{fill:#c96a5f;stroke:#8e3b32;stroke-width:3}
+.c-biru{fill:#7aa6e8;stroke:#3d6fc0;stroke-width:1.5}
+.c-merah{fill:#e65a5a;stroke:#a52020;stroke-width:1.5}
+.aorta{fill:none;stroke:#e53935;stroke-width:36;stroke-linecap:butt}
+.aorta-c{fill:none;stroke:#e53935;stroke-width:12}
+.pt{fill:none;stroke:#5b8fe0;stroke-width:34}
+.pv-a{fill:none;stroke:#5b8fe0;stroke-width:20}
+.vk{fill:none;stroke:#5b8fe0;stroke-width:36}
+.vp{fill:none;stroke:#e53935;stroke-width:16}
+.katup{stroke:#fff;stroke-width:5;stroke-linecap:round}
+.katup-s{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.korda{stroke:#fff;stroke-width:1.2;opacity:.9}
+.koroner{fill:none;stroke:#ffcdd2;stroke-width:4;stroke-dasharray:1 0}
+.alir{fill:none;stroke:#1a1f31;stroke-width:5;stroke-dasharray:10 6;stroke-linecap:round}
+.purkinje{fill:none;stroke:#ffd54f;stroke-width:4;stroke-linecap:round}
+.node{fill:#ffeb3b;stroke:#f57f17;stroke-width:2}
+.node-r{fill:none;stroke:#ffeb3b;stroke-width:2;stroke-dasharray:3 3}
+.paru{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.5}
+.k-biru{fill:#bbdefb;stroke:#1e88e5;stroke-width:1.5}
+.k-merah{fill:#ffcdd2;stroke:#e53935;stroke-width:1.5}
+.tubuh{fill:#ffe0b2;stroke:#ef6c00;stroke-width:1.5}
+.jl-b{fill:none;stroke:#1e88e5;stroke-width:3.5}
+.jl-m{fill:none;stroke:#e53935;stroke-width:3.5}
+.z-ok{fill:#a5d6a7}.z-pra{fill:#fff59d}.z-h1{fill:#ffb74d}.z-h2{fill:#e57373}
+.dinding-a{fill:#f4a6a6;stroke:#c62828;stroke-width:1.5}
+.ldl{fill:#fbc02d;stroke:#f57f17;stroke-width:.8}
+.plak{fill:#ffe082;stroke:#f9a825;stroke-width:1.5}
+.kolest{fill:#fff8e1}
+.trombus{fill:#8e1b1b;stroke:#5d0f0f;stroke-width:1.5}
+.sil{fill:#eceff1;stroke:#90a4ae;stroke-width:2}
+.otak-m{fill:#f8bbd0;stroke:#ad1457}
+.jtg-m{fill:#e53935;stroke:#8e1b1b}
+.aorta-m{stroke:#e53935;stroke-width:6}
+.aneur{fill:#e53935;stroke:#8e1b1b;stroke-width:1.5}
+.varises-m{fill:none;stroke:#3949ab;stroke-width:6;stroke-linecap:round}
+.hemo{fill:#3949ab}
+.ginjal{fill:#8d4b3b;stroke:#5d2a20}
+.cocok td,.cocok th{text-align:center}
+.otak-l{fill:none;stroke:#ad1457;stroke-width:1.2}
+.plasmid2{fill:none;stroke:#c2185b;stroke-width:1.8}
+.plasmid2.tebal{stroke-width:3}
+.plasmid-r{stroke:#c2185b;stroke-width:1.2}
+.zoom-bg{fill:#fff;stroke:#9aa3b5;stroke-width:1.5;stroke-dasharray:4 3}
+.fig.bio .ldd{fill:#fff;stroke:#1a1f31;stroke-width:1.3}
+.mesosom{fill:#fde7c8;stroke:#e0892e;stroke-width:2.2}.mesosom-l{fill:none;stroke:#e0892e;stroke-width:1.6}
+.fig.bio .sito{fill:#b06a1c;font-style:italic}
+.g-sp{fill:#bbdefb;stroke:#1e88e5;stroke-width:1.5}.g-ov{fill:#f8bbd0;stroke:#d81b60;stroke-width:1.5}.g-bp{fill:#e0e0e0;stroke:#9e9e9e;stroke-width:1.2}.ekor{fill:none;stroke:#1e88e5;stroke-width:2}
+.apoenzim{fill:#7fb3e0;stroke:#2f6aa3;stroke-width:2}.kofaktor{fill:#ffd54f;stroke:#f9a825;stroke-width:1.5}.koenzim{fill:#c5e1a5;stroke:#558b2f;stroke-width:1.5}.fig.bio .gbig3{font-size:28px;font-weight:700;fill:#1a1f31}
+.sumsum-k{fill:#ffe082;stroke:#f9a825;stroke-width:1}.rawan{fill:#cfe8f7;stroke:#64a4c8;stroke-width:1.5}.polos{fill:#f8bbd0;stroke:#ad1457;stroke-width:1.2}.diskus{stroke:#4a148c;stroke-width:3}.ruas{fill:#efe6d0;stroke:#8d6e63;stroke-width:1.2}
+.jelas{border:2px solid var(--bc,#2c58d0);background:var(--bcs,#eef3ff);border-radius:14px;padding:12px 14px;margin:14px 0}
+.jelas .jj{font-weight:800;font-size:1.02em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.jelas .ji{font-size:1.25em}
+.jelas p{margin:6px 0;line-height:1.6}
+.jelas ol,.jelas ul{margin:6px 0 6px 20px;padding:0}.jelas li{margin:4px 0;line-height:1.55}
+.kk{font-weight:700;padding:1px 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.k1{background:#dbeafe;color:#1e40af}.k2{background:#dcfce7;color:#166534}.k3{background:#fee2e2;color:#991b1b}.k4{background:#fef3c7;color:#92400e}.k5{background:#ede9fe;color:#5b21b6}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.chips .c{padding:4px 10px;border-radius:999px;font-weight:700;font-size:.92em;background:#fff;border:1.5px solid currentColor}
+.chips .ar{opacity:.6;font-weight:800}
+:root[data-theme="dark"] .k1{background:#1e3a8a;color:#dbeafe}:root[data-theme="dark"] .k2{background:#14532d;color:#dcfce7}:root[data-theme="dark"] .k3{background:#7f1d1d;color:#fee2e2}:root[data-theme="dark"] .k4{background:#78350f;color:#fef3c7}:root[data-theme="dark"] .k5{background:#4c1d95;color:#ede9fe}:root[data-theme="dark"] .chips .c{background:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k1{background:#1e3a8a;color:#dbeafe}:root:not([data-theme="light"]) .k2{background:#14532d;color:#dcfce7}:root:not([data-theme="light"]) .k3{background:#7f1d1d;color:#fee2e2}:root:not([data-theme="light"]) .k4{background:#78350f;color:#fef3c7}:root:not([data-theme="light"]) .k5{background:#4c1d95;color:#ede9fe}:root:not([data-theme="light"]) .chips .c{background:transparent}}
+.t1 .jelas{border-color:var(--b1);background:var(--b1s)}
+.t2 .jelas{border-color:var(--b2);background:var(--b2s)}
+.t3 .jelas{border-color:var(--b3);background:var(--b3s)}
+.t4 .jelas{border-color:var(--b4);background:var(--b4s)}
+.t5 .jelas{border-color:var(--b5);background:var(--b5s)}
+.t6 .jelas{border-color:var(--b6);background:var(--b6s)}
+.ruang{fill:#fff;stroke:#9aa3b5;stroke-width:1.5}.zat{fill:#e8590c}
+.selulosa{stroke:#7cb342;stroke-width:1.5}
+.kromoplas{fill:#ff8a65;stroke:#d84315;stroke-width:1.5}
+.leukoplas{fill:#fafafa;stroke:#9e9e9e;stroke-width:1.5}
+.amilum{fill:#e0e0e0;stroke:#9e9e9e;stroke-width:1}
+.mikrotubulus{stroke:#7e57c2;stroke-width:2.2}
+.mikrofilamen{fill:none;stroke:#e53935;stroke-width:1.2}
+.glioksisom{fill:#fff9c4;stroke:#f9a825;stroke-width:1.5}
+.lemak-b{fill:#ffe082;stroke:#f9a825}
+.silia{fill:none;stroke:#7e57c2;stroke-width:2.2;stroke-linecap:round}
+.emas{fill:#f4c430;stroke:#b8860b;stroke-width:1.5}
+.bg-hitam{fill:#1a1a1a}.bg-merah{fill:#c62828}.bg-putih{fill:#fafafa;stroke:#c9c9c9;stroke-width:1.5}
+.mata-rantai{fill:none;stroke:#f4c430;stroke-width:3}
+.batang{fill:#795548}.akar{fill:none;stroke:#795548;stroke-width:2.5}.daun-b{fill:#2e7d32}
+.tanduk{fill:none;stroke:#1a1a1a;stroke-width:5;stroke-linecap:round}.kepala-banteng{fill:#1a1a1a}.mata-b{fill:#fff}
+.tangkai{fill:none;stroke:#6d4c41;stroke-width:2}.bulir{fill:#e6b422;stroke:#b8860b;stroke-width:.8}
+.kapas{fill:#fff;stroke:#9e9e9e;stroke-width:1.2}.kelopak{fill:none;stroke:#2e7d32;stroke-width:2}
+.silagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.silacard{border:2px solid var(--bc,#c62828);border-radius:14px;padding:10px;background:var(--bcs,#fff5f5);display:flex;flex-direction:column;gap:4px}
+.silacard svg{width:100%;max-width:120px;align-self:center;background:transparent!important;border:0!important}
+.silacard .sno{font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.silacard b{font-size:1.05em}.silacard .lam{font-size:.82em;font-weight:700;color:#b8860b}
+.silacard small{font-size:.84em;line-height:1.45}
+.t5 .silacard{border-color:var(--b5);background:var(--b5s)}
+.p1{fill:#1a1a1a}.p2{fill:#c62828}.p3{fill:#2e7d32}.p4{fill:#8e1b1b}.p5{fill:#b8860b}
+.fig.bio .tw{fill:#fff}.fig.bio .big{font-size:20px}.fig.bio .big2{font-size:17px}.fig.bio .big3{font-size:30px}
+.hub{stroke:#9aa3b5;stroke-width:1.5}
+.akar-p{fill:none;stroke:#795548;stroke-width:6;stroke-linecap:round}.batang-p{fill:#8d6e63}.tajuk{fill:#66bb6a;stroke:#2e7d32;stroke-width:2}.buah{fill:#e53935}
+.hr0{fill:#fde2e2;stroke:#c62828}.hr1{fill:#fdeccf;stroke:#e08a00}.hr2{fill:#fff7c2;stroke:#c9a227}.hr3{fill:#e3f4d7;stroke:#5b9b2f}.hr4{fill:#d9f0f4;stroke:#2a8aa0}.hr5{fill:#e1e6fb;stroke:#4a5fc1}.hr6{fill:#efe2fb;stroke:#7b45c1}
+.pancasila-b{fill:#c62828}
+.n-praksis{fill:#e3f4d7;stroke:#5b9b2f;stroke-width:2}.n-instr{fill:#d9e8fb;stroke:#2c58d0;stroke-width:2}.n-dasar{fill:#c62828}
+.garis-waktu{stroke:#9aa3b5;stroke-width:4}
+.k-1{fill:#c62828}.k-2{fill:#e08a00}.k-3{fill:#2a8aa0}.k-4{fill:#2c58d0}.k-5{fill:#7b45c1}
+.kartu-w{fill:#fff;stroke:#d6dbe6;stroke-width:1.5}
+.am1{fill:#2c58d0}.am2{fill:#2a8aa0}.am3{fill:#7b45c1}.am4{fill:#c62828}
+.cap-k{font-size:.9em;margin:-4px 0 14px;opacity:.85}
+.atap{fill:#5d6b82}.lantai{fill:#5d6b82}
+.pl-leg{fill:#2c58d0}.pl-eks{fill:#e08a00}.pl-yud{fill:#7b45c1}
+.fig.bio .ikonbig{font-size:40px}.ikonmid{font-size:28px}
+.uud-b{fill:#c62828}.garis-s{stroke:#9aa3b5;stroke-width:2}
+.kt-leg{fill:#dbe6fb;stroke:#2c58d0;stroke-width:1.5}.kt-eks{fill:#fdeccf;stroke:#e08a00;stroke-width:1.5}.kt-yud{fill:#ece2fb;stroke:#7b45c1;stroke-width:1.5}.kt-yud2{fill:#f6f0fd;stroke:#7b45c1;stroke-width:1.5;stroke-dasharray:4 3}.kt-bpk{fill:#e3f4d7;stroke:#5b9b2f;stroke-width:1.5}
+.kt-h{fill:#d9f0f4;stroke:#2a8aa0;stroke-width:1.5}.panah-h{stroke:#2a8aa0;stroke-width:2}
+.kt-v0{fill:#d9f0f4;stroke:#2a8aa0;stroke-width:1.5}.kt-v1{fill:#e3f4d7;stroke:#5b9b2f;stroke-width:1.5}.kt-v2{fill:#fff7c2;stroke:#c9a227;stroke-width:1.5}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.prc{border:2px solid var(--b2);background:var(--b2s);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:3px}
+.prc .pi{font-size:1.6em}.prc small{opacity:.75;font-size:.82em}
+.lk0{fill:#e1e6fb}.lk1{fill:#d9f0f4}.lk2{fill:#e3f4d7}.lk3{fill:#fff7c2}.lk4{fill:#fde2e2}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f3"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fw"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f2"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f1"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f4"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f6"/></marker></defs></svg>
+<nav class="nav" aria-label="Navigasi bab">
+  <div class="nav-in">
+    <a href="index.html">← Semua mapel</a>
+    <a href="#mulai"><span>Mulai</span></a>
+    <a class="n5" href="#bab1"><span>1 · Nilai Pancasila</span></a>
+    <a class="n3" href="#bab2"><span>2 · Kedudukan &amp; Ideologi</span></a>
+    <a class="n1" href="#bab3"><span>3 · Konstitusi</span></a>
+    <a class="n4" href="#bab4"><span>4 · Lembaga Negara</span></a>
+    <a class="n2" href="#bab5"><span>5 · Demokrasi</span></a>
+  </div>
+</nav>
+<main>
+<header class="hero" id="mulai">
+  <span class="tag">Pendidikan Pancasila · ASAS Ganjil · Kamis, 3 Des · 07.30</span> <span class="cd" data-start="2026-12-03T07:30" data-end="2026-12-03T09:00"></span>
+  <h1>Rangkuman Pendidikan Pancasila Kelas 11</h1>
+  <p class="lead">Tiap bab dibuka dari <b>nol</b> dulu, pakai perumpamaan sehari-hari, baru masuk ke materi. Kotak kuning bertuliskan <b>"Cara hafal"</b> isinya jembatan keledai.</p>
+  <div class="map">
+    <a class="m5" href="#bab1"><b>Bab 1 · Nilai Pancasila</b><span>Lima sila & lambang, hubungan antarsila, contoh penerapan. <i>Kisi 1, 3, 5</i></span></a>
+    <a class="m3" href="#bab2"><b>Bab 2 · Kedudukan &amp; Ideologi Terbuka</b><span>Dasar negara, pandangan hidup, sumber hukum, ideologi terbuka. <i>Kisi 2, 4</i></span></a>
+    <a class="m1" href="#bab3"><b>Bab 3 · Konstitusi &amp; Amandemen</b><span>UUD 1945 → RIS → UUDS → UUD 1945, 4 kali amandemen. <i>Kisi 6, 7</i></span></a>
+    <a class="m4" href="#bab4"><b>Bab 4 · Lembaga Negara</b><span>Legislatif, eksekutif, yudikatif, MPR sampai KY, pembagian kekuasaan. <i>Kisi 8</i></span></a>
+    <a class="m2" href="#bab5"><b>Bab 5 · Demokrasi</b><span>Prinsip demokrasi di UUD 1945, perilaku demokratis di era medsos. <i>Kisi 9, 10</i></span></a>
+  </div>
+  <div class="jelas"><div class="jj"><span class="ji">🏫</span>Sebelum mulai: kamus kilat</div>
+  <p>Bayangin <b>Indonesia = sekolah besar</b>:</p>
+  <ul><li><span class="kk k5">Pancasila</span> = <b>nilai & visi sekolah</b> yang disepakati semua</li>
+  <li><span class="kk k1">UUD 1945 (konstitusi)</span> = <b>tata tertib utama</b>, aturan paling tinggi</li>
+  <li><span class="kk k2">Undang-undang</span> = <b>aturan turunan</b> yang lebih rinci, nggak boleh lawan tata tertib utama</li>
+  <li><span class="kk k4">Lembaga negara</span> = <b>OSIS, guru, kepala sekolah</b>: masing-masing punya tugas</li>
+  <li><span class="kk k3">Demokrasi</span> = cara milih dan mutusin bareng, kayak <b>pemilihan ketua kelas</b></li></ul></div>
+</header>
+
+<section class="t5" id="bab1">
+  <div class="bab x5"><div class="k">Bab 1 · Kisi no. 1, 3, 5</div><h2>Nilai-Nilai Pancasila</h2>
+  <p>Pancasila = <b>5 nilai dasar</b> yang disepakati jadi pegangan hidup bangsa Indonesia. Bab ini: apa isi tiap sila, gimana sila-sila itu nyambung, dan contohnya di kehidupan sehari-hari.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">🇮🇩</span>Mulai dari nol: Pancasila itu apa?</div>
+<p><span class="kk k5">Panca</span> = lima, <span class="kk k5">sila</span> = dasar / prinsip. Jadi Pancasila = <b>lima dasar</b>.</p>
+<p>Bayangin Indonesia itu <span class="kk k1">sekolah raksasa</span> yang muridnya beda agama, suku, bahasa. Biar nggak ribut, butuh <span class="kk k2">nilai bersama</span> yang disepakati semua. Nilai bersama itulah Pancasila. Disahkan <b>18 Agustus 1945</b> oleh PPKI, tercantum di <b>Pembukaan UUD 1945 alinea ke-4</b>.</p></div>
+
+  <h3 id="s1-1"><span class="no">1.1</span> Lima sila dan lambangnya</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🧠</span>Cara hafal urutan lambang</div><p><span class="kk k1">Bi</span>ntang · <span class="kk k3">Ra</span>ntai · <span class="kk k2">Be</span>ringin · <span class="kk k3">Ba</span>nteng · <span class="kk k4">Pa</span>di-kapas → <b>"BI-RA-BE-BA-PA"</b>. Nilainya: <b>Tuhan → Manusia → Persatuan → Rakyat → Adil</b>.</p></div>
+  <div class="silagrid"><div class="silacard s1"><svg viewBox="0 0 120 112" class="fig bio" role="img" aria-label="Lambang sila 1"><circle cx="60" cy="56" r="44" class="bg-hitam"/><polygon points="60.0,30.0 66.4,47.2 84.7,48.0 70.4,59.4 75.3,77.0 60.0,66.9 44.7,77.0 49.6,59.4 35.3,48.0 53.6,47.2" class="emas"/></svg><div class="sno">Sila 1</div><b>Ketuhanan</b><span class="lam">Bintang</span><small><i>Makna lambang:</i> cahaya iman, seperti bintang yang bersinar</small><small><i>Contoh:</i> beribadah sesuai agama, menghormati teman beda agama, tidak memaksakan agama</small></div><div class="silacard s2"><svg viewBox="0 0 120 112" class="fig bio" role="img" aria-label="Lambang sila 2"><circle cx="60" cy="56" r="44" class="bg-merah"/><rect x="73.0" y="49.0" width="14" height="14" rx="2" class="mata-rantai"/><circle cx="70.0" cy="73.3" r="7" class="mata-rantai"/><rect x="43.0" y="66.3" width="14" height="14" rx="2" class="mata-rantai"/><circle cx="40.0" cy="56.0" r="7" class="mata-rantai"/><rect x="43.0" y="31.7" width="14" height="14" rx="2" class="mata-rantai"/><circle cx="70.0" cy="38.7" r="7" class="mata-rantai"/></svg><div class="sno">Sila 2</div><b>Kemanusiaan</b><span class="lam">Rantai</span><small><i>Makna lambang:</i> mata rantai bulat (perempuan) & persegi (laki-laki) saling sambung = manusia saling butuh</small><small><i>Contoh:</i> menolong korban bencana, tidak membully, tidak diskriminasi, menghormati HAM</small></div><div class="silacard s3"><svg viewBox="0 0 120 112" class="fig bio" role="img" aria-label="Lambang sila 3"><circle cx="60" cy="56" r="44" class="bg-putih"/><rect x="56" y="56" width="8" height="22" class="batang"/><path d="M56,74 L48,80 M64,74 L72,80" class="akar"/><circle cx="60" cy="48" r="17" class="daun-b"/><circle cx="47" cy="56" r="11" class="daun-b"/><circle cx="73" cy="56" r="11" class="daun-b"/></svg><div class="sno">Sila 3</div><b>Persatuan</b><span class="lam">Pohon beringin</span><small><i>Makna lambang:</i> pohon besar yang rindang, akarnya menjalar ke mana-mana = tempat berteduh semua suku</small><small><i>Contoh:</i> bangga pakai produk dalam negeri, cinta tanah air, menghargai suku & budaya lain</small></div><div class="silacard s4"><svg viewBox="0 0 120 112" class="fig bio" role="img" aria-label="Lambang sila 4"><circle cx="60" cy="56" r="44" class="bg-merah"/><path d="M34,42 C30,26 46,26 48,38" class="tanduk"/><path d="M86,42 C90,26 74,26 72,38" class="tanduk"/><path d="M44,38 L76,38 C80,52 72,70 68,78 L52,78 C48,70 40,52 44,38Z" class="kepala-banteng"/><circle cx="53" cy="50" r="2.5" class="mata-b"/><circle cx="67" cy="50" r="2.5" class="mata-b"/><ellipse cx="56" cy="72" rx="2" ry="3" class="mata-b"/><ellipse cx="64" cy="72" rx="2" ry="3" class="mata-b"/></svg><div class="sno">Sila 4</div><b>Kerakyatan</b><span class="lam">Kepala banteng</span><small><i>Makna lambang:</i> banteng = hewan sosial yang suka berkumpul, seperti musyawarah</small><small><i>Contoh:</i> musyawarah kelas, menghargai hasil voting, ikut pemilu, tidak memaksakan pendapat</small></div><div class="silacard s5"><svg viewBox="0 0 120 112" class="fig bio" role="img" aria-label="Lambang sila 5"><circle cx="60" cy="56" r="44" class="bg-putih"/><path d="M48,80 C46,56 50,42 56,32" class="tangkai"/><ellipse cx="42.0" cy="72.0" rx="5" ry="2.6" transform="rotate(-30 42.0 72.0)" class="bulir"/><ellipse cx="52.0" cy="69.0" rx="5" ry="2.6" transform="rotate(30 52.0 69.0)" class="bulir"/><ellipse cx="43.3" cy="65.7" rx="5" ry="2.6" transform="rotate(-30 43.3 65.7)" class="bulir"/><ellipse cx="53.3" cy="62.7" rx="5" ry="2.6" transform="rotate(30 53.3 62.7)" class="bulir"/><ellipse cx="44.7" cy="59.3" rx="5" ry="2.6" transform="rotate(-30 44.7 59.3)" class="bulir"/><ellipse cx="54.7" cy="56.3" rx="5" ry="2.6" transform="rotate(30 54.7 56.3)" class="bulir"/><ellipse cx="46.0" cy="53.0" rx="5" ry="2.6" transform="rotate(-30 46.0 53.0)" class="bulir"/><ellipse cx="56.0" cy="50.0" rx="5" ry="2.6" transform="rotate(30 56.0 50.0)" class="bulir"/><ellipse cx="47.3" cy="46.7" rx="5" ry="2.6" transform="rotate(-30 47.3 46.7)" class="bulir"/><ellipse cx="57.3" cy="43.7" rx="5" ry="2.6" transform="rotate(30 57.3 43.7)" class="bulir"/><ellipse cx="48.7" cy="40.3" rx="5" ry="2.6" transform="rotate(-30 48.7 40.3)" class="bulir"/><ellipse cx="58.7" cy="37.3" rx="5" ry="2.6" transform="rotate(30 58.7 37.3)" class="bulir"/><path d="M74,80 C72,62 74,50 76,42" class="tangkai"/><circle cx="76" cy="40" r="6" class="kapas"/><path d="M70,43 l6,4 l6,-4" class="kelopak"/><circle cx="82" cy="54" r="6" class="kapas"/><path d="M76,57 l6,4 l6,-4" class="kelopak"/><circle cx="72" cy="60" r="6" class="kapas"/><path d="M66,63 l6,4 l6,-4" class="kelopak"/></svg><div class="sno">Sila 5</div><b>Keadilan sosial</b><span class="lam">Padi dan kapas</span><small><i>Makna lambang:</i> padi (pangan) & kapas (sandang) = kebutuhan pokok semua rakyat</small><small><i>Contoh:</i> gotong royong, tidak boros, menyeimbangkan hak & kewajiban, adil ke semua orang</small></div></div>
+
+  <h3 id="s1-2"><span class="no">1.2</span> Hubungan dan keterkaitan antarsila</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🔗</span>Kenapa sila-sila harus dihubungkan?</div><p>Lima sila itu <b>satu kesatuan utuh</b>, nggak boleh dipakai sebagian. Ada 2 cara melihat hubungannya:</p>
+<ul><li><span class="kk k1">Hierarkis piramidal</span> = kayak <b>bangunan rumah</b>: sila 1 fondasi, sila 5 atap. Urutannya nggak boleh dibalik</li>
+<li><span class="kk k2">Saling mengisi & mengkualifikasi</span> = kayak <b>5 jari dalam 1 genggaman</b>: tiap sila "mewarnai" sila lainnya</li></ul></div>
+  <figure class=""><svg viewBox="0 0 540 286" class="fig bio" role="img" aria-label="Hubungan hierarkis piramidal sila Pancasila"><rect x="20" y="236" width="340" height="38" rx="6" class="p1"/><text x="190" y="260" text-anchor="middle" class="lb bd tw">1 · Ketuhanan</text><rect x="48" y="192" width="284" height="38" rx="6" class="p2"/><text x="190" y="216" text-anchor="middle" class="lb bd tw">2 · Kemanusiaan</text><rect x="76" y="148" width="228" height="38" rx="6" class="p3"/><text x="190" y="172" text-anchor="middle" class="lb bd tw">3 · Persatuan</text><rect x="104" y="104" width="172" height="38" rx="6" class="p4"/><text x="190" y="128" text-anchor="middle" class="lb bd tw">4 · Kerakyatan</text><rect x="132" y="60" width="116" height="38" rx="6" class="p5"/><text x="190" y="84" text-anchor="middle" class="lb bd tw">5 · Keadilan sosial</text><line x1="388" y1="270" x2="388" y2="64" class="panah" marker-end="url(#ai)"/><text x="398" y="250" class="lb sm">paling dasar,</text><text x="398" y="266" class="lb sm">cakupan paling luas</text><text x="398" y="64" class="lb sm">tujuan akhir,</text><text x="398" y="80" class="lb sm">paling khusus</text></svg><figcaption>Gambar 1.2 · <b>Hierarkis piramidal</b>: sila di bawah jadi <b>dasar</b> buat sila di atasnya. Sila 1 mendasari sila 2–5, sila 2 didasari sila 1 dan mendasari sila 3–5, dan seterusnya. Makin ke atas makin khusus, sampai puncaknya <b>keadilan sosial</b> = tujuan akhir.</figcaption></figure>
+  <figure class=""><svg viewBox="0 0 520 280" class="fig bio" role="img" aria-label="Hubungan saling mengisi dan mengkualifikasi"><line x1="190" y1="30" x2="295" y2="106" class="hub"/><line x1="190" y1="30" x2="255" y2="229" class="hub"/><line x1="190" y1="30" x2="125" y2="229" class="hub"/><line x1="190" y1="30" x2="85" y2="106" class="hub"/><line x1="295" y1="106" x2="255" y2="229" class="hub"/><line x1="295" y1="106" x2="125" y2="229" class="hub"/><line x1="295" y1="106" x2="85" y2="106" class="hub"/><line x1="255" y1="229" x2="125" y2="229" class="hub"/><line x1="255" y1="229" x2="85" y2="106" class="hub"/><line x1="125" y1="229" x2="85" y2="106" class="hub"/><circle cx="190" cy="30" r="26" class="p1"/><text x="190" y="36" text-anchor="middle" class="lb bd tw big">1</text><circle cx="295" cy="106" r="26" class="p2"/><text x="295" y="112" text-anchor="middle" class="lb bd tw big">2</text><circle cx="255" cy="229" r="26" class="p3"/><text x="255" y="235" text-anchor="middle" class="lb bd tw big">3</text><circle cx="125" cy="229" r="26" class="p4"/><text x="125" y="235" text-anchor="middle" class="lb bd tw big">4</text><circle cx="85" cy="106" r="26" class="p5"/><text x="85" y="112" text-anchor="middle" class="lb bd tw big">5</text><text x="400" y="110" class="lb sm">tiap sila</text><text x="400" y="126" class="lb sm">nyambung ke</text><text x="400" y="142" class="lb sm">4 sila lainnya</text></svg><figcaption>Gambar 1.3 · <b>Saling mengisi dan mengkualifikasi</b>: tiap sila "mengandung" 4 sila lainnya. Contoh sila 2 dibaca lengkap: kemanusiaan yang <b>ber-Ketuhanan</b>, yang <b>ber-Persatuan</b>, yang <b>ber-Kerakyatan</b>, dan yang <b>ber-Keadilan sosial</b>.</figcaption></figure>
+  <div class="box tip"><span class="lbl">Jebakan soal</span><p>Pancasila itu <b>bulat dan utuh</b>. Kalau ada pilihan jawaban "sila-sila dapat diamalkan secara terpisah" atau "urutan sila dapat ditukar" → <b>salah</b>.</p></div>
+
+  <h3 id="s1-3"><span class="no">1.3</span> Implementasi nilai Pancasila sehari-hari</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🎯</span>Cara jawab soal kasus</div><p>Soal biasanya kasih <span class="kk k1">cerita perilaku</span> → kamu tebak <span class="kk k2">sila mana</span>, atau sebaliknya. Caranya: cari <span class="kk k4">kata kunci</span> di ceritanya, cocokin pakai tabel di bawah.</p></div>
+  <div class="tbl"><table>
+<tr><th>Kalau di soal ada kata kunci…</th><th>Berarti sila</th></tr>
+<tr><td>ibadah, toleransi agama, kebebasan beragama, tidak memaksakan agama</td><td><b>1</b> Ketuhanan</td></tr>
+<tr><td>HAM, menolong, empati, tidak membully, tidak diskriminasi, membela kebenaran</td><td><b>2</b> Kemanusiaan</td></tr>
+<tr><td>cinta tanah air, Bhinneka Tunggal Ika, produk dalam negeri, rela berkorban, tidak SARA</td><td><b>3</b> Persatuan</td></tr>
+<tr><td>musyawarah, mufakat, voting, pemilu, menghargai pendapat, tidak memaksakan kehendak</td><td><b>4</b> Kerakyatan</td></tr>
+<tr><td>adil, hak & kewajiban seimbang, gotong royong, tidak boros, kerja keras, menghargai karya orang</td><td><b>5</b> Keadilan sosial</td></tr>
+</table></div>
+  <div class="tbl"><table>
+<tr><th>Sila</th><th>Di rumah</th><th>Di sekolah</th><th>Di masyarakat / digital</th></tr>
+<tr><td><b>1</b></td><td>salat / doa bareng keluarga</td><td>doa sebelum belajar, hormati teman beda agama</td><td>jaga suasana saat tetangga beribadah, nggak nyebar konten menghina agama</td></tr>
+<tr><td><b>2</b></td><td>sayang ke anggota keluarga, bantu ART</td><td>nggak membully, bantu teman yang kesulitan</td><td>donasi korban bencana, nggak komen jahat di medsos</td></tr>
+<tr><td><b>3</b></td><td>rukun sama saudara</td><td>ikut upacara, temenan sama semua suku</td><td>kerja bakti, beli produk lokal, nggak memecah belah lewat hoaks</td></tr>
+<tr><td><b>4</b></td><td>musyawarah rencana liburan</td><td>pemilihan ketua kelas / OSIS secara jujur</td><td>datang ke TPS, terima hasil pemilu, kritik dengan santun</td></tr>
+<tr><td><b>5</b></td><td>bagi tugas rumah adil</td><td>piket kelas adil, nggak nyontek</td><td>bayar pajak, hemat, nggak monopoli, bantu warga kurang mampu</td></tr>
+</table></div>
+
+  <h3 id="s1-4"><span class="no">1.4</span> Penerapan nilai persatuan, kemanusiaan, kerakyatan, keadilan sosial</h3>
+  <div class="jelas"><div class="jj"><span class="ji">📌</span>Fokus kisi no. 5</div><p>Empat nilai ini yang paling sering jadi soal kasus. Pola soalnya: dikasih masalah di masyarakat → pilih <b>sikap yang paling tepat</b>. Jawaban yang benar biasanya yang <span class="kk k2">damai, adil, lewat musyawarah, dan sesuai hukum</span>, bukan yang emosional atau main hakim sendiri.</p></div>
+  <div class="kunci">
+    <div><b>Persatuan</b>utamakan kepentingan bangsa di atas pribadi / golongan</div>
+    <div><b>Kemanusiaan</b>perlakukan semua orang setara, hormati HAM</div>
+    <div><b>Kerakyatan</b>putuskan bareng lewat musyawarah, hargai hasilnya</div>
+    <div><b>Keadilan sosial</b>hak & kewajiban seimbang, semua dapat kesempatan sama</div>
+  </div>
+  <div class="box why"><span class="lbl">Contoh soal kasus</span><p>Di grup kelas ada yang nyebar video hoaks yang menjelekkan suku tertentu. Sikap paling tepat? → <b>Nggak ikut nyebar, kasih tahu itu hoaks dengan sopan, laporkan ke admin/guru</b>. Ini nilai <b>persatuan</b> (nggak memecah belah) dan <b>kemanusiaan</b> (nggak merendahkan orang lain).</p></div>
+</section>
+
+<section class="t3" id="bab2">
+  <div class="bab x3"><div class="k">Bab 2 · Kisi no. 2, 4</div><h2>Kedudukan, Fungsi &amp; Ideologi Terbuka</h2>
+  <p>Pancasila "dipakai buat apa" di negara ini, dan kenapa dia bisa tetap relevan dari 1945 sampai zaman HP.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">🏛️</span>Mulai dari nol: kedudukan vs fungsi</div><p><span class="kk k1">Kedudukan</span> = <b>posisi</b> Pancasila (dia itu "apa" buat negara). <span class="kk k2">Fungsi</span> = <b>gunanya</b> (dia "ngapain"). Di soal, dua istilah ini sering dipakai bareng, jadi cukup hafal daftarnya.</p></div>
+
+  <h3 id="s2-1"><span class="no">2.1</span> Kedudukan dan fungsi Pancasila</h3>
+  <figure class=""><svg viewBox="0 0 600 362" class="fig bio" role="img" aria-label="Pohon kedudukan Pancasila"><path d="M250,300 C230,330 200,340 170,350 M250,300 C270,330 300,340 330,352 M250,300 L250,352" class="akar-p"/>
+<rect x="236" y="170" width="28" height="134" rx="6" class="batang-p"/>
+<circle cx="250" cy="110" r="78" class="tajuk"/><circle cx="182" cy="140" r="46" class="tajuk"/><circle cx="318" cy="140" r="46" class="tajuk"/>
+<circle cx="210" cy="90" r="8" class="buah"/><circle cx="290" cy="80" r="8" class="buah"/><circle cx="250" cy="140" r="8" class="buah"/><circle cx="176" cy="150" r="8" class="buah"/><circle cx="322" cy="152" r="8" class="buah"/><circle cx="260" cy="60" r="8" class="buah"/><line x1="250" y1="330" x2="360" y2="330" class="ld"/><circle cx="250" cy="330" r="2.2" class="ldd"/><text x="364" y="334" text-anchor="start" class="lb ">AKAR = dasar negara</text><line x1="250" y1="240" x2="360" y2="240" class="ld"/><circle cx="250" cy="240" r="2.2" class="ldd"/><text x="364" y="244" text-anchor="start" class="lb ">BATANG = ideologi negara</text><line x1="300" y1="90" x2="360" y2="40" class="ld"/><circle cx="300" cy="90" r="2.2" class="ldd"/><text x="364" y="44" text-anchor="start" class="lb ">BUAH = pandangan hidup (perilaku)</text><text x="20" y="330" class="lb sm">fondasi hukum,</text><text x="20" y="346" class="lb sm">nggak boleh diganti</text><text x="20" y="240" class="lb sm">arah & cita-cita</text><text x="20" y="256" class="lb sm">bangsa</text></svg><figcaption>Gambar 2.1 · Tiga kedudukan utama Pancasila, dibayangin jadi pohon. <b>Akar</b> nopang semuanya (dasar negara), <b>batang</b> nentuin arah tumbuh (ideologi), <b>buah</b> kelihatan sehari-hari (pandangan hidup).</figcaption></figure>
+  <div class="tbl"><table>
+<tr><th>Kedudukan / fungsi</th><th>Artinya (bahasa gampang)</th><th>Dasar / bukti</th></tr>
+<tr><td><b>Dasar negara</b></td><td>fondasi buat ngatur negara dan semua hukumnya</td><td>Pembukaan UUD 1945 alinea 4</td></tr>
+<tr><td><b>Sumber dari segala sumber hukum</b></td><td>semua aturan (UU, perda, dll.) nggak boleh bertentangan sama Pancasila</td><td>UU No. 12 Tahun 2011 Pasal 2</td></tr>
+<tr><td><b>Ideologi negara</b></td><td>cita-cita dan arah yang mau dicapai bangsa</td><td>–</td></tr>
+<tr><td><b>Pandangan hidup bangsa</b></td><td>petunjuk cara bersikap dan berperilaku sehari-hari</td><td>–</td></tr>
+<tr><td><b>Jiwa bangsa</b></td><td>semangat yang bikin bangsa Indonesia tetap hidup</td><td>–</td></tr>
+<tr><td><b>Kepribadian bangsa</b></td><td>ciri khas yang bedain Indonesia dari bangsa lain (ramah, gotong royong)</td><td>–</td></tr>
+<tr><td><b>Perjanjian luhur bangsa</b></td><td>kesepakatan para pendiri bangsa yang harus dijaga</td><td>disahkan PPKI 18 Agustus 1945</td></tr>
+<tr><td><b>Pemersatu bangsa</b></td><td>alat yang menyatukan perbedaan suku, agama, budaya</td><td>–</td></tr>
+</table></div>
+  <div class="jelas"><div class="jj"><span class="ji">🎯</span>Paling sering keluar</div><p><span class="kk k3">Dasar negara</span> → dasar <b>hukum</b> & penyelenggaraan negara. <span class="kk k1">Pandangan hidup</span> → pedoman <b>perilaku</b> sehari-hari. <span class="kk k4">Sumber dari segala sumber hukum</span> → semua aturan harus <b>sejalan</b> sama Pancasila. Kata kunci di soal: "hukum/peraturan" = dasar negara, "sikap/perilaku" = pandangan hidup.</p></div>
+  <figure class=""><svg viewBox="0 0 560 340" class="fig bio" role="img" aria-label="Hierarki peraturan perundang-undangan"><rect x="180" y="62" width="160" height="32" rx="6" class="hr0"/><text x="260" y="83" text-anchor="middle" class="lb bd">1. UUD NRI 1945</text><rect x="154" y="100" width="212" height="32" rx="6" class="hr1"/><text x="260" y="121" text-anchor="middle" class="lb bd">2. Ketetapan MPR</text><rect x="128" y="138" width="264" height="32" rx="6" class="hr2"/><text x="260" y="159" text-anchor="middle" class="lb bd">3. UU / Perppu</text><rect x="102" y="176" width="316" height="32" rx="6" class="hr3"/><text x="260" y="197" text-anchor="middle" class="lb bd">4. Peraturan Pemerintah</text><rect x="76" y="214" width="368" height="32" rx="6" class="hr4"/><text x="260" y="235" text-anchor="middle" class="lb bd">5. Peraturan Presiden</text><rect x="50" y="252" width="420" height="32" rx="6" class="hr5"/><text x="260" y="273" text-anchor="middle" class="lb bd">6. Perda Provinsi</text><rect x="24" y="290" width="472" height="32" rx="6" class="hr6"/><text x="260" y="311" text-anchor="middle" class="lb bd">7. Perda Kabupaten/Kota</text><rect x="170" y="10" width="180" height="38" rx="19" class="pancasila-b"/><text x="260" y="34" text-anchor="middle" class="lb bd tw">PANCASILA</text><line x1="260" y1="48" x2="260" y2="60" class="panah" marker-end="url(#ai)"/><text x="360" y="34" class="lb sm">sumber dari segala sumber hukum</text></svg><figcaption>Gambar 2.2 · Urutan peraturan (UU No. 12 Tahun 2011). Pancasila ada <b>di atas semuanya</b> sebagai sumber. Aturan yang di bawah <b>nggak boleh bertentangan</b> sama yang di atasnya.</figcaption></figure>
+  <div class="box tip"><span class="lbl">Cara hafal urutan peraturan</span><p><b>"U-T-U-P-P-P-P"</b> → <b>U</b>UD · <b>T</b>AP MPR · <b>U</b>U · <b>P</b>P · <b>P</b>erpres · <b>P</b>erda Prov · <b>P</b>erda Kab/Kota. Ingat "UTU + 4P".</p></div>
+
+  <h3 id="s2-2"><span class="no">2.2</span> Pancasila sebagai ideologi terbuka</h3>
+  <div class="jelas"><div class="jj"><span class="ji">💡</span>Ideologi itu apa?</div><p><span class="kk k1">Ideologi</span> = <b>ide</b> (gagasan) + <b>logos</b> (ilmu) → kumpulan gagasan dan cita-cita yang jadi <b>arah</b> hidup suatu bangsa. Ada 2 jenis:</p>
+<ul><li><span class="kk k2">Terbuka</span>: nilainya dari <b>masyarakat sendiri</b>, bisa menyesuaikan zaman, nggak dipaksakan. Contoh: <b>Pancasila</b></li>
+<li><span class="kk k3">Tertutup</span>: nilainya dipaksakan <b>penguasa</b>, kaku, nggak boleh dikritik. Contoh: komunisme, fasisme</li></ul></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Ideologi terbuka</th><th>Ideologi tertutup</th></tr>
+    <tr><td>Asal nilai</td><td>digali dari budaya masyarakat sendiri</td><td>dibuat dan dipaksakan penguasa/golongan</td></tr>
+    <tr><td>Sifat</td><td>dinamis, bisa menyesuaikan zaman</td><td>kaku, mutlak</td></tr>
+    <tr><td>Hak rakyat</td><td>dihargai, boleh berpendapat</td><td>dikorbankan demi ideologi</td></tr>
+    <tr><td>Contoh</td><td>Pancasila</td><td>komunisme, fasisme</td></tr>
+  </table></div>
+  <figure class=""><svg viewBox="0 0 600 330" class="fig bio" role="img" aria-label="Tiga lapis nilai ideologi terbuka"><circle cx="200" cy="170" r="150" class="n-praksis"/><circle cx="200" cy="170" r="100" class="n-instr"/><circle cx="200" cy="170" r="50" class="n-dasar"/><text x="200" y="166" text-anchor="middle" class="lb bd tw">Nilai</text><text x="200" y="184" text-anchor="middle" class="lb bd tw">DASAR</text><text x="200" y="98" text-anchor="middle" class="lb bd">Nilai INSTRUMENTAL</text><text x="200" y="40" text-anchor="middle" class="lb bd">Nilai PRAKSIS</text><text x="370" y="150" class="lb sm bd c5">dasar = 5 sila → TETAP</text><text x="370" y="180" class="lb sm bd c1">instrumental = UU, kebijakan</text><text x="370" y="196" class="lb sm">→ boleh diubah sesuai zaman</text><text x="370" y="226" class="lb sm bd c2">praksis = perilaku nyata</text><text x="370" y="242" class="lb sm">→ terus berkembang</text></svg><figcaption>Gambar 2.3 · Kenapa Pancasila disebut <b>terbuka</b>? Karena cuma <b>intinya</b> (nilai dasar) yang tetap. Cara pelaksanaannya (instrumental) dan perilakunya (praksis) boleh menyesuaikan zaman.</figcaption></figure>
+  <div class="box tip"><span class="lbl">Cara hafal 3 nilai: "DIP"</span><p><b>D</b>asar (tetap) → <b>I</b>nstrumental (aturan pelaksanaan) → <b>P</b>raksis (perilaku). Contoh: nilai dasar "keadilan sosial" → instrumental: UU tentang BPJS → praksis: warga dapat layanan kesehatan.</p></div>
+  <div class="kunci">
+    <div><b>Dimensi realitas</b>nilainya berasal dari kenyataan hidup masyarakat Indonesia sendiri</div>
+    <div><b>Dimensi idealisme</b>berisi cita-cita dan harapan yang mau dicapai bangsa</div>
+    <div><b>Dimensi fleksibilitas</b>bisa menyesuaikan perkembangan zaman tanpa mengubah nilai dasar</div>
+  </div>
+  <div class="box tip"><span class="lbl">Cara hafal 3 dimensi: "RIF"</span><p><b>R</b>ealitas (dari kenyataan) · <b>I</b>dealisme (cita-cita) · <b>F</b>leksibilitas (ikut zaman).</p></div>
+  <div class="box why"><span class="lbl">Terbuka, tapi ada batasnya</span><p>Keterbukaan Pancasila tetap dibatasi: nggak boleh mengganggu <b>stabilitas nasional</b>, <b>dilarang ideologi komunisme / marxisme-leninisme</b> (TAP MPRS No. XXV/1966), nggak boleh paham ekstrem yang bertentangan dengan Pancasila, dan perubahan aturan harus lewat <b>kesepakatan (konsensus)</b>.</p></div>
+</section>
+
+<section class="t1" id="bab3">
+  <div class="bab x1"><div class="k">Bab 3 · Kisi no. 6, 7</div><h2>Konstitusi &amp; Amandemen UUD 1945</h2>
+  <p>Konstitusi apa aja yang pernah dipakai Indonesia, dan apa yang berubah waktu UUD 1945 diamandemen.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">📜</span>Mulai dari nol: konstitusi itu apa?</div><p><span class="kk k1">Konstitusi</span> = <b>aturan dasar tertinggi</b> sebuah negara. Ibarat <b>tata tertib utama sekolah</b>: semua aturan lain (aturan kelas, aturan ekskul) harus ngikut dan nggak boleh bertentangan.</p>
+<p>Konstitusi yang <span class="kk k2">tertulis</span> disebut <b>Undang-Undang Dasar (UUD)</b>. Isinya: bentuk negara, siapa yang pegang kekuasaan, hak warga negara.</p>
+<p>Dua istilah yang sering muncul: <span class="kk k3">bentuk negara</span> (kesatuan = 1 pemerintah pusat / serikat = gabungan negara bagian) dan <span class="kk k4">sistem pemerintahan</span> (presidensial = presiden yang memimpin pemerintahan / parlementer = perdana menteri yang memimpin).</p></div>
+
+  <h3 id="s3-1"><span class="no">3.1</span> Perkembangan konstitusi di Indonesia</h3>
+  <figure class=""><svg viewBox="0 0 580 484" class="fig bio" role="img" aria-label="Perkembangan konstitusi Indonesia"><line x1="60" y1="30" x2="60" y2="460" class="garis-waktu"/><circle cx="60" cy="70" r="22" class="k-1"/><text x="60" y="77" text-anchor="middle" class="lb bd tw big">1</text><rect x="100" y="30" width="460" height="90" rx="12" class="kartu-w"/><text x="118" y="58" class="lb bd big2">UUD 1945</text><text x="118" y="80" class="lb sm">18 Ags 1945 – 27 Des 1949</text><text x="118" y="104" class="lb sm"><tspan class="bd">Bentuk:</tspan> Kesatuan   <tspan class="bd">Sistem:</tspan> Presidensial*</text><circle cx="60" cy="180" r="22" class="k-2"/><text x="60" y="187" text-anchor="middle" class="lb bd tw big">2</text><rect x="100" y="140" width="460" height="90" rx="12" class="kartu-w"/><text x="118" y="168" class="lb bd big2">Konstitusi RIS</text><text x="118" y="190" class="lb sm">27 Des 1949 – 17 Ags 1950</text><text x="118" y="214" class="lb sm"><tspan class="bd">Bentuk:</tspan> Serikat (federal)   <tspan class="bd">Sistem:</tspan> Parlementer</text><circle cx="60" cy="290" r="22" class="k-3"/><text x="60" y="297" text-anchor="middle" class="lb bd tw big">3</text><rect x="100" y="250" width="460" height="90" rx="12" class="kartu-w"/><text x="118" y="278" class="lb bd big2">UUDS 1950</text><text x="118" y="300" class="lb sm">17 Ags 1950 – 5 Juli 1959</text><text x="118" y="324" class="lb sm"><tspan class="bd">Bentuk:</tspan> Kesatuan   <tspan class="bd">Sistem:</tspan> Parlementer</text><circle cx="60" cy="400" r="22" class="k-4"/><text x="60" y="407" text-anchor="middle" class="lb bd tw big">4</text><rect x="100" y="360" width="460" height="90" rx="12" class="kartu-w"/><text x="118" y="388" class="lb bd big2">UUD 1945</text><text x="118" y="410" class="lb sm">5 Juli 1959 – sekarang</text><text x="118" y="434" class="lb sm"><tspan class="bd">Bentuk:</tspan> Kesatuan   <tspan class="bd">Sistem:</tspan> Presidensial</text><text x="118" y="474" class="lb sm">* praktiknya sempat jadi parlementer sejak Maklumat Pemerintah 14 Nov 1945</text></svg><figcaption>Gambar 3.1 · Indonesia pernah pakai <b>3 konstitusi dalam 4 periode</b>. UUD 1945 berlaku <b>dua kali</b>: di awal kemerdekaan, lalu balik lagi lewat <b>Dekrit Presiden 5 Juli 1959</b>.</figcaption></figure>
+  <div class="box tip"><span class="lbl">Cara hafal urutan: "U-R-S-U"</span><p><b>U</b>UD 1945 → <b>R</b>IS → UUD<b>S</b> 1950 → <b>U</b>UD 1945 lagi. Jembatan: <b>"Usai Rapat, Siswa Ulangan"</b>. Tanggal pergantian: <b>27 Des 1949</b>, <b>17 Ags 1950</b>, <b>5 Juli 1959</b>.</p></div>
+  <div class="tahap sb1" id="stepKonst" data-n="5"><div class="stab"><span class="sbab">📜 Kenapa konstitusinya ganti-ganti?</span><span class="tcount">1 / 5</span></div><div class="tpanel" data-i="0"><div class="tjudul"><span class="tno">1</span>1945: UUD 1945 disahkan</div><svg viewBox="0 0 520 120" class="fig bio" role="img" aria-label="tahap konstitusi"><rect x="20" y="20" width="480" height="80" rx="14" class="k-1"/><text x="260" y="56" text-anchor="middle" class="lb bd tw big2">18 Agustus 1945</text><text x="260" y="80" text-anchor="middle" class="lb tw">PPKI mengesahkan UUD 1945</text></svg><p class="tcap">Sehari setelah merdeka, <b>PPKI</b> mengesahkan UUD 1945 sebagai konstitusi pertama.</p></div><div class="tpanel" data-i="1"><div class="tjudul"><span class="tno">2</span>1949: jadi RIS</div><svg viewBox="0 0 520 120" class="fig bio" role="img" aria-label="tahap konstitusi"><rect x="20" y="20" width="480" height="80" rx="14" class="k-2"/><text x="260" y="56" text-anchor="middle" class="lb bd tw big2">KMB 1949</text><text x="260" y="80" text-anchor="middle" class="lb tw">Belanda mengakui kedaulatan, tapi bentuknya serikat</text></svg><p class="tcap">Hasil <b>Konferensi Meja Bundar (KMB)</b>: Indonesia jadi <b>Republik Indonesia Serikat</b> (negara federal), pakai <b>Konstitusi RIS</b>.</p></div><div class="tpanel" data-i="2"><div class="tjudul"><span class="tno">3</span>1950: balik ke kesatuan</div><svg viewBox="0 0 520 120" class="fig bio" role="img" aria-label="tahap konstitusi"><rect x="20" y="20" width="480" height="80" rx="14" class="k-3"/><text x="260" y="56" text-anchor="middle" class="lb bd tw big2">17 Agustus 1950</text><text x="260" y="80" text-anchor="middle" class="lb tw">rakyat mau negara kesatuan lagi → UUDS 1950</text></svg><p class="tcap">Banyak daerah ingin kembali ke <b>negara kesatuan</b>. Dipakai <b>UUD Sementara 1950</b>, sambil nunggu <b>Konstituante</b> bikin UUD baru.</p></div><div class="tpanel" data-i="3"><div class="tjudul"><span class="tno">4</span>1959: Dekrit Presiden</div><svg viewBox="0 0 520 120" class="fig bio" role="img" aria-label="tahap konstitusi"><rect x="20" y="20" width="480" height="80" rx="14" class="k-4"/><text x="260" y="56" text-anchor="middle" class="lb bd tw big2">Dekrit 5 Juli 1959</text><text x="260" y="80" text-anchor="middle" class="lb tw">Konstituante gagal → kembali ke UUD 1945</text></svg><p class="tcap">Konstituante <b>gagal</b> menyusun UUD baru. Presiden Soekarno mengeluarkan <b>Dekrit 5 Juli 1959</b>: (1) bubarkan Konstituante, (2) berlakunya kembali UUD 1945 dan tidak berlakunya UUDS 1950, (3) bentuk MPRS dan DPAS.</p></div><div class="tpanel" data-i="4"><div class="tjudul"><span class="tno">5</span>1999–2002: diamandemen</div><svg viewBox="0 0 520 120" class="fig bio" role="img" aria-label="tahap konstitusi"><rect x="20" y="20" width="480" height="80" rx="14" class="k-5"/><text x="260" y="56" text-anchor="middle" class="lb bd tw big2">Reformasi 1998</text><text x="260" y="80" text-anchor="middle" class="lb tw">UUD 1945 diubah 4 kali oleh MPR</text></svg><p class="tcap">Setelah reformasi, UUD 1945 tetap dipakai tapi <b>diubah 4 kali</b> (amandemen) supaya kekuasaan nggak terpusat di satu tangan.</p></div><div class="kontrol"><button type="button" class="kbtn tprev">← Sebelumnya</button><span class="titik"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="kbtn utama tnext">Berikutnya →</button></div></div>
+
+  <h3 id="s3-2"><span class="no">3.2</span> Perubahan (amandemen) UUD 1945</h3>
+  <div class="jelas"><div class="jj"><span class="ji">🔧</span>Kenapa harus diamandemen?</div><p>Setelah <b>reformasi 1998</b>, banyak yang sadar UUD 1945 versi asli punya kelemahan:</p>
+<ul><li>kekuasaan presiden <span class="kk k3">terlalu besar</span> dan <span class="kk k3">nggak ada batas masa jabatan</span></li>
+<li><span class="kk k3">MPR</span> jadi lembaga tertinggi, jadi nggak ada yang ngimbangin</li>
+<li>banyak pasal yang <b>bisa ditafsirkan macam-macam</b></li>
+<li>perlindungan <b>HAM</b> masih sedikit</li></ul>
+<p>Amandemen = <span class="kk k2">mengubah sebagian</span> isi UUD, bukan mengganti total. Yang berwenang: <span class="kk k1">MPR</span> (Pasal 3 dan 37).</p></div>
+  <figure class=""><svg viewBox="0 0 580 216" class="fig bio" role="img" aria-label="Empat kali amandemen UUD 1945"><rect x="20" y="20" width="128" height="180" rx="12" class="am1"/><text x="84" y="58" text-anchor="middle" class="lb bd tw big3">I</text><text x="84" y="84" text-anchor="middle" class="lb bd tw">19 Okt 1999</text><text x="84" y="118" text-anchor="middle" class="lb sm tw">Kurangi</text><text x="84" y="136" text-anchor="middle" class="lb sm tw">kekuasaan</text><text x="84" y="154" text-anchor="middle" class="lb sm tw">presiden</text><rect x="160" y="20" width="128" height="180" rx="12" class="am2"/><text x="224" y="58" text-anchor="middle" class="lb bd tw big3">II</text><text x="224" y="84" text-anchor="middle" class="lb bd tw">18 Ags 2000</text><text x="224" y="118" text-anchor="middle" class="lb sm tw">Daerah & HAM</text><rect x="300" y="20" width="128" height="180" rx="12" class="am3"/><text x="364" y="58" text-anchor="middle" class="lb bd tw big3">III</text><text x="364" y="84" text-anchor="middle" class="lb bd tw">9 Nov 2001</text><text x="364" y="118" text-anchor="middle" class="lb sm tw">Lembaga baru &</text><text x="364" y="136" text-anchor="middle" class="lb sm tw">pilpres</text><text x="364" y="154" text-anchor="middle" class="lb sm tw">langsung</text><rect x="440" y="20" width="128" height="180" rx="12" class="am4"/><text x="504" y="58" text-anchor="middle" class="lb bd tw big3">IV</text><text x="504" y="84" text-anchor="middle" class="lb bd tw">10 Ags 2002</text><text x="504" y="118" text-anchor="middle" class="lb sm tw">Hapus DPA,</text><text x="504" y="136" text-anchor="middle" class="lb sm tw">pendidikan 20%</text></svg><figcaption>Gambar 3.2 · 4 kali amandemen oleh <b>MPR</b>, tiap tahun berturut-turut <b>1999 → 2000 → 2001 → 2002</b>.</figcaption></figure>
+  <div class="tbl"><table><tr><th>Amandemen</th><th>Tanggal</th><th>Isi penting</th></tr><tr><td><b>I</b></td><td>19 Okt 1999</td><td>masa jabatan max 2 periode, DPR pegang kekuasaan bikin UU</td></tr><tr><td><b>II</b></td><td>18 Ags 2000</td><td>otonomi daerah, bab HAM (Pasal 28A–28J), wilayah, lambang negara</td></tr><tr><td><b>III</b></td><td>9 Nov 2001</td><td>MPR bukan lembaga tertinggi, presiden dipilih langsung, lahir DPD, MK, KY, aturan pemakzulan</td></tr><tr><td><b>IV</b></td><td>10 Ags 2002</td><td>DPA dihapus, anggaran pendidikan min. 20%, perekonomian, bank sentral, tata cara ubah UUD</td></tr></table></div>
+  <div class="box tip"><span class="lbl">Cara hafal amandemen</span><p>Tahun: <b>99 → 00 → 01 → 02</b> (berurutan). Bulan: <b>Okt, Ags, Nov, Ags</b> → <b>"O-A-N-A"</b>. Isi: I <b>presiden dibatasi</b> · II <b>daerah + HAM</b> · III <b>lembaga baru + pilpres langsung</b> · IV <b>DPA dihapus + pendidikan 20%</b>.</p></div>
+  <div class="kunci">
+    <div><b>1 · Pembukaan</b>tidak diubah</div>
+    <div><b>2 · NKRI</b>tetap negara kesatuan</div>
+    <div><b>3 · Presidensial</b>dipertegas</div>
+    <div><b>4 · Penjelasan</b>dihapus, isinya dimasukkan ke pasal</div>
+    <div><b>5 · Adendum</b>cara mengubah: pasal lama tetap ada, perubahan ditambahkan</div>
+  </div>
+  <p class="cap-k">⬆ <b>5 kesepakatan dasar MPR</b> sebelum amandemen. Paling sering ditanya: <b>Pembukaan nggak boleh diubah</b> (karena ada Pancasila di dalamnya).</p>
+  <div class="tbl"><table>
+    <tr><th></th><th>Sebelum amandemen</th><th>Sesudah amandemen</th></tr>
+    <tr><td>Kedaulatan rakyat</td><td>dilakukan sepenuhnya oleh MPR</td><td>dilaksanakan <b>menurut UUD</b> (Pasal 1 ayat 2)</td></tr>
+    <tr><td>MPR</td><td>lembaga <b>tertinggi</b></td><td>lembaga tinggi, <b>sejajar</b> dengan lembaga lain</td></tr>
+    <tr><td>Presiden dipilih</td><td>oleh MPR</td><td><b>langsung oleh rakyat</b></td></tr>
+    <tr><td>Masa jabatan presiden</td><td>5 tahun, bisa dipilih lagi terus</td><td>5 tahun, <b>maksimal 2 periode</b></td></tr>
+    <tr><td>DPA</td><td>ada</td><td><b>dihapus</b></td></tr>
+    <tr><td>DPD, MK, KY</td><td>belum ada</td><td><b>dibentuk</b></td></tr>
+    <tr><td>HAM</td><td>sedikit pasal</td><td>bab khusus <b>Pasal 28A–28J</b></td></tr>
+  </table></div>
+</section>
+
+<section class="t4" id="bab4">
+  <div class="bab x4"><div class="k">Bab 4 · Kisi no. 8</div><h2>Lembaga Negara &amp; Pembagian Kekuasaan</h2>
+  <p>Siapa yang bikin aturan, siapa yang jalanin, siapa yang jadi "wasit". Ini bagian yang sering ketuker, jadi kita mulai dari dasarnya.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">⚽</span>Mulai dari nol: kenapa kekuasaan harus dibagi?</div><p>Bayangin pertandingan <b>sepak bola</b>. Kalau yang <b>bikin aturan</b>, yang <b>main</b>, dan yang jadi <b>wasit</b> itu orang yang sama, pasti curang. Negara juga gitu, jadi kekuasaannya dibagi 3:</p>
+<ul><li><span class="kk k1">Legislatif</span> = <b>pembuat aturan</b> (bikin undang-undang). Kayak <b>FIFA</b> yang bikin aturan main</li>
+<li><span class="kk k4">Eksekutif</span> = <b>pelaksana aturan</b> (jalanin pemerintahan). Kayak <b>pemain</b> di lapangan</li>
+<li><span class="kk k5">Yudikatif</span> = <b>pengadil</b> (yang memutus kalau ada pelanggaran). Kayak <b>wasit</b></li></ul></div>
+  <div class="jelas"><div class="jj"><span class="ji">🧠</span>Cara biar nggak ketuker lagi</div><ul><li><span class="kk k1">LEGIS</span>latif → mirip <b>legislasi</b> / <i>lex</i> = hukum → <b>bikin hukum (UU)</b></li>
+<li><span class="kk k4">EKSEKU</span>tif → mirip <b>eksekusi</b> → <b>menjalankan</b></li>
+<li><span class="kk k5">YUDI</span>katif → mirip <b>yudisial</b> / <i>judge</i> = hakim → <b>mengadili</b></li></ul></div>
+
+  <h3 id="s4-1"><span class="no">4.1</span> Trias politica</h3>
+  <figure class=""><svg viewBox="0 0 560 340" class="fig bio" role="img" aria-label="Trias politica di Indonesia"><path d="M20,90 L280,20 L540,90Z" class="atap"/><text x="280" y="72" text-anchor="middle" class="lb bd tw">UUD 1945</text><rect x="30" y="96" width="150" height="190" rx="10" class="pl-leg"/><text x="105" y="130" text-anchor="middle" class="lb bd tw big2">Legislatif</text><text x="105" y="200" text-anchor="middle" class="lb tw ikonbig">📝</text><text x="105" y="262" text-anchor="middle" class="lb bd tw">MEMBUAT UU</text><rect x="205" y="96" width="150" height="190" rx="10" class="pl-eks"/><text x="280" y="130" text-anchor="middle" class="lb bd tw big2">Eksekutif</text><text x="280" y="200" text-anchor="middle" class="lb tw ikonbig">⚙️</text><text x="280" y="262" text-anchor="middle" class="lb bd tw">MENJALANKAN UU</text><rect x="380" y="96" width="150" height="190" rx="10" class="pl-yud"/><text x="455" y="130" text-anchor="middle" class="lb bd tw big2">Yudikatif</text><text x="455" y="200" text-anchor="middle" class="lb tw ikonbig">⚖️</text><text x="455" y="262" text-anchor="middle" class="lb bd tw">MENGADILI</text><rect x="20" y="286" width="520" height="16" rx="4" class="lantai"/><text x="105" y="326" text-anchor="middle" class="lb sm bd">MPR · DPR · DPD</text><text x="280" y="326" text-anchor="middle" class="lb sm bd">Presiden + Wapres</text><text x="455" y="326" text-anchor="middle" class="lb sm bd">MA · MK</text></svg><figcaption>Gambar 4.1 · <b>Trias politica</b> (Montesquieu): kekuasaan negara dibagi 3 biar nggak ada yang <b>sewenang-wenang</b>. Di Indonesia ditambah <b>BPK</b> (eksaminatif = pemeriksa keuangan) dan <b>KY</b> (pengawas hakim).</figcaption></figure>
+  <div class="box why"><span class="lbl">Pemisahan atau pembagian?</span><p>Indonesia memakai <b>pembagian kekuasaan</b> (<i>distribution of power</i>), bukan <b>pemisahan murni</b> (<i>separation of power</i>). Artinya lembaga-lembaga tetap <b>kerja sama</b>. Contoh: UU dibuat <b>DPR bersama Presiden</b>. Kalau di soal ada pilihan "Indonesia menganut pemisahan kekuasaan secara murni" → <b>salah</b>.</p></div>
+  <div class="box tip"><span class="lbl">Tokohnya</span><p><b>John Locke</b>: legislatif, eksekutif, <b>federatif</b> (urusan luar negeri). <b>Montesquieu</b>: legislatif, eksekutif, <b>yudikatif</b> → ini yang disebut <b>trias politica</b>.</p></div>
+
+  <h3 id="s4-2"><span class="no">4.2</span> Lembaga negara dan tugasnya</h3>
+  <figure class=""><svg viewBox="0 0 560 266" class="fig bio" role="img" aria-label="Struktur lembaga negara setelah amandemen"><rect x="180" y="10" width="200" height="40" rx="10" class="uud-b"/><text x="280" y="36" text-anchor="middle" class="lb bd tw">UUD NRI 1945</text><line x1="40" y1="76" x2="520" y2="76" class="garis-s"/><line x1="280" y1="50" x2="280" y2="76" class="garis-s"/><line x1="52" y1="76" x2="52" y2="92" class="garis-s"/><rect x="10" y="92" width="84" height="54" rx="10" class="kt-leg"/><text x="52.0" y="116" text-anchor="middle" class="lb bd">MPR</text><text x="52.0" y="134" text-anchor="middle" class="lb sm">DPR + DPD</text><line x1="142" y1="76" x2="142" y2="92" class="garis-s"/><rect x="100" y="92" width="84" height="54" rx="10" class="kt-leg"/><text x="142.0" y="116" text-anchor="middle" class="lb bd">DPR</text><text x="142.0" y="134" text-anchor="middle" class="lb sm">wakil rakyat</text><line x1="232" y1="76" x2="232" y2="92" class="garis-s"/><rect x="190" y="92" width="84" height="54" rx="10" class="kt-leg"/><text x="232.0" y="116" text-anchor="middle" class="lb bd">DPD</text><text x="232.0" y="134" text-anchor="middle" class="lb sm">wakil daerah</text><line x1="322" y1="76" x2="322" y2="92" class="garis-s"/><rect x="280" y="92" width="84" height="54" rx="10" class="kt-eks"/><text x="322.0" y="116" text-anchor="middle" class="lb bd">Presiden</text><text x="322.0" y="134" text-anchor="middle" class="lb sm">+ Wapres</text><line x1="412" y1="76" x2="412" y2="92" class="garis-s"/><rect x="370" y="92" width="84" height="54" rx="10" class="kt-yud"/><text x="412.0" y="116" text-anchor="middle" class="lb bd">MA</text><text x="412.0" y="134" text-anchor="middle" class="lb sm">kasasi</text><line x1="502" y1="76" x2="502" y2="92" class="garis-s"/><rect x="460" y="92" width="84" height="54" rx="10" class="kt-yud"/><text x="502.0" y="116" text-anchor="middle" class="lb bd">MK</text><text x="502.0" y="134" text-anchor="middle" class="lb sm">uji UU</text><line x1="160" y1="76" x2="160" y2="76" class="garis-s"/><rect x="150" y="176" width="120" height="54" rx="10" class="kt-bpk"/><text x="210.0" y="200" text-anchor="middle" class="lb bd">BPK</text><text x="210.0" y="218" text-anchor="middle" class="lb sm">periksa keuangan</text><rect x="300" y="176" width="120" height="54" rx="10" class="kt-yud2"/><text x="360.0" y="200" text-anchor="middle" class="lb bd">KY</text><text x="360.0" y="218" text-anchor="middle" class="lb sm">awasi hakim</text><line x1="277" y1="76" x2="277" y2="164" class="garis-s"/><line x1="210" y1="164" x2="360" y2="164" class="garis-s"/><line x1="210" y1="164" x2="210" y2="176" class="garis-s"/><line x1="360" y1="164" x2="360" y2="176" class="garis-s"/><text x="280" y="256" text-anchor="middle" class="lb sm">semua lembaga ini <tspan class="bd">sejajar</tspan>, nggak ada lagi "lembaga tertinggi"</text></svg><figcaption>Gambar 4.2 · Lembaga negara menurut UUD 1945 setelah amandemen. Warna: <b>biru</b> = legislatif, <b>oranye</b> = eksekutif, <b>ungu</b> = yudikatif, <b>hijau</b> = eksaminatif.</figcaption></figure>
+  <div class="tbl"><table>
+<tr><th>Lembaga</th><th>Tugas & wewenang utama</th><th>Ingatnya</th></tr>
+<tr><td><b>MPR</b></td><td>mengubah & menetapkan UUD · melantik presiden & wapres · memberhentikan presiden/wapres menurut UUD</td><td>"yang ngurus UUD & pelantikan"</td></tr>
+<tr><td><b>DPR</b></td><td>3 fungsi: <b>legislasi</b> (bikin UU bareng presiden), <b>anggaran</b> (setujui APBN), <b>pengawasan</b> (awasi pemerintah). Punya hak interpelasi, angket, menyatakan pendapat</td><td>"L-A-P": Legislasi, Anggaran, Pengawasan</td></tr>
+<tr><td><b>DPD</b></td><td>wakil tiap provinsi · mengajukan & ikut membahas RUU soal <b>daerah</b> (otonomi, pemekaran, sumber daya alam)</td><td>"D = Daerah"</td></tr>
+<tr><td><b>Presiden</b></td><td>kepala negara <b>dan</b> kepala pemerintahan · panglima tertinggi AD, AL, AU · dipilih langsung, 5 tahun, max 2 periode</td><td>"pelaksana UU"</td></tr>
+<tr><td><b>MA</b></td><td>mengadili tingkat <b>kasasi</b> · menguji peraturan <b>di bawah UU</b> terhadap UU · membawahi peradilan umum, agama, militer, tata usaha negara</td><td>"A = Atas-nya pengadilan biasa"</td></tr>
+<tr><td><b>MK</b></td><td>menguji <b>UU terhadap UUD</b> · sengketa kewenangan lembaga negara · pembubaran partai politik · perselisihan hasil pemilu · memutus pendapat DPR soal pelanggaran presiden</td><td>"K = Konstitusi (UUD)"</td></tr>
+<tr><td><b>KY</b></td><td>mengusulkan pengangkatan hakim agung · menjaga kehormatan & perilaku hakim</td><td>"Y = Yang awasi hakim"</td></tr>
+<tr><td><b>BPK</b></td><td>memeriksa pengelolaan & tanggung jawab <b>keuangan negara</b></td><td>"K = Keuangan"</td></tr>
+</table></div>
+  <div class="box tip"><span class="lbl">MA vs MK (paling sering ketuker)</span><p><b>MK</b> = menguji <b>UU vs UUD</b> (K = Konstitusi). <b>MA</b> = menguji peraturan <b>di bawah UU</b> vs UU, plus kasasi kasus biasa. Wewenang MK cara hafal: <b>"UJI-SENGKETA-BUBAR-HASIL"</b> (uji UU, sengketa lembaga, bubarkan partai, hasil pemilu) + 1 kewajiban (pendapat DPR soal presiden).</p></div>
+  <div class="box why"><span class="lbl">Checks and balances (saling mengawasi)</span><p>Contoh di soal: <b>UU dibahas DPR + Presiden</b> · <b>MK bisa membatalkan UU</b> yang bertentangan dengan UUD · <b>DPR mengawasi Presiden</b> · <b>hakim agung diusulkan KY, disetujui DPR, ditetapkan Presiden</b>. Intinya: nggak ada lembaga yang bisa jalan sendiri tanpa diawasi.</p></div>
+
+  <h3 id="s4-3"><span class="no">4.3</span> Pembagian kekuasaan horizontal & vertikal</h3>
+  <figure class=""><svg viewBox="0 0 560 236" class="fig bio" role="img" aria-label="Pembagian kekuasaan horizontal dan vertikal"><text x="140" y="24" text-anchor="middle" class="lb bd">Horizontal (mendatar)</text><rect x="12" y="44" width="48" height="34" rx="6" class="kt-h"/><text x="36" y="66" text-anchor="middle" class="lb sm bd">MPR</text><rect x="66" y="44" width="48" height="34" rx="6" class="kt-h"/><text x="90" y="66" text-anchor="middle" class="lb sm bd">DPR</text><rect x="120" y="44" width="48" height="34" rx="6" class="kt-h"/><text x="144" y="66" text-anchor="middle" class="lb sm bd">Presiden</text><rect x="174" y="44" width="48" height="34" rx="6" class="kt-h"/><text x="198" y="66" text-anchor="middle" class="lb sm bd">MA</text><rect x="228" y="44" width="48" height="34" rx="6" class="kt-h"/><text x="252" y="66" text-anchor="middle" class="lb sm bd">MK</text><line x1="12" y1="94" x2="276" y2="94" class="panah-h" marker-end="url(#ai)"/><line x1="276" y1="94" x2="12" y2="94" class="panah-h" marker-end="url(#ai)"/><text x="140" y="116" text-anchor="middle" class="lb sm">antarlembaga di tingkat pusat, sejajar</text><text x="430" y="24" text-anchor="middle" class="lb bd">Vertikal (bertingkat)</text><rect x="330" y="44" width="200" height="42" rx="8" class="kt-v0"/><text x="430" y="62" text-anchor="middle" class="lb sm bd">Pemerintah pusat</text><text x="430" y="78" text-anchor="middle" class="lb sm">Presiden</text><line x1="430" y1="86" x2="430" y2="98" class="panah" marker-end="url(#ai)"/><rect x="320" y="100" width="220" height="42" rx="8" class="kt-v1"/><text x="430" y="118" text-anchor="middle" class="lb sm bd">Provinsi</text><text x="430" y="134" text-anchor="middle" class="lb sm">Gubernur + DPRD Prov</text><line x1="430" y1="142" x2="430" y2="154" class="panah" marker-end="url(#ai)"/><rect x="310" y="156" width="240" height="42" rx="8" class="kt-v2"/><text x="430" y="174" text-anchor="middle" class="lb sm bd">Kabupaten / Kota</text><text x="430" y="190" text-anchor="middle" class="lb sm">Bupati/Wali Kota + DPRD Kab/Kota</text><text x="430" y="226" text-anchor="middle" class="lb sm">pusat → daerah (otonomi daerah)</text></svg><figcaption>Gambar 4.3 · <b>Horizontal</b> = dibagi ke lembaga-lembaga yang <b>sejajar</b> di pusat. <b>Vertikal</b> = dibagi dari <b>pusat ke daerah</b> (otonomi daerah / desentralisasi, Pasal 18 UUD 1945).</figcaption></figure>
+</section>
+
+<section class="t2" id="bab5">
+  <div class="bab x2"><div class="k">Bab 5 · Kisi no. 9, 10</div><h2>Demokrasi di Indonesia</h2>
+  <p>Prinsip demokrasi menurut UUD 1945, dan gimana bersikap demokratis di zaman semua orang bisa posting apa aja.</p></div>
+  <div class="jelas"><div class="jj"><span class="ji">🗳️</span>Mulai dari nol: demokrasi itu apa?</div><p><span class="kk k2">Demos</span> = rakyat, <span class="kk k2">kratos</span> = kekuasaan. Jadi demokrasi = <b>kekuasaan ada di tangan rakyat</b>.</p>
+<p>Kata Abraham Lincoln: pemerintahan <span class="kk k1">dari rakyat</span> (pemimpinnya dipilih rakyat), <span class="kk k4">oleh rakyat</span> (rakyat ikut menjalankan), <span class="kk k3">untuk rakyat</span> (tujuannya kesejahteraan rakyat).</p>
+<p>Contoh kecilnya: <b>pemilihan ketua kelas</b>. Semua murid punya 1 suara, calonnya kampanye, terus hasilnya diterima bareng.</p></div>
+
+  <h3 id="s5-1"><span class="no">5.1</span> Prinsip demokrasi berdasarkan UUD 1945</h3>
+  <div class="prgrid"><div class="prc"><span class="pi">👥</span><b>Kedaulatan rakyat</b><small>Pasal 1 ayat 2</small></div><div class="prc"><span class="pi">📕</span><b>Negara hukum</b><small>Pasal 1 ayat 3</small></div><div class="prc"><span class="pi">🗳️</span><b>Pemilu luber jurdil</b><small>Pasal 22E</small></div><div class="prc"><span class="pi">🏛️</span><b>Pembagian kekuasaan</b><small>Pasal 2–24</small></div><div class="prc"><span class="pi">🤝</span><b>Jaminan HAM</b><small>Pasal 28A–28J</small></div><div class="prc"><span class="pi">📣</span><b>Bebas berpendapat</b><small>Pasal 28E ayat 3</small></div><div class="prc"><span class="pi">⚖️</span><b>Sama di depan hukum</b><small>Pasal 27 ayat 1</small></div><div class="prc"><span class="pi">🧑‍⚖️</span><b>Peradilan bebas</b><small>Pasal 24</small></div></div>
+  <div class="box tip"><span class="lbl">Pemilu "LUBER JURDIL"</span><p><b>L</b>angsung (pilih sendiri, nggak diwakilkan) · <b>U</b>mum (semua WNI yang memenuhi syarat) · <b>Be</b>bas (tanpa paksaan) · <b>R</b>ahasia (pilihanmu nggak boleh diketahui orang) · <b>Jur</b> = Jujur · <b>Dil</b> = Adil. Diadakan <b>tiap 5 tahun</b> (Pasal 22E).</p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Demokrasi langsung</th><th>Demokrasi tidak langsung (perwakilan)</th></tr>
+    <tr><td>Cara</td><td>rakyat memutuskan sendiri</td><td>rakyat memilih wakil, wakilnya yang memutuskan</td></tr>
+    <tr><td>Contoh di Indonesia</td><td>pilpres, pilkada, pemilihan kepala desa</td><td>DPR membuat UU atas nama rakyat</td></tr>
+  </table></div>
+  <div class="jelas"><div class="jj"><span class="ji">🤝</span>Demokrasi Pancasila: bedanya apa?</div><p>Demokrasi di Indonesia berpedoman pada <span class="kk k2">sila ke-4</span>. Cirinya: utamakan <span class="kk k1">musyawarah untuk mufakat</span> dulu. Kalau mufakat nggak tercapai, baru <span class="kk k4">voting</span> (suara terbanyak), dan hasilnya diterima dengan <b>lapang dada</b>. Hak dan kewajiban berjalan <b>seimbang</b>, kebebasan tetap <b>bertanggung jawab</b>.</p></div>
+
+  <h3 id="s5-2"><span class="no">5.2</span> Perilaku demokratis di era keterbukaan informasi</h3>
+  <div class="jelas"><div class="jj"><span class="ji">📱</span>Maksudnya "era keterbukaan informasi"?</div><p>Sekarang <b>semua orang</b> bisa cari dan nyebar informasi lewat HP: berita, opini, kritik ke pemerintah. Bagus buat demokrasi, karena rakyat makin tahu dan bisa ikut mengawasi. Tapi ada risikonya: <span class="kk k3">hoaks</span>, <span class="kk k3">ujaran kebencian</span>, <span class="kk k3">adu domba</span>. Jadi kebebasan berpendapat harus dibarengi <span class="kk k2">tanggung jawab</span>.</p></div>
+  <figure class=""><svg viewBox="0 0 580 144" class="fig bio" role="img" aria-label="Langkah saring sebelum sharing"><rect x="20" y="20" width="96" height="84" rx="12" class="lk0"/><text x="68" y="60" text-anchor="middle" class="ikonmid">📱</text><text x="68" y="90" text-anchor="middle" class="lb sm bd">Dapat info</text><line x1="118" y1="62" x2="126" y2="62" class="panah" marker-end="url(#ai)"/><rect x="128" y="20" width="96" height="84" rx="12" class="lk1"/><text x="176" y="60" text-anchor="middle" class="ikonmid">🔎</text><text x="176" y="90" text-anchor="middle" class="lb sm bd">Cek sumber</text><line x1="226" y1="62" x2="234" y2="62" class="panah" marker-end="url(#ai)"/><rect x="236" y="20" width="96" height="84" rx="12" class="lk2"/><text x="284" y="60" text-anchor="middle" class="ikonmid">✅</text><text x="284" y="90" text-anchor="middle" class="lb sm bd">Cek fakta</text><line x1="334" y1="62" x2="342" y2="62" class="panah" marker-end="url(#ai)"/><rect x="344" y="20" width="96" height="84" rx="12" class="lk3"/><text x="392" y="60" text-anchor="middle" class="ikonmid">🤔</text><text x="392" y="90" text-anchor="middle" class="lb sm bd">Pikir dampak</text><line x1="442" y1="62" x2="450" y2="62" class="panah" marker-end="url(#ai)"/><rect x="452" y="20" width="96" height="84" rx="12" class="lk4"/><text x="500" y="60" text-anchor="middle" class="ikonmid">📤</text><text x="500" y="90" text-anchor="middle" class="lb sm bd">Baru sebar</text><text x="290" y="132" text-anchor="middle" class="lb sm">kalau ragu di langkah mana pun → <tspan class="bd c5">jangan disebar</tspan></text></svg><figcaption>Gambar 5.2 · <b>Saring sebelum sharing</b>: perilaku demokratis paling dasar di era medsos.</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>✅ Perilaku demokratis</th><th>❌ Bukan perilaku demokratis</th></tr>
+    <tr><td>cek sumber & fakta sebelum membagikan berita</td><td>langsung forward berita heboh tanpa cek</td></tr>
+    <tr><td>berbeda pendapat dengan sopan, pakai data</td><td>menghina, merendahkan, atau doxing orang yang beda pendapat</td></tr>
+    <tr><td>kritik kebijakan lewat saluran yang benar</td><td>menyebar fitnah atau provokasi</td></tr>
+    <tr><td>menghargai hasil pemilu / voting</td><td>memaksakan kehendak, menolak hasil yang sah</td></tr>
+    <tr><td>menjaga data pribadi sendiri dan orang lain</td><td>menyebar data pribadi orang lain</td></tr>
+    <tr><td>ikut mengawasi pemerintah (mis. lewat info publik)</td><td>cuek / golput tanpa alasan</td></tr>
+  </table></div>
+  <div class="kunci">
+    <div><b>UU ITE</b>UU No. 11 Tahun 2008 (sudah diubah) · mengatur informasi & transaksi elektronik, termasuk larangan hoaks & ujaran kebencian</div>
+    <div><b>UU KIP</b>UU No. 14 Tahun 2008 · hak warga untuk mendapat informasi publik dari lembaga negara</div>
+    <div><b>Pasal 28F</b>hak berkomunikasi dan memperoleh informasi</div>
+    <div><b>Pasal 28J</b>kebebasan tetap dibatasi oleh hak orang lain dan UU</div>
+  </div>
+  <div class="box why"><span class="lbl">Contoh soal kasus</span><p>Kamu dapat pesan berantai "Besok listrik padam se-Jawa, simpan air!" tanpa sumber jelas. Sikap paling demokratis & bertanggung jawab? → <b>Cek dulu ke sumber resmi (misalnya akun resmi PLN). Kalau nggak ada sumbernya, jangan disebar dan kasih tahu yang ngirim dengan sopan.</b></p></div>
+</section>
+<p class="foot">Disusun dari kisi-kisi ASAS Ganjil Pendidikan Pancasila XI. Semangat!</p>
+</main>
+
+<script>
+(function(){try{
+var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var a=links[cur];if(a){var box=a.parentNode;var l=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'})}}
+var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
+}catch(e){}})();
+</script>
+<script>
+(function(){try{
+function lbl(st,en){var now=new Date(),s=new Date(st+':00+07:00'),e=new Date(en+':00+07:00');
+ if(now>=e)return['Selesai ✓','ok'];if(now>=s)return['Lagi ujian','now'];
+ var dd=function(d){return Date.UTC(+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',year:'numeric'}),+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',month:'numeric'})-1,+d.toLocaleString('en-CA',{timeZone:'Asia/Jakarta',day:'numeric'}))};
+ var n=Math.round((dd(s)-dd(now))/864e5);
+ if(n<=0){var h=Math.floor((s-now)/36e5),m=Math.ceil((s-now)%36e5/6e4);if(m===60){h++;m=0}return['Hari ini · '+(h?h+' jam ':'')+(m?m+' mnt':'')+' lagi','soon']}
+ if(n===1)return['Besok','soon'];return[n+' hari lagi','']}
+function run(){[].forEach.call(document.querySelectorAll('[data-start]'),function(el){var r=lbl(el.dataset.start,el.dataset.end);
+ var t=el.classList.contains('cd')?el:el.querySelector('.cd');if(t){t.textContent=r[0];t.className='cd '+r[1]}
+ if(el.tagName==='LI'||el.dataset.mark){el.classList.toggle('isdone',r[1]==='ok')}});
+ [].forEach.call(document.querySelectorAll('.sched li'),function(li){var it=li.querySelectorAll('[data-start]');var all=it.length&&[].every.call(it,function(x){return x.classList.contains('isdone')});li.classList.toggle('done',!!all)})}
+run();setInterval(run,30000);
+}catch(e){}})();
+</script>
+<script>
+{
+const boxes=[].slice.call(document.querySelectorAll('.tahap'));
+boxes.forEach(function(b){
+  const ps=[].slice.call(b.querySelectorAll('.tpanel'));
+  const n=ps.length;
+  const cnt=b.querySelector('.tcount'),prev=b.querySelector('.tprev'),next=b.querySelector('.tnext');
+  const dots=[].slice.call(b.querySelectorAll('.titik i'));
+  let cur=0;
+  const show=function(){
+    ps.forEach(function(p,i){p.classList.toggle('on',i===cur)});
+    cnt.textContent=(cur+1)+' / '+n;
+    prev.disabled=cur===0;
+    next.textContent=cur===n-1?'Ulang dari awal ↺':'Berikutnya →';
+    dots.forEach(function(d,i){d.classList.toggle('on',i<=cur)});
+  };
+  prev.addEventListener('click',function(){if(cur>0){cur--;show()}});
+  next.addEventListener('click',function(){cur=cur===n-1?0:cur+1;show()});
+  dots.forEach(function(d,i){d.style.cursor='pointer';d.addEventListener('click',function(){cur=i;show()})});
+  show();
+});
+}
+</script>
+</body>
+</html>
