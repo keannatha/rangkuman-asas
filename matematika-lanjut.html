@@ -832,6 +832,19 @@ section.t1 .timeline{--bc:var(--b1)}
 .pgt .pgc4,.pgt tr.pgc4 td{color:var(--b2)}
 .kertas2 td[data-s]{display:table-cell;visibility:hidden}
 .kertas2 td[data-s].on{display:table-cell;visibility:visible;animation:none}
+/* teorema faktor visual */
+.fcard{display:grid;gap:10px;margin:12px 0 16px}
+.fstep{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 8px 44px;background:var(--card,transparent)}
+.fstep>b{display:block;margin-bottom:2px}
+.fstep p{margin:6px 0}
+.fnum{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--b1);color:var(--paper)}
+.ftb{color:#2563eb;font-weight:800}.fto{color:#ea580c;font-weight:800}.ftg{color:#16a34a;font-weight:800}
+:root[data-theme="dark"] .ftb{color:#60a5fa}:root[data-theme="dark"] .fto{color:#fb923c}:root[data-theme="dark"] .ftg{color:#4ade80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftb{color:#60a5fa}:root:not([data-theme="light"]) .fto{color:#fb923c}:root:not([data-theme="light"]) .ftg{color:#4ade80}}
+.fkunci{background:var(--b1s);border-radius:10px;padding:6px 10px}
+.fchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.fchain>span{border:1.5px solid var(--line);border-radius:10px;padding:4px 9px;font-weight:700}
+.fchain>i{font-style:normal;font-weight:800;opacity:.7}
 </style>
 </head>
 <body>
@@ -954,8 +967,27 @@ section.t1 .timeline{--bc:var(--b1)}
 </div>
 
   <h3 id="s1-6"><span class="no">1.6</span> Teorema faktor & menyusun polinomial</h3>
-  <div class="rumus"><div class="big">(x − a) faktor P(x) ⟺ P(a) = 0</div><div class="cap">faktor = pembagi yang sisanya nol = x = a adalah akar</div></div>
-  <div class="hafal"><div class="hj">🧠 Tiga kata yang artinya sama</div><p><b>"(x − a) faktor"</b> = <b>"x = a akar"</b> = <b>"P(a) = 0"</b>. Begitu lihat salah satunya di soal, langsung tulis P(a) = 0.</p></div>
+  <div class="fcard">
+    <div class="fstep"><span class="fnum">1</span><b>Ingat bagi angka zaman SD</b>
+      <p>12 : 3 = 4, sisa <span class="ftg">0</span> → 3 itu <b>faktor</b> dari 12 ✓<br>12 : 5 = 2, sisa 2 → 5 <b>bukan</b> faktor ✗</p>
+      <p class="fkunci">faktor = bagi <b>habis</b> = sisa <span class="ftg">0</span></p></div>
+    <div class="fstep"><span class="fnum">2</span><b>Polinomial sama persis</b>
+      <p>P(x) : <span class="ftb">(x − 2)</span> sisanya <span class="ftg">0</span> → <span class="ftb">(x − 2)</span> itu <b>faktor</b> dari P(x)</p></div>
+    <div class="fstep"><span class="fnum">3</span><b>Cara cari sisanya (teorema sisa, 1.5)</b>
+      <p><span class="ftb">x − 2</span> = 0 → x = <span class="fto">2</span> → sisa = P(<span class="fto">2</span>)</p></div>
+    <div class="fstep"><span class="fnum">4</span><b>Gabungin 2 + 3</b>
+      <div class="fchain"><span class="ftb">(x − 2) faktor</span><i>→</i><span>sisa harus <span class="ftg">0</span></span><i>→</i><span>P(<span class="fto">2</span>) = <span class="ftg">0</span></span></div>
+      <p>Makanya kalau soal bilang "<span class="ftb">(x − 2)</span> faktor", langsung tulis <b>P(<span class="fto">2</span>) = <span class="ftg">0</span></b>.</p></div>
+    <div class="fstep"><span class="fnum">5</span><b>Angka yang dimasukin = yang bikin kurungnya 0</b>
+      <div class="tbl"><table><tr><th>Kurung</th><th>Bikin 0</th><th>Tulis</th></tr>
+      <tr><td><span class="ftb">x − 2</span></td><td>x = <span class="fto">2</span></td><td>P(<span class="fto">2</span>) = <span class="ftg">0</span></td></tr>
+      <tr><td><span class="ftb">x + 3</span></td><td>x = <span class="fto">−3</span></td><td>P(<span class="fto">−3</span>) = <span class="ftg">0</span></td></tr>
+      <tr><td><span class="ftb">2x − 1</span></td><td>x = <span class="fto">½</span></td><td>P(<span class="fto">½</span>) = <span class="ftg">0</span></td></tr></table></div>
+      <p><small>Di buku, angka oranye ini ditulis pakai huruf <b>a</b>. Jadi "(x − a)" cuma artinya "(x − angka)".</small></p></div>
+    <div class="fstep"><span class="fnum">6</span><b>"Akar" itu apa?</b>
+      <p>Akar = angka x yang bikin P(x) jadi <span class="ftg">0</span>.<br>Contoh P(x) = x² − 5x + 6:<br>P(<span class="fto">2</span>) = 4 − 10 + 6 = <span class="ftg">0</span> → x = <span class="fto">2</span> <b>akar</b>, dan <span class="ftb">(x − 2)</span> <b>faktor</b>.</p>
+      <p class="fkunci">Faktor <span class="ftb">(x − 2)</span> · akar x = <span class="fto">2</span> · P(<span class="fto">2</span>) = <span class="ftg">0</span> → <b>3 nama, 1 hal yang sama</b></p></div>
+  </div>
   <div class="soal sb1" id="c10" data-max="5" data-k="[&quot;&quot;, &quot;\&quot;Faktor\&quot; artinya sisanya NOL&quot;, &quot;Masukkan x = −3&quot;, &quot;Selesaikan&quot;, &quot;Periksa (x − 1): hitung P(1) pakai p = −4&quot;, &quot;Jawaban&quot;]">
   <div class="stab"><span class="sbab">Contoh 10 · kisi 12</span><span class="sjud">Teorema faktor</span></div>
   <div class="soalq">(x + 3) adalah faktor dari P(x) = 2x³ + 5x² + px − 3. Tentukan p, lalu periksa apakah (x − 1) juga faktor.</div>
